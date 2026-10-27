@@ -1,0 +1,2152 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>Звуковые волны — §6 · Физика, 11 класс</title>
+<meta name="description" content="Презентация по физике: звуковые волны, §6. Губикций Тимофей, 11 класс.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   1. ТОКЕНЫ
+   ============================================================ */
+:root{
+  --paper:#f4f3ef;
+  --paper-2:#eceae4;
+  --ink:#1a1b1d;
+  --ink-soft:#3d3f42;
+  --muted:#777b81;
+  --line:#d8d5cd;
+  --accent:#2c5878;
+  --accent-soft:#9db9cd;
+  --warm:#a9563a;
+
+  --dark:#15171a;
+  --dark-ink:#f1f0ea;
+  --dark-muted:#8e949b;
+
+  --font-sans:"Manrope","Segoe UI",system-ui,-apple-system,sans-serif;
+  --font-mono:"JetBrains Mono","Consolas",ui-monospace,monospace;
+
+  --title-size:clamp(2rem,5.2vw,4.4rem);
+  --h2-size:clamp(2rem,4vw,3.7rem);
+  --h3-size:clamp(1.15rem,2.1vw,1.9rem);
+  --body-size:clamp(1.05rem,1.62vw,1.62rem);
+  --small-size:clamp(0.9rem,1.12vw,1.15rem);
+  --mono-size:clamp(0.78rem,0.95vw,1rem);
+
+  --pad:clamp(1.2rem,3.2vw,3.5rem);
+  --gap:clamp(1rem,2.2vw,2.4rem);
+}
+
+/* ============================================================
+   2. БАЗА (viewport fit — обязательно)
+   ============================================================ */
+*{box-sizing:border-box}
+
+html{
+  min-height:100%;
+  overflow-x:hidden;
+  scroll-snap-type:y mandatory;
+  background:var(--paper);
+  scrollbar-width:thin;
+  scrollbar-color:rgba(26,27,29,.22) transparent;
+}
+
+body{
+  min-height:100%;
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--font-sans);
+  font-size:var(--body-size);
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+
+img,canvas{display:block;max-width:100%}
+
+/* ============================================================
+   3. СЛАЙД
+   ============================================================ */
+.slide{
+  position:relative;
+  width:100%;
+  height:100vh;
+  height:100dvh;
+  overflow:hidden;
+  scroll-snap-align:start;
+  display:flex;
+  flex-direction:column;
+  padding:calc(var(--pad)*0.62) var(--pad) calc(var(--pad)*0.55);
+  background:var(--paper);
+  color:var(--ink);
+  isolation:isolate;
+}
+
+/* очень тихая точечная сетка — фактура бумаги */
+.slide::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  background-image:radial-gradient(circle at 1px 1px, rgba(26,27,29,.055) 1px, transparent 0);
+  background-size:28px 28px;
+}
+
+.slide > *{position:relative;z-index:1}
+
+/* шапка слайда */
+.slide-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  gap:1.5rem;
+  padding-bottom:clamp(.5rem,1.2vh,.9rem);
+  border-bottom:1px solid var(--line);
+  flex-shrink:0;
+}
+
+.kicker{
+  font-family:var(--font-mono);
+  font-size:var(--mono-size);
+  letter-spacing:.15em;
+  text-transform:uppercase;
+  color:var(--muted);
+  white-space:nowrap;
+}
+.kicker--accent{color:var(--accent)}
+
+.slide-main{
+  flex:1;
+  min-height:0;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  padding-top:clamp(.8rem,2.4vh,2rem);
+  padding-bottom:clamp(.2rem,.8vh,.6rem);
+}
+
+/* ============================================================
+   4. ТИПОГРАФИКА
+   ============================================================ */
+h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.022em;line-height:1.12}
+
+h2{
+  font-size:var(--h2-size);
+  line-height:1.06;
+  margin-bottom:clamp(.6rem,1.6vh,1.1rem);
+  text-wrap:balance;
+}
+
+h3{
+  font-size:var(--h3-size);
+  font-weight:600;
+  letter-spacing:-.01em;
+}
+
+p{margin:0}
+
+.lead{
+  font-size:clamp(1.15rem,1.9vw,1.95rem);
+  line-height:1.45;
+  color:var(--ink-soft);
+  max-width:46ch;
+}
+
+.note{
+  font-size:var(--small-size);
+  color:var(--muted);
+  line-height:1.5;
+  max-width:52ch;
+}
+
+.num{font-family:var(--font-mono);font-variant-numeric:tabular-nums}
+
+/* ============================================================
+   5. РАСКЛАДКИ
+   ============================================================ */
+.split{
+  display:grid;
+  grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);
+  gap:clamp(1.4rem,4vw,4rem);
+  align-items:stretch;
+  height:100%;
+  min-height:0;
+}
+
+.col{
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  min-height:0;
+}
+
+.stage{
+  position:relative;
+  margin:0;
+  display:flex;
+  flex-direction:column;
+  min-height:0;
+  height:100%;
+}
+
+.stage canvas{
+  flex:1 1 auto;
+  width:100%;
+  min-height:0;
+}
+
+.stage figcaption{
+  flex-shrink:0;
+  font-family:var(--font-mono);
+  font-size:var(--mono-size);
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--muted);
+  text-align:center;
+  padding-top:clamp(.4rem,1vh,.75rem);
+}
+
+.duo{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:clamp(1.2rem,3vw,3rem);
+  flex:1;
+  min-height:0;
+}
+
+/* список фактов */
+.facts{
+  display:grid;
+  gap:clamp(.4rem,1.1vh,.85rem);
+  margin:clamp(1rem,2.4vh,1.9rem) 0 0;
+  border-top:1px solid var(--line);
+  padding-top:clamp(.6rem,1.4vh,1rem);
+}
+
+.facts > div{
+  display:grid;
+  grid-template-columns:minmax(6.5rem,.36fr) minmax(0,1fr);
+  gap:clamp(.6rem,1.6vw,1.4rem);
+  align-items:baseline;
+  padding-bottom:clamp(.35rem,.9vh,.6rem);
+  border-bottom:1px solid rgba(26,27,29,.07);
+}
+.facts > div:last-child{border-bottom:0;padding-bottom:0}
+
+dt{
+  font-family:var(--font-mono);
+  font-size:var(--mono-size);
+  letter-spacing:.11em;
+  text-transform:uppercase;
+  color:var(--accent);
+}
+
+dd{
+  margin:0;
+  font-size:var(--body-size);
+  color:var(--ink-soft);
+  line-height:1.45;
+}
+
+/* ============================================================
+   6. ДИАГРАММЫ-ПОЛОСЫ
+   ============================================================ */
+.bars{
+  display:grid;
+  gap:0;
+  margin-top:clamp(.4rem,1vh,.8rem);
+}
+
+.bar-row{
+  display:grid;
+  grid-template-columns:minmax(8rem,13.5rem) minmax(0,1fr) minmax(8rem,15rem);
+  gap:clamp(.8rem,1.8vw,1.6rem);
+  align-items:center;
+  padding:clamp(.7rem,1.9vh,1.4rem) 0;
+  border-bottom:1px solid rgba(26,27,29,.08);
+}
+.bar-row:last-child{border-bottom:0}
+
+.bar-name{
+  font-weight:600;
+  font-size:var(--body-size);
+  letter-spacing:-.01em;
+  line-height:1.2;
+}
+.bar-name em{
+  display:block;
+  font-style:normal;
+  font-family:var(--font-mono);
+  font-size:var(--mono-size);
+  font-weight:400;
+  letter-spacing:.06em;
+  color:var(--muted);
+  margin-top:.2em;
+}
+
+.bar-track{
+  height:clamp(9px,1.3vh,14px);
+  background:rgba(26,27,29,.055);
+  border-radius:999px;
+  overflow:hidden;
+}
+
+.bar-fill{
+  display:block;
+  height:100%;
+  width:0;
+  border-radius:999px;
+  background:var(--accent);
+}
+.bar-fill--soft{background:var(--accent-soft)}
+.bar-fill--ink{background:#585d64}
+
+.slide.active .bar-fill{
+  animation:barGrow 1.15s cubic-bezier(.22,.75,.2,1) both;
+  animation-delay:var(--d,0s);
+}
+@keyframes barGrow{from{width:0}to{width:var(--w)}}
+
+.bar-val{
+  font-family:var(--font-mono);
+  font-size:var(--small-size);
+  color:var(--ink-soft);
+  text-align:left;
+  font-variant-numeric:tabular-nums;
+  line-height:1.35;
+}
+.bar-val--accent{color:var(--accent);font-weight:500}
+
+.bar-row--hi .bar-name{color:var(--accent)}
+
+/* ============================================================
+   7. УСЛОВИЯ (три колонки)
+   ============================================================ */
+.steps{
+  display:grid;
+  grid-auto-rows:1fr;
+  margin-top:clamp(1rem,2.6vh,2rem);
+  flex:1;
+  min-height:0;
+}
+
+.step{
+  display:grid;
+  grid-template-columns:clamp(3.5rem,6vw,5.5rem) minmax(0,.95fr) minmax(0,1.35fr) minmax(0,.85fr);
+  align-items:center;
+  gap:clamp(1rem,2.6vw,2.6rem);
+  border-top:1px solid var(--line);
+  padding:clamp(.6rem,1.6vh,1.2rem) 0;
+}
+.step:last-child{border-bottom:1px solid var(--line)}
+
+.step-num{
+  font-family:var(--font-mono);
+  font-size:clamp(1.5rem,2.6vw,2.2rem);
+  font-weight:400;
+  line-height:1;
+  color:var(--accent-soft);
+  letter-spacing:-.02em;
+}
+.step h3{margin:0}
+.step p{
+  margin:0;
+  font-size:var(--body-size);
+  color:var(--ink-soft);
+  line-height:1.45;
+}
+.step-eg{
+  font-family:var(--font-mono);
+  font-size:var(--mono-size);
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--muted);
+  text-align:right;
+  line-height:1.5;
+}
+
+/* ============================================================
+   8. ФОРМУЛЫ
+   ============================================================ */
+.formula-block{
+  display:flex;
+  flex-direction:column;
+  gap:clamp(1rem,2.6vh,2rem);
+}
+
+.formula{
+  display:flex;
+  align-items:center;
+  gap:clamp(.9rem,2vw,1.8rem);
+  font-size:clamp(1.25rem,2.3vw,2rem);
+  font-weight:500;
+  letter-spacing:.01em;
+  line-height:1.2;
+  padding-bottom:clamp(.6rem,1.6vh,1.1rem);
+  border-bottom:1px solid rgba(26,27,29,.08);
+}
+.formula:last-child{border-bottom:0}
+
+.formula .arrow{
+  font-family:var(--font-mono);
+  font-size:.72em;
+  color:var(--accent-soft);
+  font-weight:400;
+}
+
+.frac{
+  display:inline-flex;
+  flex-direction:column;
+  vertical-align:middle;
+  text-align:center;
+  line-height:1.06;
+  margin:0 .16em;
+  font-size:.88em;
+}
+.frac .num{
+  border-bottom:1.5px solid currentColor;
+  padding:0 .22em .06em;
+}
+.frac .den{padding:.06em .22em 0}
+
+.formula-note{
+  font-size:var(--small-size);
+  color:var(--muted);
+  line-height:1.45;
+  margin-top:-.35rem;
+}
+
+/* ============================================================
+   9. КАРТОЧКИ ПРИМЕНЕНИЯ
+   ============================================================ */
+.cards{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:clamp(1rem,2.4vw,2rem);
+  flex:1;
+  min-height:0;
+  margin-top:clamp(.6rem,1.6vh,1.2rem);
+}
+
+.card{
+  display:flex;
+  flex-direction:column;
+  min-height:0;
+  padding-top:clamp(.8rem,1.8vh,1.3rem);
+  border-top:1px solid var(--line);
+}
+
+.card-art{
+  flex:1 1 auto;
+  min-height:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:clamp(.4rem,1vh,.8rem) 0;
+}
+.card-art svg{
+  width:auto;
+  height:100%;
+  max-height:min(40vh,420px);
+  max-width:100%;
+  overflow:visible;
+}
+
+.card h3{margin-bottom:.2rem}
+.card-spec{
+  display:block;
+  font-family:var(--font-mono);
+  font-size:var(--mono-size);
+  letter-spacing:.08em;
+  color:var(--accent);
+  margin-bottom:.4rem;
+}
+.card p{
+  font-size:var(--small-size);
+  color:var(--muted);
+  line-height:1.45;
+  max-width:30ch;
+}
+
+/* SVG-анимации внутри карточек */
+.s-line{fill:none;stroke:#c6c2ba;stroke-width:1.6}
+.s-fill{fill:var(--ink);opacity:.85}
+.s-accent{fill:var(--accent)}
+.s-wave{
+  fill:none;
+  stroke:var(--accent);
+  stroke-width:2;
+  stroke-linecap:round;
+  stroke-dasharray:220;
+  stroke-dashoffset:220;
+  animation:draw 2.6s linear infinite;
+}
+@keyframes draw{
+  0%{stroke-dashoffset:220;opacity:0}
+  12%{opacity:1}
+  72%{stroke-dashoffset:0;opacity:1}
+  100%{stroke-dashoffset:0;opacity:0}
+}
+
+.s-pulse{animation:sweep 2.8s cubic-bezier(.5,0,.5,1) infinite}
+@keyframes sweep{
+  0%{transform:translateX(0)}
+  46%{transform:translateX(84px)}
+  54%{transform:translateX(84px)}
+  100%{transform:translateX(0)}
+}
+
+.s-dive{animation:dive 2.8s cubic-bezier(.5,0,.5,1) infinite}
+@keyframes dive{
+  0%{transform:translateY(0);opacity:1}
+  46%{transform:translateY(54px);opacity:1}
+  54%{transform:translateY(54px);opacity:1}
+  100%{transform:translateY(0);opacity:1}
+}
+
+.s-glow{animation:glow 2.8s ease-in-out infinite}
+@keyframes glow{
+  0%,100%{opacity:.25}
+  50%{opacity:.9}
+}
+
+/* ============================================================
+   10. ТИТУЛЬНЫЙ И ФИНАЛЬНЫЙ СЛАЙДЫ
+   ============================================================ */
+.slide--dark{
+  background:var(--dark);
+  color:var(--dark-ink);
+}
+.slide--dark::before{
+  background-image:radial-gradient(circle at 1px 1px, rgba(255,255,255,.055) 1px, transparent 0);
+}
+.slide--dark .kicker{color:var(--dark-muted)}
+.slide--dark .lead{color:#c8c6bf}
+.slide--dark .note{color:var(--dark-muted)}
+.slide--dark .slide-head{border-bottom-color:rgba(255,255,255,.14)}
+
+.title-slide{
+  padding:calc(var(--pad)*0.55) var(--pad) calc(var(--pad)*0.5);
+  justify-content:space-between;
+}
+
+.title-bg{
+  position:absolute;
+  left:0;right:0;bottom:0;
+  height:42%;
+  z-index:0;
+  opacity:.9;
+}
+.title-bg canvas{width:100%;height:100%}
+
+.title-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  gap:1.5rem;
+  flex-shrink:0;
+}
+
+.title-main{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:clamp(.8rem,2.4vh,1.8rem);
+  padding-bottom:clamp(2rem,7vh,5rem);
+}
+
+.title-main h1{
+  font-size:clamp(2.6rem,8.4vw,7.6rem);
+  line-height:.94;
+  letter-spacing:-.045em;
+  font-weight:700;
+}
+
+.title-sub{
+  font-size:clamp(.95rem,1.45vw,1.4rem);
+  line-height:1.45;
+  color:#b9b7b0;
+  max-width:34ch;
+}
+
+.title-bottom{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-end;
+  gap:1.5rem;
+  flex-shrink:0;
+}
+
+.author{display:flex;flex-direction:column;gap:.25rem}
+.author-name{
+  font-size:clamp(1rem,1.5vw,1.35rem);
+  font-weight:600;
+  letter-spacing:-.01em;
+}
+
+.hint{
+  font-family:var(--font-mono);
+  font-size:var(--mono-size);
+  letter-spacing:.1em;
+  color:var(--dark-muted);
+  text-transform:uppercase;
+  transition:opacity .5s ease;
+}
+.hint.is-hidden{opacity:0}
+
+.closing-list{
+  display:grid;
+  gap:clamp(.8rem,2vh,1.4rem);
+  margin:clamp(1rem,2.6vh,2rem) 0 0;
+  counter-reset:cl;
+}
+.closing-item{
+  display:grid;
+  grid-template-columns:2.4rem minmax(0,1fr);
+  gap:clamp(.7rem,1.6vw,1.2rem);
+  align-items:baseline;
+  border-bottom:1px solid rgba(255,255,255,.12);
+  padding-bottom:clamp(.6rem,1.5vh,1rem);
+}
+.closing-item:last-child{border-bottom:0}
+.closing-item b{
+  font-family:var(--font-mono);
+  font-weight:400;
+  font-size:var(--small-size);
+  color:var(--accent-soft);
+  letter-spacing:.05em;
+}
+.closing-item span{
+  font-size:clamp(1rem,1.5vw,1.35rem);
+  line-height:1.4;
+  color:#dedcd5;
+}
+
+.signature{
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  gap:1rem;
+  border-top:1px solid rgba(255,255,255,.14);
+  padding-top:clamp(.7rem,1.6vh,1.1rem);
+  margin-top:clamp(1rem,2.4vh,1.8rem);
+}
+
+/* ============================================================
+   11. ХРОМ (прогресс, счётчик)
+   ============================================================ */
+.progress{
+  position:fixed;
+  top:0;left:0;
+  width:100%;
+  height:2px;
+  background:rgba(26,27,29,.08);
+  z-index:60;
+}
+.progress i{
+  display:block;
+  height:100%;
+  width:0;
+  background:var(--accent);
+  transition:width .55s cubic-bezier(.22,.75,.2,1);
+}
+
+.hud{
+  position:fixed;
+  right:calc(var(--pad)*0.62);
+  bottom:calc(var(--pad)*0.4);
+  display:flex;
+  align-items:baseline;
+  gap:1.4rem;
+  font-family:var(--font-mono);
+  font-size:var(--mono-size);
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--muted);
+  z-index:55;
+  pointer-events:none;
+  transition:color .35s ease;
+}
+.hud-count b{font-weight:500;color:var(--accent)}
+.hud-count i{font-style:normal;opacity:.45;margin:0 .25em}
+
+body[data-theme="dark"] .hud{color:var(--dark-muted);opacity:0}
+body[data-theme="dark"] .hud-count b{color:var(--accent-soft)}
+body[data-theme="dark"] .progress{background:rgba(255,255,255,.1)}
+body[data-theme="dark"] .progress i{background:var(--accent-soft)}
+
+.hud{transition:color .35s ease,opacity .35s ease}
+
+/* ============================================================
+   12. ПОЯВЛЕНИЕ
+   ============================================================ */
+.reveal{opacity:0}
+.slide.active .reveal{
+  animation:rise .75s cubic-bezier(.22,.75,.2,1) both;
+  animation-delay:var(--d,0s);
+}
+@keyframes rise{
+  from{opacity:0;transform:translateY(14px)}
+  to{opacity:1;transform:none}
+}
+
+/* ============================================================
+   13. АДАПТИВ
+   ============================================================ */
+@media (max-height:760px){
+  :root{
+    --pad:clamp(1rem,3.4vw,3rem);
+    --h2-size:clamp(1.3rem,2.6vw,2.1rem);
+    --body-size:clamp(.85rem,1.05vw,1.02rem);
+  }
+  .title-main{padding-bottom:clamp(1.4rem,5vh,3rem)}
+}
+
+@media (max-height:620px){
+  :root{
+    --pad:clamp(.8rem,2.6vw,2rem);
+    --h2-size:clamp(1.1rem,2.3vw,1.6rem);
+    --body-size:clamp(.78rem,.98vw,.92rem);
+    --small-size:clamp(.68rem,.8vw,.78rem);
+  }
+  .hud,.hint{display:none}
+  .bar-row{padding:.4rem 0}
+}
+
+@media (max-width:900px){
+  .split{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}
+  .col{justify-content:flex-start}
+  .stage{min-height:180px}
+  .cond-grid{grid-template-columns:1fr;gap:1rem}
+  .cond{padding-top:.7rem}
+  .cards{grid-template-columns:1fr;overflow:hidden}
+  .card-art{display:none}
+  .bar-row{grid-template-columns:minmax(6rem,1.1fr) minmax(0,1fr);grid-template-rows:auto auto}
+  .bar-val{grid-column:2;text-align:left}
+}
+
+@media (max-width:640px){
+  .slide{padding:1rem 1.1rem 3rem}
+  .split{gap:1rem}
+  .duo{grid-template-columns:1fr}
+  .facts > div{grid-template-columns:1fr;gap:.15rem}
+  .formula{font-size:1.1rem;flex-wrap:wrap;gap:.5rem}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation-duration:.01ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.01ms !important;
+  }
+  .reveal{opacity:1}
+  .bar-fill{width:var(--w)}
+}
+</style>
+</head>
+<body>
+
+<div class="progress" aria-hidden="true"><i></i></div>
+
+<main class="deck" aria-label="Презентация «Звуковые волны»">
+
+  <!-- ============ 01. ТИТУЛ ============ -->
+  <section class="slide slide--dark title-slide" aria-label="Титульный слайд">
+    <div class="title-bg"><canvas id="cv-title" aria-hidden="true"></canvas></div>
+
+    <div class="title-top">
+      <span class="kicker">Физика · 11 класс · §6</span>
+      <span class="kicker">Акустика</span>
+    </div>
+
+    <div class="title-main">
+      <h1>Звуковые<br>волны</h1>
+      <p class="title-sub">Как звук рождается, распространяется в среде и доходит до нашего уха</p>
+    </div>
+
+    <div class="title-bottom">
+      <div class="author">
+        <span class="kicker">Выполнил</span>
+        <span class="author-name">Губикций Тимофей</span>
+      </div>
+      <span class="hint">→ / ↓ / пробел — листать · F — во весь экран</span>
+    </div>
+  </section>
+
+  <!-- ============ 02. ОПРЕДЕЛЕНИЕ ============ -->
+  <section class="slide" aria-label="Что такое звук">
+    <header class="slide-head">
+      <span class="kicker kicker--accent">01 · Определение</span>
+      <span class="kicker">§6 · Звуковые волны</span>
+    </header>
+
+    <div class="slide-main">
+      <div class="split">
+        <div class="col">
+          <h2 class="reveal">Звук — это<br>механическая волна</h2>
+          <p class="lead reveal" style="--d:.08s">
+            Звуковые волны — упругие механические волны, которые распространяются
+            в среде и вызывают у человека слуховые ощущения.
+          </p>
+
+          <dl class="facts reveal" style="--d:.16s">
+            <div>
+              <dt>Акустика</dt>
+              <dd>раздел физики, который изучает звуковые явления</dd>
+            </div>
+            <div>
+              <dt>Природа</dt>
+              <dd>механические колебания частиц упругой среды</dd>
+            </div>
+            <div>
+              <dt>Итог</dt>
+              <dd>колебания среды → давление на ухо → слуховой образ</dd>
+            </div>
+          </dl>
+
+          <p class="takeaway reveal" style="--d:.24s">
+            <b>Проще:</b> источник раскачивает среду, среда раскачивает барабанную перепонку —
+            так и рождается слуховое ощущение.
+          </p>
+        </div>
+
+        <figure class="stage reveal" style="--d:.12s">
+          <canvas id="cv-rings" aria-hidden="true"></canvas>
+          <figcaption>Источник · волна · приёмник</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 03. ПРОДОЛЬНЫЕ ВОЛНЫ ============ -->
+  <section class="slide" aria-label="Продольные волны">
+    <header class="slide-head">
+      <span class="kicker kicker--accent">02 · Тип волны</span>
+      <span class="kicker">§6 · Звуковые волны</span>
+    </header>
+
+    <div class="slide-main">
+      <div class="split" style="grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)">
+        <div class="col">
+          <h2 class="reveal">В газе и жидкости —<br>только продольная</h2>
+          <p class="lead reveal" style="--d:.08s">
+            Частицы колеблются не поперёк, а вдоль направления распространения волны.
+            Возникают чередующиеся сжатия и разрежения среды — периодические
+            изменения плотности и давления.
+          </p>
+          <dl class="facts reveal" style="--d:.16s">
+            <div>
+              <dt>Газ, жидкость</dt>
+              <dd>только продольные волны</dd>
+            </div>
+            <div>
+              <dt>Твёрдое тело</dt>
+              <dd>и продольные, и поперечные волны</dd>
+            </div>
+          </dl>
+
+          <p class="takeaway reveal" style="--d:.24s">
+            <b>Главное:</b> частицы лишь колеблются около положения равновесия —
+            волна переносит энергию, а не вещество.
+          </p>
+        </div>
+
+        <figure class="stage reveal" style="--d:.12s">
+          <canvas id="cv-long" aria-hidden="true"></canvas>
+          <figcaption>Сверху — частицы среды, снизу — её плотность</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 04. СРЕДА ============ -->
+  <section class="slide" aria-label="Упругая среда и вакуум">
+    <header class="slide-head">
+      <span class="kicker kicker--accent">03 · Среда</span>
+      <span class="kicker">§6 · Звуковые волны</span>
+    </header>
+
+    <div class="slide-main">
+      <div class="split">
+        <div class="col">
+          <h2 class="reveal">Без упругой среды<br>звука нет</h2>
+          <p class="lead reveal" style="--d:.08s">
+            Звук распространяется в газе, жидкости и твёрдом теле.
+            В вакууме колебаться нечему — звук туда не доходит.
+          </p>
+          <dl class="facts reveal" style="--d:.16s">
+            <div>
+              <dt>Среда</dt>
+              <dd>газ · жидкость · твёрдое тело</dd>
+            </div>
+            <div>
+              <dt>Вакуум</dt>
+              <dd>звук не распространяется</dd>
+            </div>
+            <div>
+              <dt>Изоляция</dt>
+              <dd>поролон, войлок, вата — пористая структура гасит волну</dd>
+            </div>
+          </dl>
+
+          <p class="takeaway reveal" style="--d:.24s">
+            <b>Следствие:</b> в открытом космосе крик не слышен, но звук идёт по корпусу
+            корабля — в металле упругая среда есть.
+          </p>
+        </div>
+
+        <figure class="stage reveal" style="--d:.12s">
+          <div class="stage-labels" aria-hidden="true"><span>в воздухе</span><span>в вакууме</span></div>
+          <canvas id="cv-vacuum" aria-hidden="true"></canvas>
+          <figcaption>Одна и та же мембрана в двух условиях</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 05. ДИАПАЗОНЫ ============ -->
+  <section class="slide" aria-label="Классификация по частоте">
+    <header class="slide-head">
+      <span class="kicker kicker--accent">04 · Шкала частот</span>
+      <span class="kicker">§6 · Звуковые волны</span>
+    </header>
+
+    <div class="slide-main">
+      <h2 class="reveal">Человек слышит от 16 Гц до 20 кГц</h2>
+
+      <div class="bars">
+        <div class="bar-row reveal" style="--d:.05s">
+          <span class="bar-name">Инфразвук<em>&lt; 16 Гц</em></span>
+          <div class="bar-track"><i class="bar-fill bar-fill--ink" style="--w:9.3%;--d:.15s"></i></div>
+          <span class="bar-val">землетрясения, бури, тяжёлые механизмы</span>
+        </div>
+
+        <div class="bar-row bar-row--hi reveal" style="--d:.1s">
+          <span class="bar-name">Слышимый звук<em>16 Гц — 20 кГц</em></span>
+          <div class="bar-track"><i class="bar-fill" style="--w:23.8%;--d:.25s"></i></div>
+          <span class="bar-val bar-val--accent">речь, музыка, всё, что мы слышим</span>
+        </div>
+
+        <div class="bar-row reveal" style="--d:.15s">
+          <span class="bar-name">Ультразвук<em>20 кГц — 10⁹ Гц</em></span>
+          <div class="bar-track"><i class="bar-fill bar-fill--soft" style="--w:36.2%;--d:.35s"></i></div>
+          <span class="bar-val">летучие мыши, дельфины, УЗИ, дефектоскопия</span>
+        </div>
+
+        <div class="bar-row reveal" style="--d:.2s">
+          <span class="bar-name">Гиперзвук<em>10⁹ — 10¹³ Гц</em></span>
+          <div class="bar-track"><i class="bar-fill bar-fill--soft" style="--w:30.8%;--d:.45s"></i></div>
+          <span class="bar-val">лабораторные и технические диапазоны</span>
+        </div>
+      </div>
+
+      <p class="note reveal" style="--d:.5s;margin-top:clamp(.8rem,2vh,1.4rem)">
+        Ширина полос показана в логарифмическом масштабе. Границы слышимости индивидуальны
+        и с возрастом сужаются — прежде всего сверху.
+      </p>
+
+      <p class="takeaway reveal" style="--d:.56s">
+        <b>За границей слышимости:</b> инфразвук и ультразвук существуют физически —
+        мы их просто не слышим, а приборы регистрируют.
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ 06. УСЛОВИЯ ============ -->
+  <section class="slide" aria-label="Условия возникновения звука">
+    <header class="slide-head">
+      <span class="kicker kicker--accent">05 · Условия</span>
+      <span class="kicker">§6 · Звуковые волны</span>
+    </header>
+
+    <div class="slide-main">
+      <h2 class="reveal">Когда возникает ощущение звука</h2>
+      <p class="lead reveal" style="--d:.06s">
+        Нужны все три условия одновременно — отсутствие любого из них означает тишину.
+      </p>
+
+      <div class="steps">
+        <article class="step reveal" style="--d:.12s">
+          <span class="step-num">01</span>
+          <h3>Источник</h3>
+          <p>Тело, которое совершает механические колебания с нужной частотой.</p>
+          <span class="step-eg">голос · струна · динамик</span>
+        </article>
+
+        <article class="step reveal" style="--d:.2s">
+          <span class="step-num">02</span>
+          <h3>Упругая среда</h3>
+          <p>Газ, жидкость или твёрдое тело между источником и ухом. Частота волны — 16–20 000 Гц.</p>
+          <span class="step-eg">воздух · вода · сталь</span>
+        </article>
+
+        <article class="step reveal" style="--d:.28s">
+          <span class="step-num">03</span>
+          <h3>Достаточная интенсивность</h3>
+          <p>Мощность волны не ниже порога слышимости — иначе ухо ничего не различит.</p>
+          <span class="step-eg">громче порога слышимости</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 07. ИНТЕНСИВНОСТЬ ============ -->
+  <section class="slide" aria-label="Интенсивность звука и пороги">
+    <header class="slide-head">
+      <span class="kicker kicker--accent">06 · Энергия</span>
+      <span class="kicker">§6 · Звуковые волны</span>
+    </header>
+
+    <div class="slide-main">
+      <div class="split">
+        <div class="col">
+          <h2 class="reveal">Интенсивность:<br>от порога до боли</h2>
+          <p class="lead reveal" style="--d:.08s">
+            Интенсивность I показывает, сколько энергии волна переносит
+            через единицу площади за единицу времени.
+          </p>
+          <dl class="facts reveal" style="--d:.16s">
+            <div>
+              <dt>Порог слышимости</dt>
+              <dd>I₀ ≈ 10<sup>−12</sup> Вт/м² — самый тихий различимый звук</dd>
+            </div>
+            <div>
+              <dt>Болевой порог</dt>
+              <dd>I ≈ 1 Вт/м² — боль и риск акустической травмы</dd>
+            </div>
+            <div>
+              <dt>Чувствительность</dt>
+              <dd>максимальна на 1–5 кГц, около 3 кГц</dd>
+            </div>
+          </dl>
+          <p class="note reveal" style="--d:.24s;margin-top:.8rem">
+            Между порогами — 12 порядков: от 10<sup>−12</sup> до 10<sup>0</sup> Вт/м².
+          </p>
+
+          <p class="takeaway reveal" style="--d:.3s">
+            <b>Поэтому шкалу берут логарифмической:</b> ухо сжимает огромный диапазон
+            интенсивностей в привычное «тихо — громко».
+          </p>
+        </div>
+
+        <figure class="stage reveal" style="--d:.12s">
+          <div class="amp-labels" aria-hidden="true">
+            <span style="top:16%">порог слышимости</span>
+            <span style="top:47%">болевой порог</span>
+          </div>
+          <canvas id="cv-amp" aria-hidden="true"></canvas>
+          <figcaption>Амплитуда: порог и болевой порог (условно)</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 08. СПЕКТР ============ -->
+  <section class="slide" aria-label="Тон и шум, спектры">
+    <header class="slide-head">
+      <span class="kicker kicker--accent">07 · Спектр</span>
+      <span class="kicker">§6 · Звуковые волны</span>
+    </header>
+
+    <div class="slide-main">
+      <h2 class="reveal">Тон и шум: два разных спектра</h2>
+
+      <div class="duo">
+        <figure class="stage reveal" style="--d:.1s">
+          <canvas id="cv-tone" aria-hidden="true"></canvas>
+          <figcaption>Тон — одна частота, линейчатый спектр</figcaption>
+        </figure>
+
+        <figure class="stage reveal" style="--d:.18s">
+          <canvas id="cv-noise" aria-hidden="true"></canvas>
+          <figcaption>Шум — сплошной спектр</figcaption>
+        </figure>
+      </div>
+
+      <p class="note reveal" style="--d:.26s;margin-top:clamp(.6rem,1.6vh,1rem)">
+        Музыкальный тон — гармоническое колебание одной частоты. Шум — наложение множества
+        беспорядочных колебаний с близкими амплитудами и разными частотами.
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ 09. СУБЪЕКТИВНЫЕ ХАРАКТЕРИСТИКИ ============ -->
+  <section class="slide" aria-label="Субъективные характеристики звука">
+    <header class="slide-head">
+      <span class="kicker kicker--accent">08 · Восприятие</span>
+      <span class="kicker">§6 · Звуковые волны</span>
+    </header>
+
+    <div class="slide-main">
+      <div class="split" style="grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)">
+        <div class="col">
+          <h2 class="reveal">Что мы слышим</h2>
+          <dl class="facts reveal" style="--d:.1s">
+            <div>
+              <dt>Громкость</dt>
+              <dd>субъективная сила звука; зависит от интенсивности и от чувствительности уха на данной частоте</dd>
+            </div>
+            <div>
+              <dt>Высота тона</dt>
+              <dd>определяется частотой: чем больше ν, тем выше тон</dd>
+            </div>
+            <div>
+              <dt>Тембр</dt>
+              <dd>окраска звука; задаётся набором обертонов — по нему отличаем скрипку от рояля</dd>
+            </div>
+          </dl>
+          <p class="note reveal" style="--d:.2s;margin-top:1rem">
+            Обертоны — высшие гармоники, сопровождающие основной тон. Их число,
+            частоты и интенсивность создают индивидуальный голос инструмента.
+          </p>
+
+          <p class="takeaway reveal" style="--d:.26s">
+            <b>Вывод:</b> физика даёт частоту и амплитуду, а громкость, высоту и тембр
+            добавляет наш слух.
+          </p>
+        </div>
+
+        <figure class="stage reveal" style="--d:.14s">
+          <div class="legend" aria-hidden="true">
+            <span><i></i>основной тон</span>
+            <span><i class="accent"></i>реальный звук</span>
+          </div>
+          <canvas id="cv-timbre" aria-hidden="true"></canvas>
+          <figcaption>Один и тот же тон у скрипки и рояля</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 10. СКОРОСТЬ ============ -->
+  <section class="slide" aria-label="Скорость звука">
+    <header class="slide-head">
+      <span class="kicker kicker--accent">09 · Скорость</span>
+      <span class="kicker">§6 · Звуковые волны</span>
+    </header>
+
+    <div class="slide-main">
+      <div class="split" style="grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)">
+        <div class="col">
+          <h2 class="reveal">Скорость зависит от среды</h2>
+          <p class="lead reveal" style="--d:.06s">
+            Общее правило: v<sub>газ</sub> &lt; v<sub>жидкость</sub> &lt; v<sub>твёрдое тело</sub>.
+          </p>
+
+          <div class="bars">
+            <div class="bar-row reveal" style="--d:.1s">
+              <span class="bar-name">Воздух · 0 °C<em>газ</em></span>
+              <div class="bar-track"><i class="bar-fill bar-fill--ink" style="--w:6.2%;--d:.2s"></i></div>
+              <span class="bar-val">331 м/с</span>
+            </div>
+            <div class="bar-row reveal" style="--d:.14s">
+              <span class="bar-name">Воздух · 20 °C<em>газ</em></span>
+              <div class="bar-track"><i class="bar-fill bar-fill--ink" style="--w:6.5%;--d:.25s"></i></div>
+              <span class="bar-val">343 м/с</span>
+            </div>
+            <div class="bar-row reveal" style="--d:.18s">
+              <span class="bar-name">Вода · 20 °C<em>жидкость</em></span>
+              <div class="bar-track"><i class="bar-fill bar-fill--soft" style="--w:28.1%;--d:.3s"></i></div>
+              <span class="bar-val">1490 м/с</span>
+            </div>
+            <div class="bar-row reveal" style="--d:.22s">
+              <span class="bar-name">Сталь<em>твёрдое тело</em></span>
+              <div class="bar-track"><i class="bar-fill" style="--w:95.3%;--d:.35s"></i></div>
+              <span class="bar-val bar-val--accent">5050 м/с</span>
+            </div>
+            <div class="bar-row reveal" style="--d:.26s">
+              <span class="bar-name">Стекло<em>твёрдое тело</em></span>
+              <div class="bar-track"><i class="bar-fill" style="--w:100%;--d:.4s"></i></div>
+              <span class="bar-val bar-val--accent">5300 м/с</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="col reveal" style="--d:.2s">
+          <div class="callout">
+            <span class="kicker kicker--accent">Правило</span>
+            <p>В газах скорость звука растёт пропорционально √T, где T — абсолютная температура.</p>
+            <p class="note">Поэтому в холодном воздухе звук идёт медленнее, чем в тёплом.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 11. ФОРМУЛЫ ============ -->
+  <section class="slide" aria-label="Формулы длины волны и эхолокации">
+    <header class="slide-head">
+      <span class="kicker kicker--accent">10 · Формулы</span>
+      <span class="kicker">§6 · Звуковые волны</span>
+    </header>
+
+    <div class="slide-main">
+      <div class="split" style="grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr)">
+        <div class="col">
+          <h2 class="reveal">Длина волны<br>и эхолокация</h2>
+
+          <div class="formula-block">
+            <div class="reveal" style="--d:.08s">
+              <div class="formula">
+                <span>v = <span class="frac"><span class="num">λ</span><span class="den">T</span></span> = λν</span>
+                <span class="arrow">→</span>
+                <span>λ = <span class="frac"><span class="num">v</span><span class="den">ν</span></span></span>
+              </div>
+              <p class="formula-note">v — скорость звука, λ — длина волны, T — период, ν — частота.</p>
+            </div>
+
+            <div class="reveal" style="--d:.16s">
+              <div class="formula">
+                <span>2s = v · t</span>
+                <span class="arrow">→</span>
+                <span>s = <span class="frac"><span class="num">v · t</span><span class="den">2</span></span></span>
+              </div>
+              <p class="formula-note">
+                s — расстояние до преграды или дефекта, t — время от посылки импульса
+                до приёма отражённого сигнала. Двойка — потому что волна проходит путь туда и обратно.
+              </p>
+            </div>
+          </div>
+
+          <p class="takeaway reveal" style="--d:.24s">
+            <b>Смысл:</b> первая формула связывает волну с частотой,
+            вторая превращает время задержки в расстояние.
+          </p>
+        </div>
+
+        <figure class="stage reveal" style="--d:.14s">
+          <canvas id="cv-echo" aria-hidden="true"></canvas>
+          <figcaption>Импульс ушёл, отразился и вернулся</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 12. ПРИМЕНЕНИЕ ============ -->
+  <section class="slide" aria-label="Применение">
+    <header class="slide-head">
+      <span class="kicker kicker--accent">11 · Применение</span>
+      <span class="kicker">§6 · Звуковые волны</span>
+    </header>
+
+    <div class="slide-main">
+      <h2 class="reveal">Где это работает</h2>
+
+      <div class="cards">
+        <!-- УЗИ -->
+        <article class="card reveal" style="--d:.08s">
+          <h3>УЗИ</h3>
+          <span class="card-spec">2–18 МГц</span>
+          <div class="card-art">
+            <svg viewBox="0 0 240 150" role="img" aria-label="Схема ультразвукового исследования">
+              <path class="s-line" d="M26 132 Q120 114 214 132"/>
+              <rect class="s-fill" x="102" y="8" width="36" height="15" rx="3"/>
+              <path class="s-wave" style="animation-delay:0s" d="M76 34 A46 40 0 0 0 164 34"/>
+              <path class="s-wave" style="animation-delay:.6s" d="M64 34 A58 52 0 0 0 176 34"/>
+              <path class="s-wave" style="animation-delay:1.2s" d="M52 34 A70 64 0 0 0 188 34"/>
+              <circle cx="120" cy="123" r="14" fill="none" stroke="#2c5878" stroke-opacity=".22"/>
+              <circle class="s-accent" cx="120" cy="123" r="5"/>
+            </svg>
+          </div>
+          <p>Ультразвук отражается от границ тканей — врач получает изображение без операции.</p>
+        </article>
+
+        <!-- Дефектоскопия -->
+        <article class="card reveal" style="--d:.16s">
+          <h3>Дефектоскопия</h3>
+          <span class="card-spec">1–10 МГц</span>
+          <div class="card-art">
+            <svg viewBox="0 0 240 150" role="img" aria-label="Схема ультразвуковой дефектоскопии">
+              <rect class="s-line" x="26" y="80" width="188" height="22" rx="2"/>
+              <rect class="s-fill" x="40" y="56" width="26" height="13" rx="2"/>
+              <rect x="146" y="80" width="4" height="22" fill="#a9563a" opacity=".8"/>
+              <circle class="s-pulse" cx="60" cy="91" r="6" fill="#2c5878"/>
+            </svg>
+          </div>
+          <p>Импульс проходит деталь и отражается от внутренней трещины — её видно по времени возврата.</p>
+        </article>
+
+        <!-- Эхолот -->
+        <article class="card reveal" style="--d:.24s">
+          <h3>Эхолот</h3>
+          <span class="card-spec">20–200 кГц</span>
+          <div class="card-art">
+            <svg viewBox="0 0 240 150" role="img" aria-label="Схема эхолота">
+              <path class="s-line" d="M18 44 H222"/>
+              <path class="s-fill" d="M103 30 L137 30 L128 44 L112 44 Z"/>
+              <line x1="120" y1="44" x2="120" y2="112" stroke="#2c5878" stroke-opacity=".4" stroke-width="1.6" stroke-dasharray="4 7"/>
+              <path class="s-line" d="M28 124 Q120 108 212 124"/>
+              <circle cx="120" cy="115" r="12" fill="none" stroke="#2c5878" stroke-opacity=".22"/>
+              <circle class="s-dive" cx="120" cy="55" r="6" fill="#2c5878"/>
+            </svg>
+          </div>
+          <p>Звук доходит до дна и возвращается: по времени измеряют глубину и находят рыбу.</p>
+        </article>
+      </div>
+
+      <p class="takeaway reveal" style="--d:.34s">
+        <b>Общее:</b> импульс уходит, отражается и возвращается, а время возврата
+        превращается в расстояние — s = v·t / 2.
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ 13. ИТОГ ============ -->
+  <section class="slide slide--dark closing-slide" aria-label="Итоги">
+    <div class="closing-bg" aria-hidden="true"><canvas id="cv-close"></canvas></div>
+
+    <header class="slide-head">
+      <span class="kicker">Итог</span>
+      <span class="kicker">§6 · Звуковые волны</span>
+    </header>
+
+    <div class="slide-main">
+      <h2 class="reveal">Три главных вывода</h2>
+
+      <div class="closing-list">
+        <div class="closing-item reveal" style="--d:.08s">
+          <b>01</b>
+          <span>Звук — механическая волна, и ей обязательно нужна упругая среда.</span>
+        </div>
+        <div class="closing-item reveal" style="--d:.16s">
+          <b>02</b>
+          <span>Человек слышит 16 Гц – 20 кГц; ниже — инфразвук, выше — ультразвук.</span>
+        </div>
+        <div class="closing-item reveal" style="--d:.24s">
+          <b>03</b>
+          <span>Связь v = λν и формула s = vt/2 лежат в основе эхолокации и дефектоскопии.</span>
+        </div>
+      </div>
+
+      <div class="signature reveal" style="--d:.34s">
+        <div class="author">
+          <span class="kicker">Спасибо за внимание</span>
+          <span class="author-name">Губикций Тимофей · 11 класс</span>
+        </div>
+        <span class="kicker">Физика · §6</span>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div class="hud" aria-hidden="true">
+  <span class="hud-count"><b>01</b><i>/</i>13</span>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ----------------------------------------------------------
+     Навигация
+     ---------------------------------------------------------- */
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var total = slides.length;
+  var progress = document.querySelector('.progress i');
+  var counter = document.querySelector('.hud-count');
+  var hint = document.querySelector('.hint');
+  var current = 0;
+  var lockUntil = 0;
+
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+
+  function paint(index) {
+    slides.forEach(function (s, i) { s.classList.toggle('active', i === index); });
+    progress.style.width = ((index + 1) / total * 100) + '%';
+    counter.innerHTML = '<b>' + pad(index + 1) + '</b><i>/</i>' + total;
+    document.body.dataset.theme =
+      slides[index].classList.contains('slide--dark') ? 'dark' : 'light';
+  }
+
+  function go(index) {
+    index = Math.max(0, Math.min(total - 1, index));
+    if (index === current) return;
+    current = index;
+    paint(index);
+    lockUntil = Date.now() + 560;
+    window.scrollTo({
+      top: index * window.innerHeight,
+      behavior: 'smooth'
+    });
+    if (hint) hint.classList.add('is-hidden');
+  }
+
+  // активный слайд по положению прокрутки (колесо, тачпад, скроллбар)
+  // дебаунс: во время изменения размера окна не «прыгаем» на соседний слайд
+  var scrollTimer = null;
+  window.addEventListener('scroll', function () {
+    clearTimeout(scrollTimer);
+    scrollTimer = setTimeout(function () {
+      var i = 0;
+      var bestD = Infinity;
+      for (var k = 0; k < total; k++) {
+        var d = Math.abs(slides[k].offsetTop - window.scrollY);
+        if (d < bestD) { bestD = d; i = k; }
+      }
+      if (i !== current) {
+        current = i;
+        paint(i);
+      }
+    }, 110);
+  }, { passive: true });
+
+  // клавиатура и презентер-кликер
+  var nextKeys = ['ArrowDown', 'ArrowRight', 'PageDown', ' ', 'Spacebar', 'Enter'];
+  var prevKeys = ['ArrowUp', 'ArrowLeft', 'PageUp'];
+
+  document.addEventListener('keydown', function (e) {
+    if (e.defaultPrevented) return;
+
+    if (e.key === 'f' || e.key === 'F') {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen &&
+          document.documentElement.requestFullscreen();
+      } else {
+        document.exitFullscreen && document.exitFullscreen();
+      }
+      return;
+    }
+
+    if (e.key === 'Home') { e.preventDefault(); go(0); return; }
+    if (e.key === 'End') { e.preventDefault(); go(total - 1); return; }
+
+    if (Date.now() < lockUntil) return;
+
+    if (nextKeys.indexOf(e.key) > -1) {
+      e.preventDefault();
+      go(current + 1);
+    } else if (prevKeys.indexOf(e.key) > -1) {
+      e.preventDefault();
+      go(current - 1);
+    }
+  });
+
+  // колесо: ровно один слайд за жест
+  var wheelLock = 0;
+  window.addEventListener('wheel', function (e) {
+    if (Math.abs(e.deltaY) < 10) return;
+    e.preventDefault();
+    var now = Date.now();
+    if (now - wheelLock < 700) return;
+    wheelLock = now;
+    go(current + (e.deltaY > 0 ? 1 : -1));
+  }, { passive: false });
+
+  // свайп
+  var touchStartY = 0;
+  window.addEventListener('touchstart', function (e) {
+    touchStartY = e.touches[0].clientY;
+  }, { passive: true });
+  window.addEventListener('touchend', function (e) {
+    var dy = e.changedTouches[0].clientY - touchStartY;
+    if (Math.abs(dy) > 55) go(current + (dy < 0 ? 1 : -1));
+  }, { passive: true });
+
+  paint(0);
+
+  /* ----------------------------------------------------------
+     Canvas-анимации (без библиотек)
+     ---------------------------------------------------------- */
+  var COL = {
+    ink: '#1a1b1d',
+    muted: '#8a8e94',
+    line: 'rgba(26,27,29,.10)',
+    accent: '#2c5878',
+    soft: '#9db9cd',
+    warm: '#a9563a',
+    pale: 'rgba(44,88,120,'
+  };
+
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var canvases = [];
+
+  function addCanvas(id, draw) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    var ctx = el.getContext('2d');
+    var item = { el: el, ctx: ctx, draw: draw, w: 1, h: 1, t0: performance.now() };
+
+    item.resize = function () {
+      var r = el.getBoundingClientRect();
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      item.w = Math.max(1, r.width);
+      item.h = Math.max(1, r.height);
+      el.width = Math.round(item.w * dpr);
+      el.height = Math.round(item.h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+
+    item.resize();
+    canvases.push(item);
+  }
+
+  /* --- 1. Волны на тёмных слайдах (титул и финал) --- */
+  function darkWaves(ctx, w, h, t) {
+    var rows = [
+      { amp: h * 0.22, k: 2.0, sp: 0.55, a: 0.16, lw: 1.1, col: '#ffffff' },
+      { amp: h * 0.15, k: 3.1, sp: -0.8, a: 0.22, lw: 1.2, col: '#ffffff' },
+      { amp: h * 0.10, k: 4.6, sp: 1.15, a: 0.62, lw: 1.6, col: '#7fa9c6' }
+    ];
+
+    rows.forEach(function (row) {
+      ctx.beginPath();
+      for (var x = 0; x <= w; x += 2) {
+        var y = h * 0.6 + row.amp * Math.sin((x / w) * Math.PI * 2 * row.k - t * row.sp);
+        if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.globalAlpha = row.a;
+      ctx.strokeStyle = row.col;
+      ctx.lineWidth = row.lw;
+      ctx.stroke();
+      ctx.globalAlpha = 1;
+    });
+  }
+
+  addCanvas('cv-title', darkWaves);
+  addCanvas('cv-close', darkWaves);
+
+  /* --- 2. Расходящиеся кольца --- */
+  addCanvas('cv-rings', function (ctx, w, h, t) {
+    var cx = w * 0.5;
+    var cy = h * 0.5;
+    var maxR = Math.min(w, h) * 0.5;
+    var period = 3.4;
+    var rings = 5;
+
+    ctx.lineWidth = 2;
+    for (var i = 0; i < rings; i++) {
+      var p = ((t / period) + i / rings) % 1;
+      var r = p * maxR;
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.strokeStyle = 'rgba(44,88,120,' + (0.62 * (1 - p) * (1 - p)) + ')';
+      ctx.stroke();
+    }
+
+    // источник: лёгкая пульсация
+    var pulse = 0.5 + 0.5 * Math.sin(t * 3);
+    ctx.beginPath();
+    ctx.arc(cx, cy, 4 + pulse * 3, 0, Math.PI * 2);
+    ctx.fillStyle = COL.accent;
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.arc(cx, cy, 11 + pulse * 5, 0, Math.PI * 2);
+    ctx.strokeStyle = 'rgba(44,88,120,.18)';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+  });
+
+  /* --- 3. Продольная волна: частицы + график плотности --- */
+  addCanvas('cv-long', function (ctx, w, h, t) {
+    var padX = w * 0.07;
+    var span = w - padX * 2;
+    var n = 46;
+    var spacing = span / (n - 1);
+    var k = (Math.PI * 2 * 2.2) / span;
+    var amp = 0.72 / k;                 // A·k < 1 — частицы не обгоняют друг друга
+    var omega = 2 * Math.PI * 0.30;
+    var rowY = h * 0.30;
+
+    var baseR = Math.max(3.5, Math.min(9.5, spacing * 0.34));
+
+    // ось частиц
+    ctx.beginPath();
+    ctx.moveTo(padX * 0.55, rowY);
+    ctx.lineTo(w - padX * 0.55, rowY);
+    ctx.strokeStyle = COL.line;
+    ctx.lineWidth = 1;
+    ctx.stroke();
+
+    // сами частицы: сгущаются и разрежаются
+    for (var i = 0; i < n; i++) {
+      var x0 = padX + i * spacing;
+      var phase = k * x0 - omega * t;
+      var x = x0 + amp * Math.sin(phase);
+      var compression = 1 + amp * k * Math.cos(phase);   // dx/dx0
+      var dens = 1 / compression;                        // >1 — сжатие
+
+      var alpha = Math.max(0.18, Math.min(0.95, 0.45 * dens + 0.10));
+      var r = baseR * Math.max(0.72, Math.min(1.15, dens));
+
+      ctx.beginPath();
+      ctx.arc(x, rowY, r, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(44,88,120,' + alpha.toFixed(3) + ')';
+      ctx.fill();
+    }
+
+    // график плотности среды
+    var gy = h * 0.72;
+    var gAmp = h * 0.15;
+
+    ctx.beginPath();
+    ctx.moveTo(padX, gy);
+    ctx.lineTo(w - padX, gy);
+    ctx.strokeStyle = 'rgba(26,27,29,.10)';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+
+    // заливка между кривой и нулём
+    ctx.beginPath();
+    ctx.moveTo(padX, gy);
+    for (var px = padX; px <= w - padX; px += 2) {
+      var val = -Math.cos(k * px - omega * t);
+      ctx.lineTo(px, gy - val * gAmp);
+    }
+    ctx.lineTo(w - padX, gy);
+    ctx.closePath();
+    ctx.fillStyle = 'rgba(44,88,120,.10)';
+    ctx.fill();
+
+    // сама кривая
+    ctx.beginPath();
+    for (var px2 = padX; px2 <= w - padX; px2 += 2) {
+      var val2 = -Math.cos(k * px2 - omega * t);
+      var y2 = gy - val2 * gAmp;
+      if (px2 === padX) ctx.moveTo(px2, y2); else ctx.lineTo(px2, y2);
+    }
+    ctx.strokeStyle = COL.accent;
+    ctx.lineWidth = 2;
+    ctx.lineJoin = 'round';
+    ctx.stroke();
+  });
+
+  /* --- 4. Воздух и вакуум --- */
+  addCanvas('cv-vacuum', function (ctx, w, h, t) {
+    var mid = w / 2;
+
+    // разделитель
+    ctx.beginPath();
+    ctx.moveTo(mid, h * 0.06);
+    ctx.lineTo(mid, h * 0.94);
+    ctx.setLineDash([3, 6]);
+    ctx.strokeStyle = 'rgba(26,27,29,.18)';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // левая половина — воздух: волны бегут
+    var cx1 = w * 0.25;
+    var cy = h * 0.55;
+    var maxR = Math.min(w * 0.24, h * 0.42);
+    var period = 3.0;
+
+    ctx.lineWidth = 2;
+    for (var i = 0; i < 5; i++) {
+      var p = ((t / period) + i / 5) % 1;
+      ctx.beginPath();
+      ctx.arc(cx1, cy, p * maxR, 0, Math.PI * 2);
+      ctx.strokeStyle = 'rgba(44,88,120,' + (0.72 * (1 - p)) + ')';
+      ctx.stroke();
+    }
+
+    // правая половина — вакуум: источник колеблется, но волна не идёт
+    var cx2 = w * 0.75;
+    var R = Math.min(w * 0.085, h * 0.11, 54);
+
+    ctx.beginPath();
+    ctx.arc(cx2, cy, 6, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(26,27,29,.62)';
+    ctx.fill();
+
+    // знак «звука нет»: синусоида в круге, перечёркнутая по диагонали
+    var gy = cy + R * 2.05;
+
+    ctx.beginPath();
+    ctx.arc(cx2, gy, R, 0, Math.PI * 2);
+    ctx.strokeStyle = 'rgba(26,27,29,.26)';
+    ctx.lineWidth = 1.8;
+    ctx.stroke();
+
+    ctx.beginPath();
+    for (var sx = -R * 0.6; sx <= R * 0.6; sx += 1.5) {
+      var sy = gy + R * 0.17 * Math.sin((sx / (R * 0.6)) * Math.PI * 3);
+      if (sx === -R * 0.6) ctx.moveTo(cx2 + sx, sy); else ctx.lineTo(cx2 + sx, sy);
+    }
+    ctx.strokeStyle = 'rgba(26,27,29,.42)';
+    ctx.lineWidth = 1.8;
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.moveTo(cx2 - R * 0.7, gy - R * 0.7);
+    ctx.lineTo(cx2 + R * 0.7, gy + R * 0.7);
+    ctx.strokeStyle = COL.warm;
+    ctx.lineWidth = 2.4;
+    ctx.lineCap = 'round';
+    ctx.stroke();
+    ctx.lineCap = 'butt';
+  });
+
+  /* --- 5. Амплитуда: порог и болевой порог --- */
+  addCanvas('cv-amp', function (ctx, w, h, t) {
+    function waveRow(centerY, amp, color, lw, speed) {
+      ctx.beginPath();
+      for (var x = 0; x <= w; x += 2) {
+        var y = centerY + amp * Math.sin((x / w) * Math.PI * 2 * 3.2 - t * speed);
+        if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.strokeStyle = color;
+      ctx.lineWidth = lw;
+      ctx.lineJoin = 'round';
+      ctx.stroke();
+    }
+
+    // осевые линии
+    [h * 0.28, h * 0.72].forEach(function (y) {
+      ctx.beginPath();
+      ctx.moveTo(0, y);
+      ctx.lineTo(w, y);
+      ctx.strokeStyle = 'rgba(26,27,29,.07)';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+    });
+
+    waveRow(h * 0.28, h * 0.045, 'rgba(26,27,29,.62)', 1.6, 2.0);
+    waveRow(h * 0.72, h * 0.185, COL.accent, 2.2, 2.4);
+  });
+
+  /* --- вспомогательные --- */
+  function drawTrace(ctx, x, y, w, h, fn) {
+    var steps = Math.max(80, Math.min(420, Math.floor(w / 2)));
+    ctx.beginPath();
+    for (var i = 0; i <= steps; i++) {
+      var p = i / steps;
+      var px = x + p * w;
+      var py = y + h / 2 + fn(p) * h * 0.42;
+      if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.stroke();
+  }
+
+  function drawBars(ctx, x, y, w, h, heights, color) {
+    var n = heights.length;
+    var slot = w / n;
+    var bw = Math.max(2, slot * 0.42);
+    var base = y + h;
+
+    ctx.fillStyle = color;
+    for (var i = 0; i < n; i++) {
+      if (heights[i] <= 0) continue;
+      var bh = Math.max(1.5, heights[i] * h);
+      var bx = x + slot * (i + 0.5) - bw / 2;
+      ctx.fillRect(bx, base - bh, bw, bh);
+    }
+  }
+
+  /* --- 6. Тон --- */
+  addCanvas('cv-tone', function (ctx, w, h, t) {
+    var pad = w * 0.07;
+    var innerW = w - pad * 2;
+
+    ctx.strokeStyle = 'rgba(44,88,120,.75)';
+    ctx.lineWidth = 1.3;
+    drawTrace(ctx, pad, h * 0.10, innerW, h * 0.30, function (p) {
+      return Math.sin(p * Math.PI * 2 * 5 - t * 2.2);
+    });
+
+    // базовая линия спектра
+    ctx.beginPath();
+    ctx.moveTo(pad, h * 0.92);
+    ctx.lineTo(pad + innerW, h * 0.92);
+    ctx.strokeStyle = COL.line;
+    ctx.lineWidth = 1;
+    ctx.stroke();
+
+    // засечки возможных частот — на них нет энергии
+    var slots = 9;
+    var slotW = innerW / slots;
+    for (var s = 0; s < slots; s++) {
+      var tx = pad + slotW * (s + 0.5);
+      ctx.beginPath();
+      ctx.moveTo(tx, h * 0.92);
+      ctx.lineTo(tx, h * 0.92 + 7);
+      ctx.strokeStyle = 'rgba(26,27,29,.22)';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+    }
+
+    drawBars(ctx, pad, h * 0.52, innerW, h * 0.40,
+      [0, 0, 0, 0, 0.97, 0, 0, 0, 0], COL.accent);
+  });
+
+  /* --- 7. Шум --- */
+  var noiseHeights = (function () {
+    var arr = [];
+    for (var i = 0; i < 30; i++) {
+      arr.push(0.18 + 0.78 * Math.abs(Math.sin(i * 12.9898 + 4.1414)));
+    }
+    return arr;
+  })();
+
+  addCanvas('cv-noise', function (ctx, w, h, t) {
+    var pad = w * 0.07;
+    var innerW = w - pad * 2;
+
+    ctx.strokeStyle = 'rgba(26,27,29,.45)';
+    ctx.lineWidth = 1.1;
+    drawTrace(ctx, pad, h * 0.10, innerW, h * 0.30, function (p) {
+      return (
+        Math.sin(p * 97 + t * 2.6) * 0.45 +
+        Math.sin(p * 41 - t * 1.9) * 0.35 +
+        Math.sin(p * 13 + t * 1.1) * 0.45
+      ) / 1.25;
+    });
+
+    ctx.beginPath();
+    ctx.moveTo(pad, h * 0.92);
+    ctx.lineTo(pad + innerW, h * 0.92);
+    ctx.strokeStyle = COL.line;
+    ctx.lineWidth = 1;
+    ctx.stroke();
+
+    var heights = noiseHeights.map(function (v, i) {
+      return v * (0.9 + 0.1 * Math.sin(t * 2 + i * 0.7));
+    });
+    drawBars(ctx, pad, h * 0.52, innerW, h * 0.40, heights, 'rgba(26,27,29,.62)');
+  });
+
+  /* --- 8. Тембр --- */
+  addCanvas('cv-timbre', function (ctx, w, h, t) {
+    function sum(theta) {
+      return (
+        Math.sin(theta) +
+        0.52 * Math.sin(2 * theta + 0.9) +
+        0.34 * Math.sin(3 * theta + 1.7) +
+        0.22 * Math.sin(4 * theta + 0.4) +
+        0.13 * Math.sin(5 * theta + 2.3)
+      ) / 2.05;
+    }
+
+    var mid = h * 0.5;
+
+    ctx.beginPath();
+    ctx.moveTo(0, mid);
+    ctx.lineTo(w, mid);
+    ctx.strokeStyle = 'rgba(26,27,29,.08)';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+
+    // основной тон — тонкая линия
+    ctx.beginPath();
+    for (var x = 0; x <= w; x += 2) {
+      var th = (x / w) * Math.PI * 2 * 3 - t * 2.2;
+      var y = mid + (h * 0.34) * 0.55 * Math.sin(th);
+      if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.strokeStyle = 'rgba(26,27,29,.40)';
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+
+    // сумма обертонов — акцент
+    ctx.beginPath();
+    for (var x2 = 0; x2 <= w; x2 += 2) {
+      var th2 = (x2 / w) * Math.PI * 2 * 3 - t * 2.2;
+      var y2 = mid + (h * 0.34) * sum(th2);
+      if (x2 === 0) ctx.moveTo(x2, y2); else ctx.lineTo(x2, y2);
+    }
+    ctx.strokeStyle = COL.accent;
+    ctx.lineWidth = 2.3;
+    ctx.lineJoin = 'round';
+    ctx.stroke();
+  });
+
+  /* --- 9. Эхолокация --- */
+  addCanvas('cv-echo', function (ctx, w, h, t) {
+    var x0 = w * 0.14;
+    var x1 = w * 0.78;
+    var y = h * 0.40;
+    var wallTop = y - h * 0.22;
+    var wallBot = y + h * 0.22;
+    var period = 3.8;
+    var p = (t % period) / period;
+
+    // преграда со штриховкой
+    ctx.fillStyle = 'rgba(26,27,29,.78)';
+    ctx.fillRect(x1, wallTop, 5, wallBot - wallTop);
+
+    ctx.beginPath();
+    for (var hy = wallTop + 6; hy < wallBot; hy += 13) {
+      ctx.moveTo(x1 + 5, hy);
+      ctx.lineTo(x1 + 21, hy - 12);
+    }
+    ctx.strokeStyle = 'rgba(26,27,29,.16)';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+
+    // ось распространения
+    ctx.beginPath();
+    ctx.moveTo(x0, y);
+    ctx.lineTo(x1, y);
+    ctx.setLineDash([5, 9]);
+    ctx.strokeStyle = 'rgba(26,27,29,.16)';
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // излучатель-динамик
+    var sp = Math.min(w * 0.032, 26);
+    ctx.beginPath();
+    ctx.moveTo(x0 - sp, y - sp * 0.5);
+    ctx.lineTo(x0 - sp * 0.1, y - sp * 0.5);
+    ctx.lineTo(x0 + sp * 0.75, y - sp);
+    ctx.lineTo(x0 + sp * 0.75, y + sp);
+    ctx.lineTo(x0 - sp * 0.1, y + sp * 0.5);
+    ctx.lineTo(x0 - sp, y + sp * 0.5);
+    ctx.closePath();
+    ctx.fillStyle = COL.ink;
+    ctx.fill();
+
+    for (var a = 1; a <= 2; a++) {
+      ctx.beginPath();
+      ctx.arc(x0 + sp * 0.75, y, sp * (0.85 + a * 0.55), -0.5, 0.5);
+      ctx.strokeStyle = 'rgba(26,27,29,' + (0.26 / a) + ')';
+      ctx.lineWidth = 1.3;
+      ctx.stroke();
+    }
+
+    // положение импульса: туда — обратно
+    var pos, back;
+    if (p < 0.5) {
+      pos = x0 + (x1 - x0) * (p / 0.5);
+      back = false;
+    } else {
+      pos = x1 - (x1 - x0) * ((p - 0.5) / 0.5);
+      back = true;
+    }
+
+    // пройденный путь
+    ctx.beginPath();
+    ctx.moveTo(back ? x1 : x0, y);
+    ctx.lineTo(pos, y);
+    ctx.strokeStyle = back ? 'rgba(169,86,58,.5)' : 'rgba(44,88,120,.5)';
+    ctx.lineWidth = 2.4;
+    ctx.stroke();
+
+    // импульс
+    ctx.beginPath();
+    ctx.arc(pos, y, 7, 0, Math.PI * 2);
+    ctx.fillStyle = back ? COL.warm : COL.accent;
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.arc(pos, y, 16, 0, Math.PI * 2);
+    ctx.strokeStyle = back ? 'rgba(169,86,58,.28)' : 'rgba(44,88,120,.24)';
+    ctx.lineWidth = 1.4;
+    ctx.stroke();
+
+    // вспышка на преграде в момент отражения
+    var flash = Math.max(0, 1 - Math.abs(p - 0.5) * 14);
+    if (flash > 0) {
+      ctx.beginPath();
+      ctx.arc(x1, y, 8 + 18 * (1 - flash), 0, Math.PI * 2);
+      ctx.strokeStyle = 'rgba(169,86,58,' + (0.55 * flash) + ')';
+      ctx.lineWidth = 1.6;
+      ctx.stroke();
+    }
+
+    // размерная линия s
+    var dimY = wallBot + h * 0.10;
+    ctx.beginPath();
+    ctx.moveTo(x0, dimY);
+    ctx.lineTo(x1, dimY);
+    ctx.strokeStyle = 'rgba(26,27,29,.32)';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+
+    [x0, x1].forEach(function (px) {
+      ctx.beginPath();
+      ctx.moveTo(px, dimY - 6);
+      ctx.lineTo(px, dimY + 6);
+      ctx.stroke();
+    });
+
+    ctx.font = '500 ' + Math.round(Math.max(14, h * 0.028)) + 'px "JetBrains Mono", monospace';
+    ctx.fillStyle = COL.muted;
+    ctx.textAlign = 'center';
+    ctx.fillText('s', (x0 + x1) / 2, dimY - 10);
+  });
+
+  /* ----------------------------------------------------------
+     Цикл отрисовки: рисуем только активный слайд
+     ---------------------------------------------------------- */
+  function frame(now) {
+    if (!document.hidden) {
+      for (var i = 0; i < canvases.length; i++) {
+        var c = canvases[i];
+        var slide = c.el.closest('.slide');
+        if (!slide || !slide.classList.contains('active')) continue;
+
+        var t = reduced ? 1.8 : (now - c.t0) / 1000;
+        c.ctx.clearRect(0, 0, c.w, c.h);
+        c.draw(c.ctx, c.w, c.h, t);
+      }
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+
+  /* пересчёт размеров */
+  var resizeTimer;
+  window.addEventListener('resize', function () {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function () {
+      canvases.forEach(function (c) { c.resize(); });
+      window.scrollTo({ top: slides[current].offsetTop, behavior: 'auto' });
+    }, 160);
+  });
+})();
+</script>
+
+<style>
+/* дополнительные стили, которым нужен контекст выше */
+.stage-labels{
+  position:absolute;
+  top:0;left:0;right:0;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  text-align:center;
+  font-family:var(--font-mono);
+  font-size:var(--mono-size);
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--muted);
+  pointer-events:none;
+}
+.stage-labels span{padding-bottom:.4rem}
+
+.callout{
+  border-left:2px solid var(--accent);
+  padding:clamp(.7rem,1.8vh,1.2rem) 0 clamp(.7rem,1.8vh,1.2rem) clamp(1rem,2vw,1.6rem);
+  display:flex;
+  flex-direction:column;
+  gap:.7rem;
+  max-width:34ch;
+}
+.callout p{
+  font-size:var(--body-size);
+  line-height:1.55;
+  color:var(--ink-soft);
+}
+
+/* короткий вывод внизу колонки — заполняет пустоту и даёт опору для рассказа */
+.takeaway{
+  margin-top:clamp(1rem,3vh,2.2rem);
+  padding-top:clamp(.8rem,2vh,1.5rem);
+  border-top:1px solid var(--line);
+  font-size:var(--body-size);
+  line-height:1.45;
+  color:var(--ink-soft);
+  max-width:44ch;
+}
+.takeaway b{
+  font-weight:600;
+  color:var(--ink);
+}
+
+/* подписи поверх canvas */
+.amp-labels{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+}
+.amp-labels span,
+.canvas-label{
+  position:absolute;
+  left:0;
+  font-family:var(--font-mono);
+  font-size:var(--mono-size);
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--muted);
+  background:var(--paper);
+  padding:.3em .7em .3em 0;
+  pointer-events:none;
+}
+
+.legend{
+  display:flex;
+  gap:clamp(1rem,2vw,1.8rem);
+  font-family:var(--font-mono);
+  font-size:var(--mono-size);
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--muted);
+  padding-bottom:clamp(.5rem,1.2vh,.9rem);
+  flex-wrap:wrap;
+}
+.legend span{display:inline-flex;align-items:center;gap:.5em}
+.legend i{
+  display:inline-block;
+  width:1.6em;
+  height:2px;
+  background:var(--ink);
+  opacity:.32;
+}
+.legend i.accent{background:var(--accent);opacity:1;height:2.5px}
+
+.chain{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:clamp(1rem,3.5vw,3.5rem);
+  margin-top:auto;
+  padding-top:clamp(1rem,2.2vh,1.8rem);
+  border-top:1px solid var(--line);
+  font-family:var(--font-mono);
+  font-size:var(--small-size);
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--muted);
+}
+.chain i{
+  font-style:normal;
+  color:var(--accent);
+  font-size:1.15em;
+}
+
+/* финальный слайд */
+.closing-slide .slide-main{justify-content:flex-start}
+.closing-slide .closing-list{
+  flex:none;
+  align-content:start;
+  gap:0;
+  margin-top:clamp(.8rem,2vh,1.4rem);
+}
+.closing-slide .closing-item{
+  padding:clamp(.8rem,2.1vh,1.5rem) 0;
+}
+.closing-slide .closing-item span{
+  font-size:clamp(1.1rem,1.75vw,1.6rem);
+}
+.closing-slide .signature{
+  margin-top:auto;
+  align-items:flex-end;
+}
+.closing-slide .author-name{
+  font-size:clamp(1.4rem,2.6vw,2.3rem);
+  line-height:1.15;
+}
+.closing-bg{
+  position:absolute;
+  left:0;right:0;bottom:0;
+  height:34%;
+  opacity:.42;
+  pointer-events:none;
+}
+.slide > .closing-bg{position:absolute;z-index:0}
+.closing-bg canvas{width:100%;height:100%}
+</style>
+
+</body>
+</html>
