@@ -1,0 +1,2244 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>Чистая энергия — альтернативные источники · 11 класс</title>
+<meta name="description" content="Презентация: экологичные и безопасные альтернативные источники энергии — солнце, ветер, вода, геотермальная энергия. Почему атомная энергетика слишком небезопасна. Губикций Тимофей, 11 класс.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   1. ТОКЕНЫ
+   ============================================================ */
+:root{
+  --paper:#f4f3ef;
+  --paper-2:#eceae4;
+  --ink:#1a1b1d;
+  --ink-soft:#3d3f42;
+  --muted:#777b81;
+  --line:#d8d5cd;
+  --accent:#2c6a54;
+  --accent-soft:#9cc5b0;
+  --warm:#a9563a;
+  --amber:#a8802c;
+
+  --dark:#15171a;
+  --dark-ink:#f1f0ea;
+  --dark-muted:#8e949b;
+
+  --font-sans:"Manrope","Segoe UI",system-ui,-apple-system,sans-serif;
+  --font-mono:"JetBrains Mono","Consolas",ui-monospace,monospace;
+
+  --title-size:clamp(2rem,5.2vw,4.4rem);
+  --h2-size:clamp(2rem,4vw,3.7rem);
+  --h3-size:clamp(1.15rem,2.1vw,1.9rem);
+  --body-size:clamp(1.05rem,1.62vw,1.62rem);
+  --small-size:clamp(0.9rem,1.12vw,1.15rem);
+  --mono-size:clamp(0.78rem,0.95vw,1rem);
+
+  --pad:clamp(1.2rem,3.2vw,3.5rem);
+  --gap:clamp(1rem,2.2vw,2.4rem);
+}
+
+/* ============================================================
+   2. БАЗА (viewport fit — обязательно)
+   ============================================================ */
+*{box-sizing:border-box}
+
+html{
+  min-height:100%;
+  overflow-x:hidden;
+  scroll-snap-type:y mandatory;
+  background:var(--paper);
+  scrollbar-width:thin;
+  scrollbar-color:rgba(26,27,29,.22) transparent;
+}
+
+body{
+  min-height:100%;
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--font-sans);
+  font-size:var(--body-size);
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+
+img,canvas{display:block;max-width:100%}
+
+/* ============================================================
+   3. СЛАЙД
+   ============================================================ */
+.slide{
+  position:relative;
+  width:100%;
+  height:100vh;
+  height:100dvh;
+  overflow:hidden;
+  scroll-snap-align:start;
+  display:flex;
+  flex-direction:column;
+  padding:calc(var(--pad)*0.62) var(--pad) calc(var(--pad)*0.55);
+  background:var(--paper);
+  color:var(--ink);
+  isolation:isolate;
+}
+
+/* очень тихая точечная сетка — фактура бумаги */
+.slide::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  background-image:radial-gradient(circle at 1px 1px, rgba(26,27,29,.055) 1px, transparent 0);
+  background-size:28px 28px;
+}
+
+.slide > *{position:relative;z-index:1}
+
+/* шапка слайда */
+.slide-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  gap:1.5rem;
+  padding-bottom:clamp(.5rem,1.2vh,.9rem);
+  border-bottom:1px solid var(--line);
+  flex-shrink:0;
+}
+
+.kicker{
+  font-family:var(--font-mono);
+  font-size:var(--mono-size);
+  letter-spacing:.15em;
+  text-transform:uppercase;
+  color:var(--muted);
+  white-space:nowrap;
+}
+.kicker--accent{color:var(--accent)}
+
+.slide-main{
+  flex:1;
+  min-height:0;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  padding-top:clamp(.8rem,2.4vh,2rem);
+  padding-bottom:clamp(.2rem,.8vh,.6rem);
+}
+
+/* ============================================================
+   4. ТИПОГРАФИКА
+   ============================================================ */
+h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.022em;line-height:1.12}
+
+h2{
+  font-size:var(--h2-size);
+  line-height:1.06;
+  margin-bottom:clamp(.6rem,1.6vh,1.1rem);
+  text-wrap:balance;
+}
+
+h3{
+  font-size:var(--h3-size);
+  font-weight:600;
+  letter-spacing:-.01em;
+}
+
+p{margin:0}
+
+.lead{
+  font-size:clamp(1.15rem,1.9vw,1.95rem);
+  line-height:1.45;
+  color:var(--ink-soft);
+  max-width:46ch;
+}
+
+.note{
+  font-size:var(--small-size);
+  color:var(--muted);
+  line-height:1.5;
+  max-width:60ch;
+}
+
+.num{font-family:var(--font-mono);font-variant-numeric:tabular-nums}
+
+/* ============================================================
+   5. РАСКЛАДКИ
+   ============================================================ */
+.split{
+  display:grid;
+  grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);
+  gap:clamp(1.4rem,4vw,4rem);
+  align-items:stretch;
+  height:100%;
+  min-height:0;
+}
+
+.col{
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  min-height:0;
+}
+
+.stage{
+  position:relative;
+  margin:0;
+  display:flex;
+  flex-direction:column;
+  min-height:0;
+  height:100%;
+}
+
+.stage canvas{
+  flex:1 1 auto;
+  width:100%;
+  min-height:0;
+}
+
+.stage figcaption{
+  flex-shrink:0;
+  font-family:var(--font-mono);
+  font-size:var(--mono-size);
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--muted);
+  text-align:center;
+  padding-top:clamp(.4rem,1vh,.75rem);
+}
+
+.duo{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:clamp(1.2rem,3vw,3rem);
+  flex:1;
+  min-height:0;
+}
+
+/* список фактов */
+.facts{
+  display:grid;
+  gap:clamp(.4rem,1.1vh,.85rem);
+  margin:clamp(1rem,2.4vh,1.9rem) 0 0;
+  border-top:1px solid var(--line);
+  padding-top:clamp(.6rem,1.4vh,1rem);
+}
+
+.facts > div{
+  display:grid;
+  grid-template-columns:minmax(6.5rem,.36fr) minmax(0,1fr);
+  gap:clamp(.6rem,1.6vw,1.4rem);
+  align-items:baseline;
+  padding-bottom:clamp(.35rem,.9vh,.6rem);
+  border-bottom:1px solid rgba(26,27,29,.07);
+}
+.facts > div:last-child{border-bottom:0;padding-bottom:0}
+
+dt{
+  font-family:var(--font-mono);
+  font-size:var(--mono-size);
+  letter-spacing:.11em;
+  text-transform:uppercase;
+  color:var(--accent);
+}
+
+dd{
+  margin:0;
+  font-size:var(--body-size);
+  color:var(--ink-soft);
+  line-height:1.45;
+}
+
+/* ============================================================
+   6. ДИАГРАММЫ-ПОЛОСЫ
+   ============================================================ */
+.bars{
+  display:grid;
+  gap:0;
+  margin-top:clamp(.4rem,1vh,.8rem);
+}
+
+.bar-row{
+  display:grid;
+  grid-template-columns:minmax(8rem,13.5rem) minmax(0,1fr) minmax(8rem,15rem);
+  gap:clamp(.8rem,1.8vw,1.6rem);
+  align-items:center;
+  padding:clamp(.7rem,1.9vh,1.4rem) 0;
+  border-bottom:1px solid rgba(26,27,29,.08);
+}
+.bar-row:last-child{border-bottom:0}
+
+.bars--dense .bar-row{
+  padding:clamp(.42rem,1.15vh,.9rem) 0;
+}
+
+.bar-name{
+  font-weight:600;
+  font-size:var(--body-size);
+  letter-spacing:-.01em;
+  line-height:1.2;
+}
+.bar-name em{
+  display:block;
+  font-style:normal;
+  font-family:var(--font-mono);
+  font-size:var(--mono-size);
+  font-weight:400;
+  letter-spacing:.06em;
+  color:var(--muted);
+  margin-top:.2em;
+}
+
+.bar-track{
+  height:clamp(9px,1.3vh,14px);
+  background:rgba(26,27,29,.055);
+  border-radius:999px;
+  overflow:hidden;
+}
+
+.bar-fill{
+  display:block;
+  height:100%;
+  width:0;
+  border-radius:999px;
+  background:var(--accent);
+}
+.bar-fill--soft{background:var(--accent-soft)}
+.bar-fill--ink{background:#585d64}
+.bar-fill--warm{background:var(--warm)}
+
+.slide.active .bar-fill{
+  animation:barGrow 1.15s cubic-bezier(.22,.75,.2,1) both;
+  animation-delay:var(--d,0s);
+}
+@keyframes barGrow{from{width:0}to{width:var(--w)}}
+
+.bar-val{
+  font-family:var(--font-mono);
+  font-size:var(--small-size);
+  color:var(--ink-soft);
+  text-align:left;
+  font-variant-numeric:tabular-nums;
+  line-height:1.35;
+}
+.bar-val--accent{color:var(--accent);font-weight:500}
+.bar-val--warm{color:var(--warm);font-weight:500}
+
+.bar-row--hi .bar-name{color:var(--accent)}
+
+/* ============================================================
+   7. УСЛОВИЯ / ШАГИ (три колонки)
+   ============================================================ */
+.steps{
+  display:grid;
+  grid-auto-rows:1fr;
+  margin-top:clamp(1rem,2.6vh,2rem);
+  flex:1;
+  min-height:0;
+}
+
+.step{
+  display:grid;
+  grid-template-columns:clamp(3.5rem,6vw,5.5rem) minmax(0,.95fr) minmax(0,1.35fr) minmax(0,.85fr);
+  align-items:center;
+  gap:clamp(1rem,2.6vw,2.6rem);
+  border-top:1px solid var(--line);
+  padding:clamp(.6rem,1.6vh,1.2rem) 0;
+}
+.step:last-child{border-bottom:1px solid var(--line)}
+
+.step-num{
+  font-family:var(--font-mono);
+  font-size:clamp(1.5rem,2.6vw,2.2rem);
+  font-weight:400;
+  line-height:1;
+  color:var(--accent-soft);
+  letter-spacing:-.02em;
+}
+.step h3{margin:0}
+.step p{
+  margin:0;
+  font-size:var(--body-size);
+  color:var(--ink-soft);
+  line-height:1.45;
+}
+.step-eg{
+  font-family:var(--font-mono);
+  font-size:var(--mono-size);
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--muted);
+  text-align:right;
+  line-height:1.5;
+}
+
+/* ============================================================
+   8. КАРТОЧКИ
+   ============================================================ */
+.cards{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:clamp(1rem,2.4vw,2rem);
+  flex:1;
+  min-height:0;
+  margin-top:clamp(.6rem,1.6vh,1.2rem);
+}
+
+.card{
+  display:flex;
+  flex-direction:column;
+  min-height:0;
+  padding-top:clamp(.8rem,1.8vh,1.3rem);
+  border-top:1px solid var(--line);
+}
+
+.card-art{
+  flex:1 1 auto;
+  min-height:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:clamp(.4rem,1vh,.8rem) 0;
+}
+.card-art svg{
+  width:auto;
+  height:100%;
+  max-height:min(38vh,400px);
+  max-width:100%;
+  overflow:visible;
+}
+
+.card h3{margin-bottom:.2rem}
+.card-spec{
+  display:block;
+  font-family:var(--font-mono);
+  font-size:var(--mono-size);
+  letter-spacing:.08em;
+  color:var(--accent);
+  margin-bottom:.4rem;
+}
+.card p{
+  font-size:var(--small-size);
+  color:var(--muted);
+  line-height:1.45;
+  max-width:32ch;
+}
+
+/* SVG-анимации внутри карточек */
+.s-line{fill:none;stroke:#c6c2ba;stroke-width:1.6}
+.s-fill{fill:var(--ink);opacity:.85}
+.s-accent{fill:var(--accent)}
+.s-wave{
+  fill:none;
+  stroke:var(--accent);
+  stroke-width:2;
+  stroke-linecap:round;
+  stroke-dasharray:220;
+  stroke-dashoffset:220;
+  animation:draw 2.6s linear infinite;
+}
+@keyframes draw{
+  0%{stroke-dashoffset:220;opacity:0}
+  12%{opacity:1}
+  72%{stroke-dashoffset:0;opacity:1}
+  100%{stroke-dashoffset:0;opacity:0}
+}
+
+.s-glow{animation:glow 2.8s ease-in-out infinite}
+@keyframes glow{
+  0%,100%{opacity:.25}
+  50%{opacity:.9}
+}
+
+.s-spin{
+  animation:spin 5.5s linear infinite;
+  transform-box:fill-box;
+  transform-origin:center;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ============================================================
+   9. МАТРИЦА СРАВНЕНИЯ
+   ============================================================ */
+.matrix-wrap{
+  margin-top:clamp(.4rem,1.2vh,.9rem);
+  min-height:0;
+}
+.matrix{
+  width:100%;
+  border-collapse:collapse;
+}
+.matrix th{
+  font-family:var(--font-mono);
+  font-size:var(--mono-size);
+  font-weight:400;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--muted);
+  text-align:center;
+  padding:0 .4rem clamp(.45rem,1.1vh,.75rem);
+  border-bottom:1px solid var(--line);
+  vertical-align:bottom;
+  white-space:nowrap;
+}
+.matrix th:first-child{text-align:left;padding-left:0}
+.matrix td{
+  padding:clamp(.42rem,1.12vh,.9rem) .4rem;
+  border-bottom:1px solid rgba(26,27,29,.08);
+  vertical-align:middle;
+  color:var(--ink-soft);
+  font-size:var(--small-size);
+  text-align:center;
+}
+.matrix tr:last-child td{border-bottom:0}
+.matrix td:first-child{
+  text-align:left;
+  padding-left:0;
+  font-weight:600;
+  font-size:var(--body-size);
+  color:var(--ink);
+  letter-spacing:-.01em;
+  white-space:nowrap;
+}
+.lvl{
+  display:inline-flex;
+  align-items:center;
+  gap:.5em;
+  font-family:var(--font-mono);
+  font-size:var(--mono-size);
+  letter-spacing:.05em;
+  white-space:nowrap;
+}
+.lvl i{
+  display:inline-block;
+  width:.62em;
+  height:.62em;
+  border-radius:50%;
+  background:currentColor;
+  flex-shrink:0;
+}
+.lvl--low{color:var(--accent)}
+.lvl--mid{color:var(--amber)}
+.lvl--high{color:var(--warm)}
+.matrix tr.is-danger td{background:rgba(169,86,58,.055)}
+.matrix tr.is-danger td:first-child{color:var(--warm)}
+.matrix tr.is-danger .lvl--low{color:var(--accent)}
+
+/* ============================================================
+   10. ТИТУЛЬНЫЙ И ФИНАЛЬНЫЙ СЛАЙДЫ
+   ============================================================ */
+.slide--dark{
+  background:var(--dark);
+  color:var(--dark-ink);
+}
+.slide--dark::before{
+  background-image:radial-gradient(circle at 1px 1px, rgba(255,255,255,.055) 1px, transparent 0);
+}
+.slide--dark .kicker{color:var(--dark-muted)}
+.slide--dark .lead{color:#c8c6bf}
+.slide--dark .note{color:var(--dark-muted)}
+.slide--dark .slide-head{border-bottom-color:rgba(255,255,255,.14)}
+
+.title-slide{
+  padding:calc(var(--pad)*0.55) var(--pad) calc(var(--pad)*0.5);
+  justify-content:space-between;
+}
+
+.title-bg{
+  position:absolute;
+  left:0;right:0;bottom:0;
+  height:42%;
+  z-index:0;
+  opacity:.9;
+}
+.title-bg canvas{width:100%;height:100%}
+
+.title-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  gap:1.5rem;
+  flex-shrink:0;
+}
+
+.title-main{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:clamp(.8rem,2.4vh,1.8rem);
+  padding-bottom:clamp(2rem,7vh,5rem);
+}
+
+.title-main h1{
+  font-size:clamp(2.6rem,8.4vw,7.6rem);
+  line-height:.94;
+  letter-spacing:-.045em;
+  font-weight:700;
+}
+
+.title-sub{
+  font-size:clamp(.95rem,1.45vw,1.4rem);
+  line-height:1.45;
+  color:#b9b7b0;
+  max-width:44ch;
+}
+
+.title-bottom{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-end;
+  gap:1.5rem;
+  flex-shrink:0;
+}
+
+.author{display:flex;flex-direction:column;gap:.25rem}
+.author-name{
+  font-size:clamp(1rem,1.5vw,1.35rem);
+  font-weight:600;
+  letter-spacing:-.01em;
+}
+
+.hint{
+  font-family:var(--font-mono);
+  font-size:var(--mono-size);
+  letter-spacing:.1em;
+  color:var(--dark-muted);
+  text-transform:uppercase;
+  transition:opacity .5s ease;
+}
+.hint.is-hidden{opacity:0}
+
+.closing-list{
+  display:grid;
+  gap:clamp(.8rem,2vh,1.4rem);
+  margin:clamp(1rem,2.6vh,2rem) 0 0;
+  counter-reset:cl;
+}
+.closing-item{
+  display:grid;
+  grid-template-columns:2.4rem minmax(0,1fr);
+  gap:clamp(.7rem,1.6vw,1.2rem);
+  align-items:baseline;
+  border-bottom:1px solid rgba(255,255,255,.12);
+  padding-bottom:clamp(.6rem,1.5vh,1rem);
+}
+.closing-item:last-child{border-bottom:0}
+.closing-item b{
+  font-family:var(--font-mono);
+  font-weight:400;
+  font-size:var(--small-size);
+  color:var(--accent-soft);
+  letter-spacing:.05em;
+}
+.closing-item span{
+  font-size:clamp(1rem,1.5vw,1.35rem);
+  line-height:1.4;
+  color:#dedcd5;
+}
+
+.signature{
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  gap:1rem;
+  border-top:1px solid rgba(255,255,255,.14);
+  padding-top:clamp(.7rem,1.6vh,1.1rem);
+  margin-top:clamp(1rem,2.4vh,1.8rem);
+}
+
+/* ============================================================
+   11. ХРОМ (прогресс, счётчик)
+   ============================================================ */
+.progress{
+  position:fixed;
+  top:0;left:0;
+  width:100%;
+  height:2px;
+  background:rgba(26,27,29,.08);
+  z-index:60;
+}
+.progress i{
+  display:block;
+  height:100%;
+  width:0;
+  background:var(--accent);
+  transition:width .55s cubic-bezier(.22,.75,.2,1);
+}
+
+.hud{
+  position:fixed;
+  right:calc(var(--pad)*0.62);
+  bottom:calc(var(--pad)*0.4);
+  display:flex;
+  align-items:baseline;
+  gap:1.4rem;
+  font-family:var(--font-mono);
+  font-size:var(--mono-size);
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--muted);
+  z-index:55;
+  pointer-events:none;
+  transition:color .35s ease,opacity .35s ease;
+}
+.hud-count b{font-weight:500;color:var(--accent)}
+.hud-count i{font-style:normal;opacity:.45;margin:0 .25em}
+
+body[data-theme="dark"] .hud{color:var(--dark-muted);opacity:0}
+body[data-theme="dark"] .hud-count b{color:var(--accent-soft)}
+body[data-theme="dark"] .progress{background:rgba(255,255,255,.1)}
+body[data-theme="dark"] .progress i{background:var(--accent-soft)}
+
+/* ============================================================
+   12. ПОЯВЛЕНИЕ
+   ============================================================ */
+.reveal{opacity:0}
+.slide.active .reveal{
+  animation:rise .75s cubic-bezier(.22,.75,.2,1) both;
+  animation-delay:var(--d,0s);
+}
+@keyframes rise{
+  from{opacity:0;transform:translateY(14px)}
+  to{opacity:1;transform:none}
+}
+
+/* статичный режим для экспорта в PDF / reduced motion */
+.no-anim .reveal{opacity:1 !important;animation:none !important;transform:none !important}
+.no-anim .bar-fill{width:var(--w) !important;animation:none !important}
+.no-anim .s-wave{animation:none;stroke-dashoffset:0;opacity:1}
+.no-anim .s-glow{animation:none;opacity:.75}
+
+/* ============================================================
+   13. АДАПТИВ
+   ============================================================ */
+@media (max-height:760px){
+  :root{
+    --pad:clamp(1rem,3.4vw,3rem);
+    --h2-size:clamp(1.3rem,2.6vw,2.1rem);
+    --body-size:clamp(.85rem,1.05vw,1.02rem);
+  }
+  .title-main{padding-bottom:clamp(1.4rem,5vh,3rem)}
+}
+
+@media (max-height:620px){
+  :root{
+    --pad:clamp(.8rem,2.6vw,2rem);
+    --h2-size:clamp(1.1rem,2.3vw,1.6rem);
+    --body-size:clamp(.78rem,.98vw,.92rem);
+    --small-size:clamp(.68rem,.8vw,.78rem);
+  }
+  .hud,.hint{display:none}
+  .bar-row{padding:.4rem 0}
+}
+
+@media (max-width:900px){
+  .split{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}
+  .col{justify-content:flex-start}
+  .stage{min-height:180px}
+  .cards{grid-template-columns:1fr;overflow:hidden}
+  .card-art{display:none}
+  .bar-row{grid-template-columns:minmax(6rem,1.1fr) minmax(0,1fr);grid-template-rows:auto auto}
+  .bar-val{grid-column:2;text-align:left}
+  .matrix th{font-size:.62rem;letter-spacing:.04em;white-space:normal}
+  .matrix td{padding:.4rem .2rem}
+}
+
+@media (max-width:640px){
+  .slide{padding:.8rem .9rem 2.4rem}
+  .slide-head{padding-bottom:.45rem}
+  .kicker{font-size:.6rem;letter-spacing:.1em}
+  .slide-main{padding-top:.6rem}
+  h2{font-size:clamp(1.35rem,6vw,2rem);margin-bottom:.4rem}
+  .lead{font-size:.95rem;line-height:1.35}
+  .split{gap:.4rem;grid-template-rows:auto minmax(0,1fr)}
+  .split .stage{min-height:70px}
+  .stage figcaption{font-size:.55rem;padding-top:.25rem}
+  .duo{grid-template-columns:1fr}
+  .facts{margin-top:.4rem;padding-top:.3rem;gap:.2rem}
+  .facts > div{grid-template-columns:1fr;gap:.1rem;padding-bottom:.25rem}
+  dt{font-size:.6rem}
+  dd{font-size:.8rem;line-height:1.32}
+  .note{font-size:.72rem}
+  .takeaway{font-size:.8rem;margin-top:.35rem;padding-top:.35rem;line-height:1.32;max-width:none}
+  .step{grid-template-columns:2rem minmax(0,1fr);grid-template-rows:auto auto;gap:.1rem .7rem;padding:.5rem 0;align-items:start}
+  .step-num{grid-row:1 / span 2;font-size:1.2rem;align-self:center}
+  .step h3{font-size:.98rem}
+  .step p{grid-column:2;font-size:.8rem;line-height:1.35}
+  .step-eg{display:none}
+  .bar-row{grid-template-columns:minmax(4.5rem,1fr) minmax(0,1.2fr);gap:.3rem .6rem;padding:.3rem 0}
+  .bar-name{font-size:.78rem}
+  .bar-name em{font-size:.55rem}
+  .bar-val{font-size:.62rem;grid-column:2;text-align:left}
+  .bar-track{height:7px}
+  .cards{grid-template-columns:1fr;gap:.5rem}
+  .card-art{display:none}
+  .card p{font-size:.75rem}
+  .matrix th{font-size:.5rem;letter-spacing:.03em;white-space:normal;padding:0 .1rem .3rem}
+  .matrix td{font-size:.6rem;padding:.25rem .1rem}
+  .matrix td:first-child{font-size:.72rem;white-space:normal}
+  .lvl{font-size:.52rem;gap:.3em}
+  .closing-item{padding:.5rem 0}
+  .closing-item span{font-size:.88rem}
+  .closing-slide .closing-item span{font-size:.88rem}
+  .closing-slide .signature{margin-top:1rem}
+  .signature{padding-top:.5rem;margin-top:.5rem}
+  .author-name{font-size:1rem}
+  .closing-slide .author-name{font-size:1.15rem}
+  .title-main h1{font-size:2.6rem}
+  .title-sub{font-size:.85rem}
+  .title-bottom{flex-direction:column;align-items:flex-start;gap:.6rem}
+  .hint,.hud{display:none}
+}
+
+@media (max-height:500px){
+  .slide{padding:.45rem .9rem}
+  .slide-head{padding-bottom:.2rem}
+  .kicker{font-size:.52rem}
+  .slide-main{padding-top:.25rem;padding-bottom:.1rem}
+  h2{font-size:1.05rem;margin-bottom:.2rem}
+  .lead{font-size:.72rem;line-height:1.28}
+  .split{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr) !important;grid-template-rows:1fr !important;gap:.9rem !important}
+  .split .stage,.stage{min-height:0}
+  .bar-name em{display:none}
+  .bars--dense .bar-row{padding:.1rem 0}
+  .bar-row{padding:.06rem 0}
+  .bar-row{grid-template-columns:minmax(4.5rem,1fr) minmax(0,1.3fr) !important;gap:.2rem .5rem !important}
+  .bar-name{font-size:.68rem}
+  .bar-val{font-size:.52rem;grid-column:2}
+  .step p{font-size:.68rem}
+  .facts{margin-top:.25rem;padding-top:.25rem;gap:.08rem}
+  .facts > div{grid-template-columns:1fr;gap:0;padding-bottom:.12rem}
+  dt{font-size:.5rem}
+  dd{font-size:.68rem;line-height:1.25}
+  .takeaway{font-size:.66rem;margin-top:.08rem;padding-top:.08rem;line-height:1.22}
+  .note{font-size:.58rem;margin-top:.1rem !important;line-height:1.35}
+  .stage figcaption{display:none}
+  .legend{padding-bottom:.2rem;font-size:.55rem}
+  .step{padding:.3rem 0;gap:.6rem}
+  .step-num{font-size:1rem}
+  .step h3{font-size:.85rem}
+  .step p{font-size:.72rem;line-height:1.3}
+  .step-eg{font-size:.5rem}
+  .bar-row{padding:.2rem 0;gap:.4rem}
+  .bar-name{font-size:.75rem}
+  .bar-name em{font-size:.5rem}
+  .bar-val{font-size:.58rem}
+  .bar-track{height:6px}
+  .cards{gap:.5rem}
+  .card h3{font-size:.85rem}
+  .card-spec{font-size:.5rem}
+  .card p{font-size:.62rem}
+  .card-art{display:none}
+  .matrix td{padding:.2rem .1rem;font-size:.68rem}
+  .matrix td:first-child{font-size:.74rem}
+  .matrix th{font-size:.55rem}
+  .lvl{font-size:.58rem}
+  .closing-item{padding:.35rem 0}
+  .closing-item span,.closing-slide .closing-item span{font-size:.85rem}
+  .signature{padding-top:.4rem;margin-top:.4rem}
+  .author-name{font-size:1rem}
+  .closing-slide .author-name{font-size:1.2rem}
+  .title-main h1{font-size:2.2rem}
+  .title-main{gap:.4rem;padding-bottom:1rem}
+  .title-sub{font-size:.75rem}
+  .hint,.hud{display:none}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation-duration:.01ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.01ms !important;
+  }
+  .reveal{opacity:1}
+  .bar-fill{width:var(--w)}
+}
+</style>
+</head>
+<body>
+
+<div class="progress" aria-hidden="true"><i></i></div>
+
+<main class="deck" aria-label="Презентация «Безопасная энергия»">
+
+  <!-- ============ 01. ТИТУЛ ============ -->
+  <section class="slide slide--dark title-slide" aria-label="Титульный слайд">
+    <div class="title-bg"><canvas id="cv-title" aria-hidden="true"></canvas></div>
+
+    <div class="title-top">
+      <span class="kicker">Экология · Энергетика · 11 класс</span>
+      <span class="kicker">Чистая энергия</span>
+    </div>
+
+    <div class="title-main">
+      <h1>Чистая<br>энергия</h1>
+      <p class="title-sub">Более экологичные и безопасные альтернативные источники энергии — и почему атомная энергетика слишком небезопасна</p>
+    </div>
+
+    <div class="title-bottom">
+      <div class="author">
+        <span class="kicker">Выполнил</span>
+        <span class="author-name">Губикций Тимофей</span>
+      </div>
+      <span class="hint">→ / ↓ / пробел — листать · F — во весь экран</span>
+    </div>
+  </section>
+
+  <!-- ============ 02. ОТКУДА ЭНЕРГИЯ ============ -->
+  <section class="slide" aria-label="Структура мировой электроэнергетики">
+    <header class="slide-head">
+      <span class="kicker kicker--accent">01 · Проблема</span>
+      <span class="kicker">Чистая энергия</span>
+    </header>
+
+    <div class="slide-main">
+      <h2 class="reveal">Откуда мир берёт электричество</h2>
+
+      <div class="bars bars--dense">
+        <div class="bar-row reveal" style="--d:.04s">
+          <span class="bar-name">Уголь<em>ископаемое топливо</em></span>
+          <div class="bar-track"><i class="bar-fill bar-fill--ink" style="--w:100%;--d:.12s"></i></div>
+          <span class="bar-val">≈ 34% · CO₂ и smog</span>
+        </div>
+        <div class="bar-row reveal" style="--d:.07s">
+          <span class="bar-name">Газ<em>ископаемое топливо</em></span>
+          <div class="bar-track"><i class="bar-fill bar-fill--ink" style="--w:64.7%;--d:.18s"></i></div>
+          <span class="bar-val">≈ 22% · CO₂</span>
+        </div>
+        <div class="bar-row reveal" style="--d:.1s">
+          <span class="bar-name">Гидроэнергия<em>возобновляемая</em></span>
+          <div class="bar-track"><i class="bar-fill bar-fill--soft" style="--w:41.2%;--d:.24s"></i></div>
+          <span class="bar-val">≈ 14% · реки и плотины</span>
+        </div>
+        <div class="bar-row reveal" style="--d:.13s">
+          <span class="bar-name" style="color:var(--warm)">Атомная энергия<em>уран · риск</em></span>
+          <div class="bar-track"><i class="bar-fill bar-fill--warm" style="--w:26.5%;--d:.3s"></i></div>
+          <span class="bar-val bar-val--warm">≈ 9% · аварии и отходы</span>
+        </div>
+        <div class="bar-row reveal" style="--d:.16s">
+          <span class="bar-name">Ветер<em>возобновляемая</em></span>
+          <div class="bar-track"><i class="bar-fill" style="--w:23.5%;--d:.36s"></i></div>
+          <span class="bar-val bar-val--accent">≈ 8% · растёт быстро</span>
+        </div>
+        <div class="bar-row reveal" style="--d:.19s">
+          <span class="bar-name">Солнце<em>возобновляемая</em></span>
+          <div class="bar-track"><i class="bar-fill" style="--w:20.6%;--d:.42s"></i></div>
+          <span class="bar-val bar-val--accent">≈ 7% · растёт быстрее всех</span>
+        </div>
+        <div class="bar-row reveal" style="--d:.22s">
+          <span class="bar-name">Другие ВИЭ<em>геотермия · биомасса</em></span>
+          <div class="bar-track"><i class="bar-fill bar-fill--soft" style="--w:17.6%;--d:.48s"></i></div>
+          <span class="bar-val">≈ 6%</span>
+        </div>
+      </div>
+
+      <p class="takeaway reveal" style="--d:.54s">
+        <b>Главное:</b> ископаемое топливо даёт около 60% электричества, атом — ещё 9%.
+        Солнце и ветер уже дешевле, но их доля пока меньше — переход только начинается.
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ 03. АТОМ ============ -->
+  <section class="slide" aria-label="Почему атомная энергетика небезопасна">
+    <header class="slide-head">
+      <span class="kicker kicker--accent">02 · Атомная энергия</span>
+      <span class="kicker">Чистая энергия</span>
+    </header>
+
+    <div class="slide-main">
+      <div class="split">
+        <div class="col">
+          <h2 class="reveal">Атом: цена ошибки<br>слишком велика</h2>
+          <p class="lead reveal" style="--d:.08s">
+            АЭС дают дешёвый ток почти без CO₂. Но их риск несоизмерим с выгодой:
+            одна авария — и счёт идёт на десятилетия и сотни миллиардов.
+          </p>
+
+          <dl class="facts reveal" style="--d:.16s">
+            <div>
+              <dt>Чернобыль · 1986</dt>
+              <dd>взрыв 4-го энергоблока: отселены сотни тысяч человек, зона отчуждения — 30 км</dd>
+            </div>
+            <div>
+              <dt>Фукусима · 2011</dt>
+              <dd>землетрясение и цунами обесточили охлаждение — расплав топлива в трёх реакторах</dd>
+            </div>
+            <div>
+              <dt>Отходы</dt>
+              <dd>отработанное топливо остаётся опасным десятки тысяч лет; «вечного» хранилища нет</dd>
+            </div>
+            <div>
+              <dt>Дорого и долго</dt>
+              <dd>АЭС строят 10–15 лет, смета растёт, а последствия аварий оплачивает бюджет</dd>
+            </div>
+          </dl>
+
+          <p class="takeaway reveal" style="--d:.24s">
+            <b>Главное:</b> по воздуху атом чист, но по последствиям — нет.
+            Риск катастрофы и бремя отходов нельзя «застраховать».
+          </p>
+        </div>
+
+        <figure class="stage reveal" style="--d:.12s">
+          <canvas id="cv-atom" aria-hidden="true"></canvas>
+          <figcaption>Радиационный риск · зона отчуждения</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 04. КРИТЕРИИ ============ -->
+  <section class="slide" aria-label="Критерии безопасного источника">
+    <header class="slide-head">
+      <span class="kicker kicker--accent">03 · Критерии</span>
+      <span class="kicker">Чистая энергия</span>
+    </header>
+
+    <div class="slide-main">
+      <h2 class="reveal">Каким должен быть безопасный источник</h2>
+      <p class="lead reveal" style="--d:.06s">
+        Три условия сразу — если источник не проходит хотя бы одно, он не альтернатива атому.
+      </p>
+
+      <div class="steps">
+        <article class="step reveal" style="--d:.12s">
+          <span class="step-num">01</span>
+          <h3>Возобновляемый</h3>
+          <p>Не тратит исчерпаемые запасы: солнце, ветер, вода и тепло Земли восстанавливаются сами.</p>
+          <span class="step-eg">не исчерпывается</span>
+        </article>
+
+        <article class="step reveal" style="--d:.2s">
+          <span class="step-num">02</span>
+          <h3>Без выбросов и отходов</h3>
+          <p>Не даёт CO₂ при работе и не оставляет опасных следов, живущих тысячи лет.</p>
+          <span class="step-eg">чистый жизненный цикл</span>
+        </article>
+
+        <article class="step reveal" style="--d:.28s">
+          <span class="step-num">03</span>
+          <h3>Без катастрофического сценария</h3>
+          <p>Отказ или поломка не приводят к заражению региона: последствия локальны и обратимы.</p>
+          <span class="step-eg">отказ ≠ катастрофа</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 05. СОЛНЦЕ ============ -->
+  <section class="slide" aria-label="Солнечная энергия">
+    <header class="slide-head">
+      <span class="kicker kicker--accent">04 · Солнце</span>
+      <span class="kicker">Чистая энергия</span>
+    </header>
+
+    <div class="slide-main">
+      <div class="split">
+        <div class="col">
+          <h2 class="reveal">Солнечная<br>энергия</h2>
+          <p class="lead reveal" style="--d:.08s">
+            Кремниевые панели превращают свет в электричество напрямую — без турбин,
+            топлива и вращающихся частей.
+          </p>
+
+          <dl class="facts reveal" style="--d:.16s">
+            <div>
+              <dt>Принцип</dt>
+              <dd>фотон выбивает электрон в полупроводнике — возникает фототок</dd>
+            </div>
+            <div>
+              <dt>КПД</dt>
+              <dd>лучшие кремниевые модули 20–24%, срок службы 25–30 лет</dd>
+            </div>
+            <div>
+              <dt>Поток</dt>
+              <dd>в ясный полдень у поверхности Земли — около 1000 Вт/м²</dd>
+            </div>
+            <div>
+              <dt>Минусы</dt>
+              <dd>ночь и пасмурная погода; нужны накопители; производство панелей требует энергии</dd>
+            </div>
+          </dl>
+
+          <p class="takeaway reveal" style="--d:.24s">
+            <b>Самый доступный источник:</b> панель можно поставить на крышу дома
+            или школы — без реактора и зоны отчуждения.
+          </p>
+        </div>
+
+        <figure class="stage reveal" style="--d:.12s">
+          <canvas id="cv-solar" aria-hidden="true"></canvas>
+          <figcaption>Фотон → электрон → ток</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 06. ВЕТЕР ============ -->
+  <section class="slide" aria-label="Ветровая энергия">
+    <header class="slide-head">
+      <span class="kicker kicker--accent">05 · Ветер</span>
+      <span class="kicker">Чистая энергия</span>
+    </header>
+
+    <div class="slide-main">
+      <div class="split" style="grid-template-columns:minmax(0,.96fr) minmax(0,1.04fr)">
+        <figure class="stage reveal" style="--d:.1s">
+          <canvas id="cv-wind" aria-hidden="true"></canvas>
+          <figcaption>Поток воздуха → лопасти → генератор</figcaption>
+        </figure>
+
+        <div class="col">
+          <h2 class="reveal">Ветровая<br>энергия</h2>
+          <p class="lead reveal" style="--d:.08s">
+            Ветер вращает лопасти, ротор — генератор. Всё, что нужно, — открытая площадка
+            и атмосферный поток.
+          </p>
+
+          <dl class="facts reveal" style="--d:.16s">
+            <div>
+              <dt>Принцип</dt>
+              <dd>кинетическая энергия потока переходит во вращение и затем в электричество</dd>
+            </div>
+            <div>
+              <dt>Масштаб</dt>
+              <dd>одна турбина 3–15 МВт, высота башни — до 150 метров и выше</dd>
+            </div>
+            <div>
+              <dt>Где работает</dt>
+              <dd>равнины, побережья, шельф; в Дании ветер даёт большую часть электроэнергии</dd>
+            </div>
+            <div>
+              <dt>Минусы</dt>
+              <dd>погода меняется; шум и влияние на птиц; нужны сети и накопители</dd>
+            </div>
+          </dl>
+
+          <p class="takeaway reveal" style="--d:.24s">
+            <b>Смысл:</b> ветер — один из самых дешёвых источников.
+            Задача — запасти его энергию на безветренные дни.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 07. ВОДА ============ -->
+  <section class="slide" aria-label="Гидроэнергия">
+    <header class="slide-head">
+      <span class="kicker kicker--accent">06 · Вода</span>
+      <span class="kicker">Чистая энергия</span>
+    </header>
+
+    <div class="slide-main">
+      <div class="split">
+        <div class="col">
+          <h2 class="reveal">Гидроэнергия</h2>
+          <p class="lead reveal" style="--d:.08s">
+            Поток воды вращает турбину. ГЭС — самый зрелый и самый мощный
+            из возобновляемых источников.
+          </p>
+
+          <dl class="facts reveal" style="--d:.16s">
+            <div>
+              <dt>Принцип</dt>
+              <dd>плотина создаёт напор, вода проходит через турбину и генератор</dd>
+            </div>
+            <div>
+              <dt>КПД</dt>
+              <dd>до 90% — рекорд среди всех способов получения электричества</dd>
+            </div>
+            <div>
+              <dt>Масштаб</dt>
+              <dd>около 15% мировой выработки; «Три ущелья» в Китае — 22,5 ГВт</dd>
+            </div>
+            <div>
+              <dt>Минусы</dt>
+              <dd>затопление земель, влияние на реки и рыбу; плотина — техногенный объект</dd>
+            </div>
+          </dl>
+
+          <p class="takeaway reveal" style="--d:.24s">
+            <b>Плюс:</b> работа 24/7 и возможность запасать энергию.
+            <b>Минус:</b> зависимость от рельефа и цена для экосистемы реки.
+          </p>
+        </div>
+
+        <figure class="stage reveal" style="--d:.12s">
+          <canvas id="cv-hydro" aria-hidden="true"></canvas>
+          <figcaption>Напор воды → турбина → ток</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 08. ДРУГИЕ ИСТОЧНИКИ ============ -->
+  <section class="slide" aria-label="Другие возобновляемые источники">
+    <header class="slide-head">
+      <span class="kicker kicker--accent">07 · Другие источники</span>
+      <span class="kicker">Чистая энергия</span>
+    </header>
+
+    <div class="slide-main">
+      <h2 class="reveal">Геотермальная, приливная, биогаз</h2>
+
+      <div class="cards">
+        <!-- Геотермальная -->
+        <article class="card reveal" style="--d:.08s">
+          <h3>Геотермальная</h3>
+          <span class="card-spec">тепло Земли · 24/7</span>
+          <div class="card-art">
+            <svg viewBox="0 0 240 150" role="img" aria-label="Схема геотермальной станции">
+              <path class="s-line" d="M20 118 Q120 100 220 118"/>
+              <path class="s-line" d="M12 134 Q120 116 228 134" opacity=".7"/>
+              <path class="s-line" d="M24 60 Q120 48 216 60"/>
+              <rect class="s-fill" x="96" y="34" width="48" height="24" rx="2"/>
+              <path class="s-line" d="M88 58 H152"/>
+              <path d="M120 58 V112" stroke="#2c6a54" stroke-width="2" fill="none"/>
+              <path d="M112 58 Q108 86 112 112 M128 58 Q132 86 128 112" stroke="#9cc5b0" stroke-width="2" fill="none"/>
+              <circle class="s-glow" cx="108" cy="24" r="4" fill="#2c6a54" style="animation-delay:0s"/>
+              <circle class="s-glow" cx="120" cy="14" r="5" fill="#2c6a54" style="animation-delay:.5s"/>
+              <circle class="s-glow" cx="132" cy="24" r="4" fill="#2c6a54" style="animation-delay:1s"/>
+              <circle cx="120" cy="112" r="6" fill="#a9563a" opacity=".8"/>
+            </svg>
+          </div>
+          <p>Пар из подземных резервуаров крутит турбину. В Исландии тепло Земли даёт около 30% электричества и львиную долю отопления.</p>
+        </article>
+
+        <!-- Приливная -->
+        <article class="card reveal" style="--d:.16s">
+          <h3>Приливная и волновая</h3>
+          <span class="card-spec">океан · по расписанию</span>
+          <div class="card-art">
+            <svg viewBox="0 0 240 150" role="img" aria-label="Схема приливной электростанции">
+              <circle cx="196" cy="34" r="13" fill="none" stroke="#2c6a54" stroke-opacity=".35" stroke-width="1.6"/>
+              <path class="s-line" d="M10 74 Q40 62 70 74 T130 74 T190 74 T230 74"/>
+              <path class="s-line" d="M10 92 Q40 80 70 92 T130 92 T190 92 T230 92" opacity=".7"/>
+              <g class="s-spin">
+                <circle cx="110" cy="110" r="24" fill="none" stroke="#1a1b1d" stroke-opacity=".55" stroke-width="1.8"/>
+                <path d="M110 110 L110 88 M110 110 L129 121 M110 110 L91 121" stroke="#2c6a54" stroke-width="3.2" stroke-linecap="round"/>
+              </g>
+              <circle cx="110" cy="110" r="4.5" fill="#1a1b1d"/>
+              <path class="s-wave" style="animation-delay:0s" d="M40 44 Q80 32 120 44"/>
+              <path class="s-wave" style="animation-delay:.8s" d="M120 44 Q160 32 200 44"/>
+            </svg>
+          </div>
+          <p>Приливы предсказуемы на годы вперёд: турбины работают по ритму Луны. Но подходят только для побережий с сильным приливом.</p>
+        </article>
+
+        <!-- Биоэнергетика -->
+        <article class="card reveal" style="--d:.24s">
+          <h3>Биоэнергетика</h3>
+          <span class="card-spec">биогаз · органика</span>
+          <div class="card-art">
+            <svg viewBox="0 0 240 150" role="img" aria-label="Схема биоэнергетического цикла">
+              <circle cx="120" cy="78" r="40" fill="none" stroke="#d8d5cd" stroke-width="1.6"/>
+              <path class="s-wave" style="animation-delay:0s" d="M80 78 A40 40 0 0 1 160 78"/>
+              <path class="s-wave" style="animation-delay:1.1s" d="M160 78 A40 40 0 0 1 80 78"/>
+              <path class="s-fill" d="M120 104 C118 84 124 70 142 62 C136 82 130 94 120 104 Z"/>
+              <path d="M120 104 C110 90 102 80 98 68 C112 74 119 86 120 104 Z" fill="#2c6a54" opacity=".8"/>
+              <path d="M120 104 V84" stroke="#1a1b1d" stroke-width="1.4" opacity=".5"/>
+              <path class="s-line" d="M28 132 H212"/>
+            </svg>
+          </div>
+          <p>Из отходов ферм и мусора получают метан: станция и утилизирует отходы, и даёт энергию. Но нужны площади и сырьё.</p>
+        </article>
+      </div>
+
+      <p class="takeaway reveal" style="--d:.34s">
+        <b>Общее:</b> все три — нишевые дополнения. Они хороши там, где есть
+        подходящие природные условия, и не заменяют солнце и ветер.
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ 09. СРАВНЕНИЕ ============ -->
+  <section class="slide" aria-label="Сравнение источников по безопасности">
+    <header class="slide-head">
+      <span class="kicker kicker--accent">08 · Сравнение</span>
+      <span class="kicker">Чистая энергия</span>
+    </header>
+
+    <div class="slide-main">
+      <h2 class="reveal">Сравнение по безопасности</h2>
+
+      <div class="matrix-wrap reveal" style="--d:.08s">
+        <table class="matrix">
+          <thead>
+            <tr>
+              <th>Источник</th>
+              <th>Риск аварии</th>
+              <th>Отходы</th>
+              <th>CO₂ за цикл</th>
+              <th>Зависимость от места</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Солнце</td>
+              <td><span class="lvl lvl--low"><i></i>низкий</span></td>
+              <td><span class="lvl lvl--low"><i></i>низкие</span></td>
+              <td><span class="lvl lvl--low"><i></i>низкие</span></td>
+              <td><span class="lvl lvl--low"><i></i>низкая</span></td>
+            </tr>
+            <tr>
+              <td>Ветер</td>
+              <td><span class="lvl lvl--low"><i></i>низкий</span></td>
+              <td><span class="lvl lvl--low"><i></i>низкие</span></td>
+              <td><span class="lvl lvl--low"><i></i>низкие</span></td>
+              <td><span class="lvl lvl--mid"><i></i>средняя</span></td>
+            </tr>
+            <tr>
+              <td>Гидро</td>
+              <td><span class="lvl lvl--mid"><i></i>средний</span></td>
+              <td><span class="lvl lvl--low"><i></i>низкие</span></td>
+              <td><span class="lvl lvl--low"><i></i>низкие</span></td>
+              <td><span class="lvl lvl--high"><i></i>высокая</span></td>
+            </tr>
+            <tr>
+              <td>Геотермальная</td>
+              <td><span class="lvl lvl--mid"><i></i>средний</span></td>
+              <td><span class="lvl lvl--low"><i></i>низкие</span></td>
+              <td><span class="lvl lvl--low"><i></i>низкие</span></td>
+              <td><span class="lvl lvl--high"><i></i>высокая</span></td>
+            </tr>
+            <tr>
+              <td>Биомасса</td>
+              <td><span class="lvl lvl--low"><i></i>низкий</span></td>
+              <td><span class="lvl lvl--mid"><i></i>средние</span></td>
+              <td><span class="lvl lvl--mid"><i></i>средние</span></td>
+              <td><span class="lvl lvl--mid"><i></i>средняя</span></td>
+            </tr>
+            <tr class="is-danger">
+              <td>Атомная</td>
+              <td><span class="lvl lvl--high"><i></i>высокий</span></td>
+              <td><span class="lvl lvl--high"><i></i>высокие</span></td>
+              <td><span class="lvl lvl--low"><i></i>низкие</span></td>
+              <td><span class="lvl lvl--low"><i></i>низкая</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="note reveal" style="--d:.2s;margin-top:clamp(.6rem,1.4vh,1rem)">
+        Качественная оценка: сравнивается характер рисков, а не вероятность конкретных аварий.
+        У атома единственный плюс — низкие выбросы CO₂, но два минуса — катастрофический риск
+        и радиоактивные отходы.
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ 10. НЕПОСТОЯНСТВО ============ -->
+  <section class="slide" aria-label="Накопители и умные сети">
+    <header class="slide-head">
+      <span class="kicker kicker--accent">09 · Непостоянство</span>
+      <span class="kicker">Чистая энергия</span>
+    </header>
+
+    <div class="slide-main">
+      <div class="split">
+        <div class="col">
+          <h2 class="reveal">Главный минус ВИЭ —<br>погода</h2>
+          <p class="lead reveal" style="--d:.08s">
+            Солнце не светит ночью, ветер стихает. Решение — накапливать энергию
+            и управлять сетью.
+          </p>
+
+          <dl class="facts reveal" style="--d:.16s">
+            <div>
+              <dt>Накопители</dt>
+              <dd>литий-ионные батареи и гидроаккумулирующие станции (ГАЭС)</dd>
+            </div>
+            <div>
+              <dt>Умные сети</dt>
+              <dd>перебрасывают энергию между регионами и управляют спросом</dd>
+            </div>
+            <div>
+              <dt>Зелёный водород</dt>
+              <dd>излишки электричества → водород → топливо и тепло</dd>
+            </div>
+            <div>
+              <dt>Прогноз</dt>
+              <dd>модели предсказывают выработку и потребление на часы вперёд</dd>
+            </div>
+          </dl>
+
+          <p class="takeaway reveal" style="--d:.24s">
+            <b>Вывод:</b> солнце и ветер + накопители = управляемая и безопасная
+            энергосистема без реакторов.
+          </p>
+        </div>
+
+        <figure class="stage reveal" style="--d:.12s">
+          <div class="legend" aria-hidden="true">
+            <span><i class="accent"></i>выработка ВИЭ</span>
+            <span><i></i>потребление</span>
+          </div>
+          <canvas id="cv-storage" aria-hidden="true"></canvas>
+          <figcaption>Зелёное — запас, красное — разряд · сутки</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 11. ЭКОНОМИКА ============ -->
+  <section class="slide" aria-label="Снижение стоимости чистой энергии">
+    <header class="slide-head">
+      <span class="kicker kicker--accent">10 · Экономика</span>
+      <span class="kicker">Чистая энергия</span>
+    </header>
+
+    <div class="slide-main">
+      <h2 class="reveal">Чистая энергия стала дешевле</h2>
+
+      <div class="bars">
+        <div class="bar-row reveal" style="--d:.04s">
+          <span class="bar-name">Солнце · 2010<em>фотоэлектричество</em></span>
+          <div class="bar-track"><i class="bar-fill bar-fill--ink" style="--w:100%;--d:.12s"></i></div>
+          <span class="bar-val">≈ $0.46 / кВт·ч</span>
+        </div>
+        <div class="bar-row bar-row--hi reveal" style="--d:.08s">
+          <span class="bar-name">Солнце · 2023<em>фотоэлектричество</em></span>
+          <div class="bar-track"><i class="bar-fill" style="--w:8.7%;--d:.2s"></i></div>
+          <span class="bar-val bar-val--accent">≈ $0.04 / кВт·ч</span>
+        </div>
+        <div class="bar-row reveal" style="--d:.12s">
+          <span class="bar-name">Ветер · 2010<em>наземный</em></span>
+          <div class="bar-track"><i class="bar-fill bar-fill--ink" style="--w:23.9%;--d:.28s"></i></div>
+          <span class="bar-val">≈ $0.11 / кВт·ч</span>
+        </div>
+        <div class="bar-row bar-row--hi reveal" style="--d:.16s">
+          <span class="bar-name">Ветер · 2023<em>наземный</em></span>
+          <div class="bar-track"><i class="bar-fill" style="--w:6.5%;--d:.36s"></i></div>
+          <span class="bar-val bar-val--accent">≈ $0.03 / кВт·ч</span>
+        </div>
+        <div class="bar-row reveal" style="--d:.2s">
+          <span class="bar-name">Ветер · 2010<em>морской</em></span>
+          <div class="bar-track"><i class="bar-fill bar-fill--ink" style="--w:39.1%;--d:.44s"></i></div>
+          <span class="bar-val">≈ $0.18 / кВт·ч</span>
+        </div>
+        <div class="bar-row bar-row--hi reveal" style="--d:.24s">
+          <span class="bar-name">Ветер · 2023<em>морской</em></span>
+          <div class="bar-track"><i class="bar-fill bar-fill--soft" style="--w:17.4%;--d:.52s"></i></div>
+          <span class="bar-val bar-val--accent">≈ $0.08 / кВт·ч</span>
+        </div>
+      </div>
+
+      <p class="note reveal" style="--d:.52s;margin-top:clamp(.6rem,1.4vh,1rem)">
+        Средняя приведённая стоимость электроэнергии (LCOE), долл. США/кВт·ч, по данным IRENA.
+        Солнце подешевело примерно в 10 раз, наземный ветер — в 3–4 раза.
+      </p>
+
+      <p class="takeaway reveal" style="--d:.58s">
+        <b>Вывод:</b> солнце и ветер — не «дорогая игрушка», а самый дешёвый массовый
+        источник электричества в большинстве стран.
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ 12. ЧТО ДЕЛАТЬ ============ -->
+  <section class="slide" aria-label="Что можем сделать мы">
+    <header class="slide-head">
+      <span class="kicker kicker--accent">11 · Что делать</span>
+      <span class="kicker">Чистая энергия</span>
+    </header>
+
+    <div class="slide-main">
+      <h2 class="reveal">Безопасный переход<br>начинается с нас</h2>
+
+      <div class="steps">
+        <article class="step reveal" style="--d:.1s">
+          <span class="step-num">01</span>
+          <h3>Экономить</h3>
+          <p>Светодиоды, утепление, отключение режима ожидания. Лучшая энергия — та, что не потрачена.</p>
+          <span class="step-eg">кВт·ч, которых не было</span>
+        </article>
+
+        <article class="step reveal" style="--d:.18s">
+          <span class="step-num">02</span>
+          <h3>Ставить свою генерацию</h3>
+          <p>Солнечные панели на крышах школ и домов, микросети района, солнечные зарядки.</p>
+          <span class="step-eg">крыша → электростанция</span>
+        </article>
+
+        <article class="step reveal" style="--d:.26s">
+          <span class="step-num">03</span>
+          <h3>Выбирать и требовать</h3>
+          <p>Поддерживать проекты ВИЭ, разделять отходы, разбираться в энергетике и говорить о ней.</p>
+          <span class="step-eg">спрос рождает предложение</span>
+        </article>
+      </div>
+
+      <p class="takeaway reveal" style="--d:.34s">
+        <b>Каждый сэкономленный киловатт-час</b> — это меньше сожжённого угля, меньше газа
+        и меньше рисков, связанных с атомом.
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ 13. ИТОГ ============ -->
+  <section class="slide slide--dark closing-slide" aria-label="Итоги">
+    <div class="closing-bg" aria-hidden="true"><canvas id="cv-close"></canvas></div>
+
+    <header class="slide-head">
+      <span class="kicker">Итог</span>
+      <span class="kicker">Чистая энергия</span>
+    </header>
+
+    <div class="slide-main">
+      <h2 class="reveal">Три главных вывода</h2>
+
+      <div class="closing-list">
+        <div class="closing-item reveal" style="--d:.08s">
+          <b>01</b>
+          <span>Атомная энергетика — дешёвый ток с риском катастрофы и отходами на тысячи лет. Для будущего это слишком небезопасно.</span>
+        </div>
+        <div class="closing-item reveal" style="--d:.16s">
+          <b>02</b>
+          <span>Солнце, ветер, вода и тепло Земли дают энергию без выбросов и без катастрофического сценария.</span>
+        </div>
+        <div class="closing-item reveal" style="--d:.24s">
+          <b>03</b>
+          <span>Главный минус ВИЭ — непостоянство — решается накопителями, умными сетями и экономией. Переход уже идёт.</span>
+        </div>
+      </div>
+
+      <div class="signature reveal" style="--d:.34s">
+        <div class="author">
+          <span class="kicker">Спасибо за внимание</span>
+          <span class="author-name">Губикций Тимофей · 11 класс</span>
+        </div>
+        <span class="kicker">Экология · Энергетика</span>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div class="hud" aria-hidden="true">
+  <span class="hud-count"><b>01</b><i>/</i>13</span>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* статичный режим для headless-экспорта в PDF */
+  var isExport = /HeadlessChrome/.test(navigator.userAgent) || navigator.webdriver === true;
+  if (isExport) document.documentElement.classList.add('no-anim');
+
+  /* ----------------------------------------------------------
+     Навигация
+     ---------------------------------------------------------- */
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var total = slides.length;
+  var progress = document.querySelector('.progress i');
+  var counter = document.querySelector('.hud-count');
+  var hint = document.querySelector('.hint');
+  var current = 0;
+  var lockUntil = 0;
+
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+
+  function paint(index) {
+    slides.forEach(function (s, i) { s.classList.toggle('active', i === index); });
+    progress.style.width = ((index + 1) / total * 100) + '%';
+    counter.innerHTML = '<b>' + pad(index + 1) + '</b><i>/</i>' + total;
+    document.body.dataset.theme =
+      slides[index].classList.contains('slide--dark') ? 'dark' : 'light';
+  }
+
+  function go(index) {
+    index = Math.max(0, Math.min(total - 1, index));
+    if (index === current) return;
+    current = index;
+    paint(index);
+    lockUntil = Date.now() + 560;
+    window.scrollTo({
+      top: index * window.innerHeight,
+      behavior: 'smooth'
+    });
+    if (hint) hint.classList.add('is-hidden');
+  }
+
+  // активный слайд по положению прокрутки (колесо, тачпад, скроллбар)
+  var scrollTimer = null;
+  window.addEventListener('scroll', function () {
+    clearTimeout(scrollTimer);
+    scrollTimer = setTimeout(function () {
+      var i = 0;
+      var bestD = Infinity;
+      for (var k = 0; k < total; k++) {
+        var d = Math.abs(slides[k].offsetTop - window.scrollY);
+        if (d < bestD) { bestD = d; i = k; }
+      }
+      if (i !== current) {
+        current = i;
+        paint(i);
+      }
+    }, 110);
+  }, { passive: true });
+
+  // клавиатура и презентер-кликер
+  var nextKeys = ['ArrowDown', 'ArrowRight', 'PageDown', ' ', 'Spacebar', 'Enter'];
+  var prevKeys = ['ArrowUp', 'ArrowLeft', 'PageUp'];
+
+  document.addEventListener('keydown', function (e) {
+    if (e.defaultPrevented) return;
+
+    if (e.key === 'f' || e.key === 'F') {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen &&
+          document.documentElement.requestFullscreen();
+      } else {
+        document.exitFullscreen && document.exitFullscreen();
+      }
+      return;
+    }
+
+    if (e.key === 'Home') { e.preventDefault(); go(0); return; }
+    if (e.key === 'End') { e.preventDefault(); go(total - 1); return; }
+
+    if (Date.now() < lockUntil) return;
+
+    if (nextKeys.indexOf(e.key) > -1) {
+      e.preventDefault();
+      go(current + 1);
+    } else if (prevKeys.indexOf(e.key) > -1) {
+      e.preventDefault();
+      go(current - 1);
+    }
+  });
+
+  // колесо: ровно один слайд за жест
+  var wheelLock = 0;
+  window.addEventListener('wheel', function (e) {
+    if (Math.abs(e.deltaY) < 10) return;
+    e.preventDefault();
+    var now = Date.now();
+    if (now - wheelLock < 700) return;
+    wheelLock = now;
+    go(current + (e.deltaY > 0 ? 1 : -1));
+  }, { passive: false });
+
+  // свайп
+  var touchStartY = 0;
+  window.addEventListener('touchstart', function (e) {
+    touchStartY = e.touches[0].clientY;
+  }, { passive: true });
+  window.addEventListener('touchend', function (e) {
+    var dy = e.changedTouches[0].clientY - touchStartY;
+    if (Math.abs(dy) > 55) go(current + (dy < 0 ? 1 : -1));
+  }, { passive: true });
+
+  paint(0);
+
+  /* ----------------------------------------------------------
+     Canvas-анимации (без библиотек)
+     ---------------------------------------------------------- */
+  var COL = {
+    ink: '#1a1b1d',
+    muted: '#8a8e94',
+    line: 'rgba(26,27,29,.10)',
+    accent: '#2c6a54',
+    soft: '#9cc5b0',
+    warm: '#a9563a',
+    amber: '#a8802c'
+  };
+
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var canvases = [];
+
+  function addCanvas(id, draw) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    var ctx = el.getContext('2d');
+    var item = { el: el, ctx: ctx, draw: draw, w: 1, h: 1, t0: performance.now() };
+
+    item.resize = function () {
+      var r = el.getBoundingClientRect();
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      item.w = Math.max(1, r.width);
+      item.h = Math.max(1, r.height);
+      el.width = Math.round(item.w * dpr);
+      el.height = Math.round(item.h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+
+    item.resize();
+    canvases.push(item);
+  }
+
+  /* --- 1. Потоки энергии на тёмных слайдах --- */
+  function darkEnergy(ctx, w, h, t) {
+    // мягкое солнце справа
+    var sx = w * 0.82, sy = h * 0.30, sr = Math.min(w, h) * 0.16;
+    var grd = ctx.createRadialGradient(sx, sy, 0, sx, sy, sr * 1.9);
+    grd.addColorStop(0, 'rgba(156,197,176,0.18)');
+    grd.addColorStop(1, 'rgba(156,197,176,0)');
+    ctx.beginPath();
+    ctx.arc(sx, sy, sr * 1.9, 0, Math.PI * 2);
+    ctx.fillStyle = grd;
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(sx, sy, sr * 0.42, 0, Math.PI * 2);
+    ctx.strokeStyle = 'rgba(156,197,176,.45)';
+    ctx.lineWidth = 1.4;
+    ctx.stroke();
+
+    var rows = [
+      { amp: h * 0.22, k: 1.8, sp: 0.5, a: 0.14, lw: 1.1, col: '#ffffff' },
+      { amp: h * 0.15, k: 2.9, sp: -0.75, a: 0.20, lw: 1.2, col: '#ffffff' },
+      { amp: h * 0.10, k: 4.3, sp: 1.05, a: 0.6, lw: 1.6, col: '#9cc5b0' }
+    ];
+
+    rows.forEach(function (row) {
+      ctx.beginPath();
+      for (var x = 0; x <= w; x += 2) {
+        var y = h * 0.6 + row.amp * Math.sin((x / w) * Math.PI * 2 * row.k - t * row.sp);
+        if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.globalAlpha = row.a;
+      ctx.strokeStyle = row.col;
+      ctx.lineWidth = row.lw;
+      ctx.stroke();
+      ctx.globalAlpha = 1;
+    });
+  }
+
+  addCanvas('cv-title', darkEnergy);
+  addCanvas('cv-close', darkEnergy);
+
+  /* --- 2. Радиационный знак и зона риска --- */
+  addCanvas('cv-atom', function (ctx, w, h, t) {
+    var cx = w * 0.5;
+    var cy = h * 0.5;
+    var R = Math.min(w, h) * 0.19;
+
+    // расходящиеся кольца тревоги
+    for (var i = 0; i < 3; i++) {
+      var p = ((t / 4.2) + i / 3) % 1;
+      ctx.beginPath();
+      ctx.arc(cx, cy, R * 1.25 + p * R * 1.7, 0, Math.PI * 2);
+      ctx.strokeStyle = 'rgba(169,86,58,' + (0.26 * (1 - p)) + ')';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+    }
+
+    // пунктирная орбита
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(t * 0.15);
+    ctx.beginPath();
+    ctx.arc(0, 0, R * 1.55, 0, Math.PI * 2);
+    ctx.setLineDash([4, 9]);
+    ctx.strokeStyle = 'rgba(26,27,29,.22)';
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.restore();
+
+    // знак радиации
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(t * 0.10);
+    function blade(ang) {
+      ctx.beginPath();
+      ctx.arc(0, 0, R, ang - 0.52, ang + 0.52);
+      ctx.arc(0, 0, R * 0.34, ang + 0.52, ang - 0.52, true);
+      ctx.closePath();
+      ctx.fillStyle = 'rgba(169,86,58,.82)';
+      ctx.fill();
+    }
+    blade(-Math.PI / 2);
+    blade(-Math.PI / 2 + Math.PI * 2 / 3);
+    blade(-Math.PI / 2 + Math.PI * 4 / 3);
+    ctx.beginPath();
+    ctx.arc(0, 0, R * 0.24, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(169,86,58,.95)';
+    ctx.fill();
+    ctx.restore();
+  });
+
+  /* --- 3. Солнце и панель --- */
+  addCanvas('cv-solar', function (ctx, w, h, t) {
+    var sx = w * 0.20, sy = h * 0.20, sr = Math.min(w, h) * 0.085;
+
+    // лучи
+    for (var i = 0; i < 12; i++) {
+      var a = i / 12 * Math.PI * 2 + t * 0.15;
+      var r1 = sr * 1.25;
+      var r2 = sr * (1.55 + 0.12 * Math.sin(t * 2 + i));
+      ctx.beginPath();
+      ctx.moveTo(sx + Math.cos(a) * r1, sy + Math.sin(a) * r1);
+      ctx.lineTo(sx + Math.cos(a) * r2, sy + Math.sin(a) * r2);
+      ctx.strokeStyle = 'rgba(168,128,44,.5)';
+      ctx.lineWidth = 1.5;
+      ctx.lineCap = 'round';
+      ctx.stroke();
+    }
+
+    // свечение и диск
+    var g = ctx.createRadialGradient(sx, sy, 0, sx, sy, sr * 2.2);
+    g.addColorStop(0, 'rgba(168,128,44,.22)');
+    g.addColorStop(1, 'rgba(168,128,44,0)');
+    ctx.beginPath();
+    ctx.arc(sx, sy, sr * 2.2, 0, Math.PI * 2);
+    ctx.fillStyle = g;
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(sx, sy, sr, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(168,128,44,.85)';
+    ctx.fill();
+
+    // панель в перспективе
+    var A = [w * 0.30, h * 0.56];
+    var B = [w * 0.86, h * 0.42];
+    var C = [w * 0.95, h * 0.84];
+    var D = [w * 0.40, h * 0.94];
+    function pt(u, v) {
+      var x = (1 - u) * (1 - v) * A[0] + u * (1 - v) * B[0] + u * v * C[0] + (1 - u) * v * D[0];
+      var y = (1 - u) * (1 - v) * A[1] + u * (1 - v) * B[1] + u * v * C[1] + (1 - u) * v * D[1];
+      return [x, y];
+    }
+
+    ctx.beginPath();
+    ctx.moveTo(A[0], A[1]); ctx.lineTo(B[0], B[1]);
+    ctx.lineTo(C[0], C[1]); ctx.lineTo(D[0], D[1]);
+    ctx.closePath();
+    ctx.fillStyle = 'rgba(44,106,84,.08)';
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(26,27,29,.65)';
+    ctx.lineWidth = 1.8;
+    ctx.stroke();
+
+    // сетка ячеек
+    ctx.strokeStyle = 'rgba(44,106,84,.35)';
+    ctx.lineWidth = 1;
+    for (var u = 1; u < 4; u++) {
+      var p0 = pt(u / 4, 0), p1 = pt(u / 4, 1);
+      ctx.beginPath(); ctx.moveTo(p0[0], p0[1]); ctx.lineTo(p1[0], p1[1]); ctx.stroke();
+    }
+    for (var v = 1; v < 3; v++) {
+      var q0 = pt(0, v / 3), q1 = pt(1, v / 3);
+      ctx.beginPath(); ctx.moveTo(q0[0], q0[1]); ctx.lineTo(q1[0], q1[1]); ctx.stroke();
+    }
+
+    // лучи света, падающие на панель
+    for (var k = 0; k < 4; k++) {
+      var tgt = pt(0.15 + k * 0.24, 0.5);
+      ctx.beginPath();
+      ctx.moveTo(sx + sr * 0.7, sy + sr * 0.7);
+      ctx.lineTo(tgt[0], tgt[1]);
+      ctx.setLineDash([6, 10]);
+      ctx.lineDashOffset = -((t * 40) % 16);
+      ctx.strokeStyle = 'rgba(168,128,44,.35)';
+      ctx.lineWidth = 1.3;
+      ctx.stroke();
+    }
+    ctx.setLineDash([]);
+
+    // электроны бегут по панели
+    for (var e = 0; e < 5; e++) {
+      var ue = (t * 0.18 + e / 5) % 1;
+      var pe = pt(ue, 0.55 - 0.12 * Math.sin(e * 2.1));
+      ctx.beginPath();
+      ctx.arc(pe[0], pe[1], 3.2, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(44,106,84,.85)';
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(pe[0], pe[1], 7, 0, Math.PI * 2);
+      ctx.strokeStyle = 'rgba(44,106,84,.22)';
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+    }
+  });
+
+  /* --- 4. Ветряные турбины --- */
+  addCanvas('cv-wind', function (ctx, w, h, t) {
+    var ground = h * 0.86;
+
+    // потоки ветра
+    for (var i = 0; i < 14; i++) {
+      var y = h * (0.10 + 0.68 * ((i * 0.137) % 1));
+      var len = w * (0.10 + 0.12 * ((i * 0.61) % 1));
+      var speed = 0.35 + 0.5 * ((i * 0.29) % 1);
+      var x = ((t * speed * w * 0.35 + i * w * 0.37) % (w + len)) - len;
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+      ctx.bezierCurveTo(x + len * 0.35, y - 4, x + len * 0.65, y + 4, x + len, y);
+      ctx.strokeStyle = 'rgba(44,106,84,' + (0.08 + 0.12 * ((i * 0.47) % 1)) + ')';
+      ctx.lineWidth = 1.2;
+      ctx.lineCap = 'round';
+      ctx.stroke();
+    }
+
+    // линия земли
+    ctx.beginPath();
+    ctx.moveTo(0, ground);
+    ctx.lineTo(w, ground);
+    ctx.strokeStyle = 'rgba(26,27,29,.12)';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+
+    var turb = [
+      { x: w * 0.22, base: ground, H: h * 0.52, L: Math.min(w, h) * 0.16, sp: 1.0, ph: 0.2 },
+      { x: w * 0.50, base: ground, H: h * 0.66, L: Math.min(w, h) * 0.20, sp: 1.25, ph: 1.1 },
+      { x: w * 0.78, base: ground, H: h * 0.46, L: Math.min(w, h) * 0.14, sp: 0.9, ph: 2.0 }
+    ];
+
+    turb.forEach(function (tb) {
+      // башня
+      ctx.beginPath();
+      ctx.moveTo(tb.x - tb.H * 0.025, tb.base);
+      ctx.lineTo(tb.x - tb.H * 0.012, tb.base - tb.H);
+      ctx.lineTo(tb.x + tb.H * 0.012, tb.base - tb.H);
+      ctx.lineTo(tb.x + tb.H * 0.025, tb.base);
+      ctx.closePath();
+      ctx.fillStyle = 'rgba(26,27,29,.78)';
+      ctx.fill();
+
+      var hubY = tb.base - tb.H;
+
+      // лопасти
+      ctx.save();
+      ctx.translate(tb.x, hubY);
+      ctx.rotate(t * tb.sp + tb.ph);
+      for (var b = 0; b < 3; b++) {
+        ctx.rotate(Math.PI * 2 / 3);
+        ctx.beginPath();
+        ctx.moveTo(0, -tb.L * 0.06);
+        ctx.quadraticCurveTo(tb.L * 0.12, -tb.L * 0.35, 0, -tb.L);
+        ctx.quadraticCurveTo(-tb.L * 0.04, -tb.L * 0.5, -tb.L * 0.05, -tb.L * 0.05);
+        ctx.closePath();
+        ctx.fillStyle = 'rgba(44,106,84,.82)';
+        ctx.fill();
+      }
+      ctx.restore();
+
+      // ступица
+      ctx.beginPath();
+      ctx.arc(tb.x, hubY, tb.H * 0.035, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(26,27,29,.85)';
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(tb.x, hubY, tb.H * 0.055, 0, Math.PI * 2);
+      ctx.strokeStyle = 'rgba(26,27,29,.18)';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+    });
+  });
+
+  /* --- 5. Гидроэнергия --- */
+  addCanvas('cv-hydro', function (ctx, w, h, t) {
+    var waterTop = h * 0.36;
+
+    // водохранилище
+    ctx.fillStyle = 'rgba(44,106,84,.10)';
+    ctx.fillRect(w * 0.05, waterTop, w * 0.47, h * 0.44);
+
+    ctx.beginPath();
+    for (var x = w * 0.05; x <= w * 0.52; x += 2) {
+      var y = waterTop + 3 * Math.sin(x / w * 22 + t * 2.2);
+      if (x === w * 0.05) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.strokeStyle = 'rgba(44,106,84,.65)';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    // плотина
+    ctx.beginPath();
+    ctx.moveTo(w * 0.52, h * 0.28);
+    ctx.lineTo(w * 0.60, h * 0.28);
+    ctx.lineTo(w * 0.67, h * 0.80);
+    ctx.lineTo(w * 0.49, h * 0.80);
+    ctx.closePath();
+    ctx.fillStyle = 'rgba(26,27,29,.82)';
+    ctx.fill();
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(w * 0.49, h * 0.28, w * 0.18, h * 0.52);
+    ctx.clip();
+    ctx.strokeStyle = 'rgba(255,255,255,.12)';
+    ctx.lineWidth = 1;
+    for (var i = 0; i < 20; i++) {
+      ctx.beginPath();
+      ctx.moveTo(w * 0.46 + i * 22, h * 0.80);
+      ctx.lineTo(w * 0.56 + i * 22, h * 0.30);
+      ctx.stroke();
+    }
+    ctx.restore();
+
+    // водовод
+    var py = h * 0.64;
+    ctx.beginPath();
+    ctx.moveTo(w * 0.50, py);
+    ctx.lineTo(w * 0.70, py);
+    ctx.strokeStyle = 'rgba(26,27,29,.25)';
+    ctx.lineWidth = 10;
+    ctx.lineCap = 'round';
+    ctx.stroke();
+    ctx.strokeStyle = 'rgba(244,243,239,1)';
+    ctx.lineWidth = 7;
+    ctx.stroke();
+
+    for (var k = 0; k < 6; k++) {
+      var p = ((t * 0.45 + k / 6) % 1);
+      ctx.beginPath();
+      ctx.arc(w * 0.50 + p * w * 0.20, py, 2.6, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(44,106,84,.75)';
+      ctx.fill();
+    }
+
+    // рабочее колесо турбины
+    var tx = w * 0.735, ty = h * 0.64, R = Math.min(w, h) * 0.075;
+    ctx.save();
+    ctx.translate(tx, ty);
+    ctx.rotate(t * 1.6);
+    ctx.beginPath();
+    ctx.arc(0, 0, R, 0, Math.PI * 2);
+    ctx.strokeStyle = 'rgba(26,27,29,.55)';
+    ctx.lineWidth = 2.2;
+    ctx.stroke();
+    for (var b = 0; b < 8; b++) {
+      ctx.rotate(Math.PI / 4);
+      ctx.beginPath();
+      ctx.moveTo(R * 0.16, 0);
+      ctx.lineTo(R * 0.94, 0);
+      ctx.strokeStyle = 'rgba(44,106,84,.8)';
+      ctx.lineWidth = 2.4;
+      ctx.stroke();
+    }
+    ctx.beginPath();
+    ctx.arc(0, 0, R * 0.2, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(26,27,29,.85)';
+    ctx.fill();
+    ctx.restore();
+
+    // нижний бьеф
+    for (var row = 0; row < 3; row++) {
+      var yy = h * (0.76 + row * 0.05);
+      ctx.beginPath();
+      for (var x2 = tx - R; x2 <= w * 0.97; x2 += 2) {
+        var y2 = yy + 3 * Math.sin(x2 / w * 24 - t * 2.6 + row);
+        if (x2 === tx - R) ctx.moveTo(x2, y2); else ctx.lineTo(x2, y2);
+      }
+      ctx.strokeStyle = 'rgba(44,106,84,' + (0.45 - row * 0.12) + ')';
+      ctx.lineWidth = 1.6;
+      ctx.stroke();
+    }
+
+    ctx.beginPath();
+    ctx.moveTo(w * 0.05, h * 0.80);
+    ctx.lineTo(w * 0.97, h * 0.80);
+    ctx.strokeStyle = 'rgba(26,27,29,.10)';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+  });
+
+  /* --- 6. График выработки и потребления --- */
+  addCanvas('cv-storage', function (ctx, w, h, t) {
+    var padL = w * 0.07, padR = w * 0.04;
+    var base = h * 0.86, top = h * 0.12;
+    var plotW = w - padL - padR, plotH = base - top;
+
+    function demand(x) {
+      return 0.50 + 0.18 * Math.sin((x - 9) / 24 * Math.PI * 2) +
+             0.07 * Math.sin(x / 24 * Math.PI * 4 + 1.1);
+    }
+    function supply(x) {
+      var sun = (x > 6 && x < 18) ? 0.66 * Math.sin((x - 6) / 12 * Math.PI) : 0;
+      var wind = 0.20 + 0.10 * Math.sin(x * 1.3 + t * 0.6) +
+                 0.05 * Math.sin(x * 2.7 - t * 0.9);
+      return Math.max(0.02, Math.min(1, sun + wind));
+    }
+    function X(x) { return padL + x / 24 * plotW; }
+    function Y(v) { return base - v * plotH; }
+
+    // сетка
+    for (var g = 0; g <= 4; g++) {
+      var gy = top + plotH * g / 4;
+      ctx.beginPath();
+      ctx.moveTo(padL, gy);
+      ctx.lineTo(w - padR, gy);
+      ctx.strokeStyle = 'rgba(26,27,29,.06)';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+    }
+
+    // заливка: профицит — запас, дефицит — разряд
+    for (var x = 0; x < 24; x += 0.1) {
+      var s = supply(x), d = demand(x);
+      var x1 = X(x), x2 = X(x + 0.1) + 1;
+      if (s >= d) {
+        ctx.fillStyle = 'rgba(44,106,84,.14)';
+        ctx.fillRect(x1, Y(s), x2 - x1, Y(d) - Y(s));
+      } else {
+        ctx.fillStyle = 'rgba(169,86,58,.12)';
+        ctx.fillRect(x1, Y(d), x2 - x1, Y(s) - Y(d));
+      }
+    }
+
+    // потребление — пунктир
+    ctx.beginPath();
+    for (var xd = 0; xd <= 24; xd += 0.1) {
+      var yd = Y(demand(xd));
+      if (xd === 0) ctx.moveTo(X(xd), yd); else ctx.lineTo(X(xd), yd);
+    }
+    ctx.setLineDash([5, 6]);
+    ctx.strokeStyle = 'rgba(26,27,29,.55)';
+    ctx.lineWidth = 1.8;
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // выработка ВИЭ — акцент
+    ctx.beginPath();
+    for (var xs = 0; xs <= 24; xs += 0.1) {
+      var ys = Y(supply(xs));
+      if (xs === 0) ctx.moveTo(X(xs), ys); else ctx.lineTo(X(xs), ys);
+    }
+    ctx.strokeStyle = COL.accent;
+    ctx.lineWidth = 2.6;
+    ctx.lineJoin = 'round';
+    ctx.stroke();
+
+    // ось
+    ctx.beginPath();
+    ctx.moveTo(padL, base);
+    ctx.lineTo(w - padR, base);
+    ctx.strokeStyle = 'rgba(26,27,29,.2)';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+
+    // подписи часов
+    ctx.font = '500 ' + Math.round(Math.max(11, h * 0.024)) + 'px "JetBrains Mono", monospace';
+    ctx.fillStyle = '#777b81';
+    [0, 6, 12, 18, 24].forEach(function (hh) {
+      ctx.textAlign = hh === 0 ? 'left' : (hh === 24 ? 'right' : 'center');
+      var label = hh === 24 ? '24:00' : ((hh < 10 ? '0' : '') + hh + ':00');
+      ctx.fillText(label, X(hh), base + Math.max(18, h * 0.05));
+    });
+  });
+
+  /* ----------------------------------------------------------
+     Цикл отрисовки: рисуем только активный слайд
+     ---------------------------------------------------------- */
+  function frame(now) {
+    if (!document.hidden) {
+      for (var i = 0; i < canvases.length; i++) {
+        var c = canvases[i];
+        var slide = c.el.closest('.slide');
+        if (!slide || !slide.classList.contains('active')) continue;
+
+        // canvas мог получить размер только после показа слайда
+        var r = c.el.getBoundingClientRect();
+        if (!isExport && (Math.abs(r.width - c.w) > 1 || Math.abs(r.height - c.h) > 1)) {
+          c.resize();
+        }
+
+        var t = (reduced || isExport) ? 1.8 : (now - c.t0) / 1000;
+        c.ctx.clearRect(0, 0, c.w, c.h);
+        c.draw(c.ctx, c.w, c.h, t);
+      }
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+
+  /* пересчёт размеров */
+  var resizeTimer;
+  window.addEventListener('resize', function () {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function () {
+      canvases.forEach(function (c) { c.resize(); });
+      window.scrollTo({ top: slides[current].offsetTop, behavior: 'auto' });
+    }, 160);
+  });
+})();
+</script>
+
+<style>
+/* дополнительные стили, которым нужен контекст выше */
+.legend{
+  display:flex;
+  gap:clamp(1rem,2vw,1.8rem);
+  font-family:var(--font-mono);
+  font-size:var(--mono-size);
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--muted);
+  padding-bottom:clamp(.5rem,1.2vh,.9rem);
+  flex-wrap:wrap;
+}
+.legend span{display:inline-flex;align-items:center;gap:.5em}
+.legend i{
+  display:inline-block;
+  width:1.6em;
+  height:2px;
+  background:var(--ink);
+  opacity:.32;
+}
+.legend i.accent{background:var(--accent);opacity:1;height:2.5px}
+
+/* короткий вывод внизу колонки */
+.takeaway{
+  margin-top:clamp(1rem,3vh,2.2rem);
+  padding-top:clamp(.8rem,2vh,1.5rem);
+  border-top:1px solid var(--line);
+  font-size:var(--body-size);
+  line-height:1.45;
+  color:var(--ink-soft);
+  max-width:62ch;
+}
+.takeaway b{
+  font-weight:600;
+  color:var(--ink);
+}
+
+/* финальный слайд */
+.closing-slide .slide-main{justify-content:flex-start}
+.closing-slide .closing-list{
+  flex:none;
+  align-content:start;
+  gap:0;
+  margin-top:clamp(.8rem,2vh,1.4rem);
+}
+.closing-slide .closing-item{
+  padding:clamp(.8rem,2.1vh,1.5rem) 0;
+}
+.closing-slide .closing-item span{
+  font-size:clamp(1.1rem,1.75vw,1.6rem);
+}
+.closing-slide .signature{
+  margin-top:auto;
+  align-items:flex-end;
+}
+.closing-slide .author-name{
+  font-size:clamp(1.4rem,2.6vw,2.3rem);
+  line-height:1.15;
+}
+.closing-bg{
+  position:absolute;
+  left:0;right:0;bottom:0;
+  height:34%;
+  opacity:.42;
+  pointer-events:none;
+}
+.slide > .closing-bg{position:absolute;z-index:0}
+.closing-bg canvas{width:100%;height:100%}
+</style>
+
+</body>
+</html>
