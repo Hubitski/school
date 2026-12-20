@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#e7d5ac">
 <title>Друкарня Скорины — игра о первой печатной книге Беларуси</title>
-<meta name="description" content="Игра-путешествие по следам Франциска Скорины: собери слово из свинцовых литер, опусти рычаг печатного станка и напечатай книгу. 1517–1525. Проект Губицкого Тимофея и Довнар Ульяны, 11 «Б».">
-<meta name="author" content="Губицкий Тимофей, Довнар Ульяна, 11 «Б»">
+<meta name="description" content="Игра-путешествие по следам Франциска Скорины: собери слово из свинцовых литер, опусти рычаг печатного станка и напечатай книгу. 1517–1525. Проект Губицкого Тимофея, 11 «Б».">
+<meta name="author" content="Губицкий Тимофей, 11 «Б»">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23f1e3c2'/%3E%3Cpath d='M14 18h36v34H14z' fill='%23231b13'/%3E%3Cpath d='M20 24h24v4H20zm0 8h24v3H20zm0 7h16v3H20z' fill='%23f1e3c2'/%3E%3Ccircle cx='50' cy='14' r='9' fill='%239c2718'/%3E%3C/svg%3E">
 <style>
 /* ============================================================
@@ -1124,7 +1124,7 @@ kbd{font:600 11px/1 var(--f-body);border:1px solid currentColor;border-radius:3p
       '<div class="hist-note"><b>О чём игра.</b> Франциск Скорина — первопечатник из Полоцка. В 1517 году в Праге он издал «Псалтырь», затем «Библию руску», а в 1522 году в Вильне — «Малую подорожную книжку». Даты, имена и названия книг — исторические; шрифты и оформление — художественная стилизация под эпоху Возрождения.</div>' +
       '<div class="keys"><kbd>А–Я</kbd> набор с клавиатуры <kbd>Пробел</kbd> рычаг станка <kbd>Esc</kbd> закрыть окно</div>' +
       '<p class="modal-text" style="margin-top:12px;font-size:13.5px;color:var(--muted)">Прогресс сохраняется в этом браузере. Звук переключается кнопкой в правом верхнем углу.</p>' +
-      '<p class="authors-line">Авторы проекта: <b>Губицкий Тимофей</b> и <b>Довнар Ульяна</b>, 11 «Б» класс.</p>',
+      '<p class="authors-line">Автор проекта: <b>Губицкий Тимофей</b>, 11 «Б» класс.</p>',
       ''
     );
   }
@@ -1293,7 +1293,7 @@ kbd{font:600 11px/1 var(--f-body);border:1px solid currentColor;border-radius:3p
           '</nav>' +
           bestLine +
           '<p class="title-foot">Полоцк → Краков → Падуя → Прага → Вильня</p>' +
-          '<p class="title-authors">Проект: Губицкий Тимофей и Довнар Ульяна, 11 «Б»</p>' +
+          '<p class="title-authors">Проект: Губицкий Тимофей, 11 «Б»</p>' +
         '</section>' +
       '</div>';
 
@@ -1848,7 +1848,7 @@ kbd{font:600 11px/1 var(--f-body);border:1px solid currentColor;border-radius:3p
             '<button type="button" class="btn btn-ghost" id="codexBtn">Перечитать листы</button>' +
             '<button type="button" class="btn btn-ghost" id="againBtn">Начать заново</button>' +
           '</div>' +
-          '<p class="end-authors">Проект: Губицкий Тимофей и Довнар Ульяна, 11 «Б»</p>' +
+          '<p class="end-authors">Проект: Губицкий Тимофей, 11 «Б»</p>' +
         '</article>' +
       '</div>';
     $('#dlBtn').onclick = () => { sfx.click(); downloadDiploma(); };
@@ -2007,7 +2007,7 @@ kbd{font:600 11px/1 var(--f-body);border:1px solid currentColor;border-radius:3p
       x.textAlign = 'center';
       x.fillStyle = '#6f5d47';
       x.font = 'italic 400 23px "PT Serif", Georgia, serif';
-      x.fillText('Проект: Губицкий Тимофей и Довнар Ульяна, 11 «Б»', W / 2, 1312);
+      x.fillText('Проект: Губицкий Тимофей, 11 «Б»', W / 2, 1312);
 
       const fileName = 'gramota-drukarnya-skoryny.png';
       const finish = (blob) => {
