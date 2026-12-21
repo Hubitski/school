@@ -1,0 +1,1299 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Три вечера под ноябрьским небом — астрономические наблюдения · Минск, ноябрь 2026</title>
+<meta name="description" content="Астрономические наблюдения (Минск, 16–30 ноября 2026): как меняется Луна, Луна рядом с Сатурном, полнолуние. Скриншоты Stellarium Web, зарисовки фаз, объяснения.">
+<meta name="color-scheme" content="dark">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   1. ТОКЕНЫ
+   ============================================================ */
+:root{
+  --bg:#05070f;
+  --bg-2:#0a1022;
+  --ink:#eef2fb;
+  --soft:#b9c3da;
+  --dim:#7e8aa7;
+  --line:rgba(196,212,255,.16);
+  --line-2:rgba(196,212,255,.32);
+  --panel:rgba(13,20,40,.66);
+  --panel-2:rgba(255,255,255,.045);
+  --amber:#ecc880;
+  --amber-2:#c99a4e;
+  --ice:#9ad3ff;
+  --violet:#b9a9ff;
+  --mint:#9fe0c0;
+
+  --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+  --sans:"Golos Text","Segoe UI",system-ui,-apple-system,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,"Consolas",monospace;
+
+  --pad-x:clamp(18px,3.4vw,58px);
+  --pad-top:clamp(54px,7vh,72px);
+  --pad-bot:clamp(42px,5.6vh,56px);
+  --r:16px;
+  --dur:.65s;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;background:var(--bg);color:var(--ink)}
+html{scroll-snap-type:y mandatory;scroll-behavior:smooth}
+body{
+  font-family:var(--sans);
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+  background:
+    radial-gradient(1100px 700px at 82% -8%, rgba(58,88,170,.30), transparent 62%),
+    radial-gradient(900px 640px at 4% 108%, rgba(92,66,150,.24), transparent 60%),
+    linear-gradient(180deg,#05070f 0%,#070b17 55%,#05070f 100%);
+  background-attachment:fixed;
+}
+img{display:block;max-width:100%}
+::selection{background:rgba(236,200,128,.32)}
+
+/* Звёздное небо — canvas за слайдами */
+#stars{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+
+/* ============================================================
+   2. HUD
+   ============================================================ */
+.hud-top{
+  position:fixed;top:0;left:0;right:0;z-index:60;
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;
+  padding:16px var(--pad-x);
+  font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--dim);pointer-events:none;
+}
+.hud-top b{color:var(--amber);font-weight:500}
+.hud-bottom{
+  position:fixed;left:0;right:0;bottom:0;z-index:60;
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;
+  padding:12px var(--pad-x) 16px;
+  pointer-events:none;
+}
+.dots{display:flex;gap:8px;pointer-events:auto;margin:0 auto;padding:6px 10px;border-radius:999px;background:rgba(6,10,22,.55);border:1px solid var(--line);backdrop-filter:blur(8px)}
+.dots button{
+  width:7px;height:7px;border-radius:50%;border:0;cursor:pointer;
+  background:rgba(238,242,251,.28);transition:all .3s var(--ease);padding:0;
+}
+.dots button[aria-current="true"]{background:var(--amber);width:20px;border-radius:99px}
+.hud-hint{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--dim);white-space:nowrap}
+.progress{position:fixed;left:0;bottom:0;height:2px;width:0;background:linear-gradient(90deg,var(--amber-2),var(--amber));z-index:70;transition:width .5s var(--ease)}
+
+/* ============================================================
+   3. СЛАЙДЫ
+   ============================================================ */
+#deck{position:relative;z-index:1}
+.slide{
+  position:relative;z-index:1;
+  width:100%;min-height:100vh;min-height:100dvh;height:100vh;height:100dvh;
+  padding:var(--pad-top) var(--pad-x) var(--pad-bot);
+  display:flex;flex-direction:column;gap:clamp(7px,1.1vh,13px);
+  overflow:hidden;scroll-snap-align:start;
+  font-size:clamp(16px,1.25vw,21px);
+}
+.slide > *{flex-shrink:0}
+
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:1rem}
+.eyebrow{
+  font-family:var(--mono);font-size:clamp(11px,.84vw,14px);
+  letter-spacing:.16em;text-transform:uppercase;color:var(--dim);
+}
+.eyebrow b{color:var(--amber);font-weight:500}
+.counter{font-family:var(--mono);font-size:clamp(11px,.84vw,14px);letter-spacing:.14em;color:var(--dim)}
+
+h1,h2,.display{font-family:var(--serif);font-weight:600;line-height:1.02;letter-spacing:.005em;text-wrap:balance}
+h2{font-size:clamp(36px,3.7vw,60px);color:var(--ink)}
+h2 em{font-style:italic;color:var(--amber);font-weight:500}
+.sub{color:var(--soft);font-size:clamp(16px,1.3vw,22px);line-height:1.42;max-width:74ch}
+.sub b{color:var(--ink);font-weight:600}
+
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.visible .reveal,.reveal.visible{opacity:1;transform:none}
+.stagger > *{opacity:0;transform:translateY(14px);transition:opacity .65s var(--ease),transform .65s var(--ease)}
+.visible .stagger > *{opacity:1;transform:none}
+.visible .stagger > *:nth-child(1){transition-delay:.05s}
+.visible .stagger > *:nth-child(2){transition-delay:.14s}
+.visible .stagger > *:nth-child(3){transition-delay:.23s}
+.visible .stagger > *:nth-child(4){transition-delay:.32s}
+.visible .stagger > *:nth-child(5){transition-delay:.41s}
+.visible .stagger > *:nth-child(6){transition-delay:.5s}
+
+/* ---------- Универсальные блоки ---------- */
+.card{
+  border:1px solid var(--line);border-radius:var(--r);
+  background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.018));
+  padding:clamp(12px,1.2vw,20px);
+  backdrop-filter:blur(6px);
+}
+.card--amber{border-color:rgba(236,200,128,.30);background:linear-gradient(180deg,rgba(236,200,128,.10),rgba(236,200,128,.025))}
+.card-label{
+  font-family:var(--mono);font-size:clamp(11px,.82vw,13px);letter-spacing:.15em;
+  text-transform:uppercase;color:var(--amber);margin-bottom:.55em;
+}
+.card h3{font-family:var(--serif);font-size:clamp(24px,2.05vw,33px);font-weight:600;line-height:1.1;margin-bottom:.4em;text-wrap:balance}
+.card p{color:var(--soft);line-height:1.42;font-size:clamp(15px,1.16vw,19.5px)}
+.card p + p{margin-top:.45em}
+.card p b,.card li b{color:var(--ink);font-weight:600}
+.card small{color:var(--dim);font-size:.86em;line-height:1.4;display:block}
+
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,1.4vw,22px)}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,1.3vw,20px)}
+.sidebar-grid{display:grid;grid-template-columns:minmax(0,1.52fr) minmax(0,1fr);gap:clamp(13px,1.5vw,24px);min-height:0}
+.sidebar-grid--wide{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}
+
+/* ---------- Паспорт наблюдения ---------- */
+.passport{
+  display:flex;flex-wrap:wrap;gap:6px 10px;align-items:stretch;
+}
+.passport .item{
+  display:flex;gap:8px;align-items:baseline;
+  padding:6px 11px;border-radius:10px;border:1px solid var(--line);
+  background:rgba(9,14,30,.55);font-size:clamp(13.5px,1.02vw,16.5px);line-height:1.25;
+}
+.passport .item .k{font-family:var(--mono);font-size:.72em;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);white-space:nowrap}
+.passport .item .v{color:var(--ink);font-weight:500}
+.passport .item .v em{font-style:normal;color:var(--amber)}
+
+/* ---------- Скриншоты ---------- */
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,1.4vw,20px);min-height:0}
+.shot{
+  border:1px solid var(--line);border-radius:14px;overflow:hidden;
+  background:#070b17;display:flex;flex-direction:column;min-height:0;
+  box-shadow:0 18px 50px rgba(0,0,0,.38);
+}
+.shot img{width:100%;height:auto;min-height:0;aspect-ratio:16/9;object-fit:cover;background:#070b17}
+.shot-bar{
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
+  padding:6px 11px;border-top:1px solid var(--line);
+  background:rgba(255,255,255,.035);
+  font-family:var(--mono);font-size:clamp(11px,.82vw,13.5px);letter-spacing:.05em;color:var(--soft);
+  white-space:nowrap;
+}
+.shot-bar b{color:var(--amber);font-weight:500}
+
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{
+  font-family:var(--mono);font-size:clamp(11.5px,.86vw,14px);
+  padding:5px 10px;border-radius:999px;border:1px solid var(--line);
+  background:rgba(10,16,34,.6);color:var(--soft);white-space:nowrap;
+}
+.chip b{color:var(--amber);font-weight:500}
+.chip--ice b{color:var(--ice)}
+
+/* ---------- Списки-ответы ---------- */
+.answer{display:flex;flex-direction:column;gap:.5em;list-style:none;counter-reset:a}
+.answer li{
+  counter-increment:a;position:relative;padding-left:2em;
+  color:var(--soft);line-height:1.38;font-size:clamp(15px,1.16vw,19.5px);
+}
+.answer li::before{
+  content:counter(a,decimal-leading-zero);
+  position:absolute;left:0;top:.12em;
+  font-family:var(--mono);font-size:.72em;color:var(--amber);letter-spacing:.04em;
+}
+.answer li b{color:var(--ink);font-weight:600}
+.answer li em{font-style:normal;color:var(--amber)}
+
+.bullets{list-style:none;display:flex;flex-direction:column;gap:.45em}
+.bullets li{position:relative;padding-left:1.15em;color:var(--soft);line-height:1.38;font-size:clamp(15px,1.16vw,19.5px)}
+.bullets li::before{content:"";position:absolute;left:0;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--amber)}
+.bullets li b{color:var(--ink);font-weight:600}
+
+/* ---------- Луна (SVG) ---------- */
+.moon-svg{width:100%;height:auto;display:block;filter:drop-shadow(0 0 22px rgba(236,214,160,.28))}
+.moon-figure{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.moon-figure .moon-svg{max-width:clamp(120px,13vw,210px)}
+.moon-figure .cap{font-family:var(--mono);font-size:clamp(10px,.76vw,12px);letter-spacing:.08em;color:var(--soft);line-height:1.5}
+.moon-figure .cap b{color:var(--amber);font-weight:500}
+
+/* ---------- Таймлайн ---------- */
+.timeline{display:flex;flex-direction:column;gap:0}
+.tl-row{
+  display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:baseline;
+  padding:6px 0;border-bottom:1px dashed var(--line);
+}
+.tl-row:last-child{border-bottom:0}
+.tl-row .d{font-family:var(--mono);font-size:clamp(12px,.88vw,14.5px);color:var(--amber);letter-spacing:.03em}
+.tl-row .t{color:var(--ink);font-size:clamp(14px,1.05vw,17px);line-height:1.25}
+.tl-row .t small{display:block;color:var(--dim);font-size:.82em;margin-top:2px}
+.tl-row .n{font-family:var(--mono);font-size:clamp(11px,.8vw,13px);color:var(--dim);letter-spacing:.08em}
+
+/* ---------- Таблица данных ---------- */
+.data-table{display:flex;flex-direction:column;gap:0}
+.data-table .row{
+  display:flex;justify-content:space-between;align-items:baseline;gap:14px;
+  padding:5px 0;border-bottom:1px solid var(--line);font-size:clamp(14px,1.06vw,17.5px);
+}
+.data-table .row:last-child{border-bottom:0}
+.data-table .k{color:var(--dim);font-family:var(--mono);font-size:.76em;letter-spacing:.1em;text-transform:uppercase}
+.data-table .v{color:var(--ink);text-align:right;font-weight:500}
+.data-table .v em{font-style:normal;color:var(--amber)}
+.data-table .v small{display:block;color:var(--dim);font-weight:400;font-size:.84em;margin-top:1px}
+
+/* ============================================================
+   4. ОБЛОЖКА
+   ============================================================ */
+.cover{
+  display:flex;flex-direction:column;justify-content:space-between;
+  padding-top:clamp(64px,8vh,86px);
+}
+.cover-top{display:flex;justify-content:space-between;gap:1rem;font-family:var(--mono);font-size:clamp(11px,.84vw,13.5px);letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+.cover-top b{color:var(--amber);font-weight:500}
+.cover-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.85fr);gap:clamp(18px,3vw,56px);align-items:center;flex:1;min-height:0}
+.cover h1{font-size:clamp(46px,6.6vw,108px);line-height:.94;font-weight:600;letter-spacing:.004em}
+.cover h1 em{display:block;font-style:italic;font-weight:500;color:var(--amber)}
+.cover-sub{margin-top:clamp(14px,2.2vh,24px);color:var(--soft);font-size:clamp(17px,1.48vw,25px);line-height:1.42;max-width:48ch}
+.cover-meta{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:clamp(16px,2.8vh,30px)}
+.cover-meta div{display:flex;flex-direction:column;gap:3px}
+.cover-meta b{font-family:var(--mono);font-size:clamp(10.5px,.78vw,12.5px);letter-spacing:.15em;text-transform:uppercase;color:var(--dim);font-weight:400}
+.cover-meta span{color:var(--ink);font-size:clamp(14px,1.04vw,17px)}
+.cover-author{margin-top:clamp(14px,2.4vh,26px);color:var(--dim);font-size:clamp(14px,1.02vw,16.5px)}
+.cover-author b{color:var(--soft);font-weight:500}
+.cover-art{position:relative;display:flex;align-items:center;justify-content:center;min-height:0}
+.cover-art svg{width:min(100%,560px);height:auto;overflow:visible}
+.cover-foot{display:flex;justify-content:space-between;gap:1rem;font-family:var(--mono);font-size:clamp(11px,.8vw,13px);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);border-top:1px solid var(--line);padding-top:12px}
+
+/* ============================================================
+   5. СХЕМЫ
+   ============================================================ */
+.scheme{width:100%;height:auto;display:block}
+.scheme text{font-family:var(--mono),monospace}
+
+.size-compare{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.size-row{display:grid;grid-template-columns:92px 1fr auto;gap:10px;align-items:center;font-family:var(--mono);font-size:clamp(11.5px,.86vw,14px);color:var(--soft)}
+.size-bar{height:12px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden;position:relative}
+.size-bar i{display:block;height:100%;border-radius:99px}
+.size-bar--moon i{width:100%;background:linear-gradient(90deg,#b8ad92,#f3e7c4)}
+.size-bar--sat i{width:3%;min-width:4px;background:linear-gradient(90deg,#7fb6e6,#d7efff)}
+.size-row .val{color:var(--amber)}
+
+.phase-strip{display:flex;align-items:flex-end;justify-content:space-between;gap:im;position:relative;padding:4px 0 2px}
+.phase-strip{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;position:relative;padding:4px 0 2px}
+.phase-step{display:flex;flex-direction:column;align-items:center;gap:6px;flex:0 0 auto;width:clamp(96px,16%,184px)}
+.phase-step .moon-svg{max-width:clamp(72px,8.2vw,128px)}
+.phase-step .d{font-family:var(--mono);font-size:clamp(11.5px,.86vw,14px);color:var(--amber);letter-spacing:.03em}
+.phase-step .p{font-family:var(--mono);font-size:clamp(11.5px,.86vw,14px);color:var(--soft)}
+.phase-arrow{flex:1;display:flex;align-items:center;gap:8px;padding-bottom:clamp(40px,4.2vw,62px);color:var(--dim)}
+.phase-arrow i{display:block;height:1px;flex:1;background:linear-gradient(90deg,transparent,var(--line-2),transparent)}
+.phase-arrow span{font-family:var(--mono);font-size:clamp(10px,.76vw,12px);letter-spacing:.06em;white-space:nowrap}
+
+.compass-wrap{display:flex;gap:12px;align-items:center}
+.compass-wrap svg{flex:0 0 auto}
+
+/* ---------- Месячная линейка наблюдений ---------- */
+.monthline{position:relative;padding-top:6px}
+.monthline-head{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;margin-bottom:10px}
+.ml-track{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.ml-track::before{content:"";position:absolute;left:2%;right:2%;top:7px;height:1px;background:linear-gradient(90deg,transparent,var(--line-2) 8%,var(--line-2) 92%,transparent)}
+.ml-stop{position:relative;padding-top:24px;text-align:center}
+.ml-stop::before{content:"";position:absolute;top:3px;left:50%;width:9px;height:9px;margin-left:-4.5px;border-radius:50%;background:var(--bg);border:1.5px solid var(--amber)}
+.ml-stop .d{font-family:var(--mono);font-size:clamp(11.5px,.88vw,14px);color:var(--amber);letter-spacing:.04em}
+.ml-stop .ic{display:flex;justify-content:center;margin:5px 0 4px;height:clamp(34px,3vw,48px)}
+.ml-stop .ic svg{height:100%;width:auto}
+.ml-stop .t{display:block;color:var(--ink);font-size:clamp(13px,1vw,16.5px);font-weight:500;line-height:1.22}
+.ml-stop .s{display:block;color:var(--dim);font-family:var(--mono);font-size:clamp(10.5px,.8vw,12.5px);letter-spacing:.03em;margin-top:2px}
+
+.note{color:var(--dim);font-size:clamp(12.5px,.96vw,15.5px);line-height:1.4}
+.note b{color:var(--soft);font-weight:500}
+.mono{font-family:var(--mono)}
+.amber{color:var(--amber)}
+.ice{color:var(--ice)}
+
+/* ============================================================
+   6. РЕЖИМ ЭКСПОРТА ?slide=N
+   ============================================================ */
+body.export .hud-top,body.export .hud-bottom,body.export .progress{display:none}
+body.export{background:#05070f}
+body.export .slide{display:none;height:100vh;scroll-snap-align:none}
+body.export .slide.is-export{display:flex}
+body.export .reveal{opacity:1;transform:none;transition:none}
+body.export .stagger > *{opacity:1;transform:none;transition:none}
+body.export .slide::before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(1px 1px at 12% 22%,rgba(255,255,255,.75),transparent),
+    radial-gradient(1.4px 1.4px at 78% 14%,rgba(255,255,255,.8),transparent),
+    radial-gradient(1px 1px at 64% 72%,rgba(255,255,255,.65),transparent),
+    radial-gradient(1.2px 1.2px at 28% 84%,rgba(255,255,255,.7),transparent),
+    radial-gradient(1px 1px at 90% 58%,rgba(255,255,255,.55),transparent),
+    radial-gradient(1px 1px at 44% 40%,rgba(255,255,255,.5),transparent),
+    radial-gradient(1.1px 1.1px at 7% 64%,rgba(255,255,255,.55),transparent),
+    radial-gradient(1px 1px at 55% 8%,rgba(255,255,255,.55),transparent);
+}
+
+/* ============================================================
+   7. АДАПТИВ
+   ============================================================ */
+@media (max-width: 1040px){
+  .slide{height:auto;min-height:100dvh;overflow:visible}
+  html{scroll-snap-type:y proximity}
+  .sidebar-grid,.sidebar-grid--wide,.grid-2{grid-template-columns:1fr}
+  .grid-4{grid-template-columns:repeat(2,1fr)}
+  .grid-3{grid-template-columns:1fr}
+  .cover-grid{grid-template-columns:1fr;padding:8px 0 4px}
+  .cover-art{order:-1;max-height:32vh}
+  .cover-art svg{max-height:30vh;width:auto}
+  .cover h1{font-size:clamp(40px,10.5vw,72px)}
+  .shots{grid-template-columns:1fr}
+  .hud-hint{display:none}
+  .passport .item{font-size:13px}
+  .cover-foot{flex-wrap:wrap;gap:6px 16px}
+  .phase-strip{flex-wrap:nowrap;overflow:hidden}
+  .phase-arrow span{display:none}
+}
+@media (max-width: 620px){
+  .slide{padding-left:16px;padding-right:16px}
+  .hud-top{padding:12px 16px;font-size:9.5px}
+  .hud-bottom{padding:10px 16px 14px}
+  .cover h1{font-size:clamp(36px,11vw,52px)}
+  .shot-bar{font-size:9.5px;padding:7px 9px;white-space:normal}
+  .tl-row{grid-template-columns:52px 1fr;gap:8px}
+  .tl-row .n{display:none}
+  .data-table .row{flex-direction:column;gap:2px}
+  .data-table .v{text-align:left}
+  .size-row{grid-template-columns:74px 1fr auto}
+}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<canvas id="stars" aria-hidden="true"></canvas>
+
+<div class="hud-top" aria-hidden="true">
+  <span>Астрономические наблюдения · <b>Минск · ноябрь 2026</b></span>
+  <span id="hudNow">01 / 10</span>
+</div>
+<div class="hud-bottom" aria-hidden="true">
+  <span class="hud-hint">← → / пробел · F — во весь экран</span>
+  <div class="dots" id="dots" role="tablist" aria-label="Слайды"></div>
+  <span class="hud-hint" id="hudTitle">Три вечера под ноябрьским небом</span>
+</div>
+<div class="progress" id="progress"></div>
+
+<main id="deck">
+
+<!-- ============================================================
+     01 · ОБЛОЖКА
+     ============================================================ -->
+<section class="slide cover visible" aria-label="Титульный слайд">
+  <div class="cover-top">
+    <span>Астрономия · практическая работа</span>
+    <span><b>Минск</b> · 16–30 ноября 2026</span>
+  </div>
+
+  <div class="cover-grid">
+    <div class="cover-copy">
+      <h1 class="reveal">Три вечера<em>под ноябрьским небом</em></h1>
+      <p class="cover-sub reveal">Как меняется Луна, Луна рядом с Сатурном и полнолуние — наблюдения вечернего неба в Минске, 16–30 ноября 2026 г.</p>
+      <div class="cover-meta reveal">
+        <div><b>Место</b><span>Минск · 53,90° с. ш., 27,57° в. д.</span></div>
+        <div><b>Окно наблюдений</b><span>18:30–21:00</span></div>
+        <div><b>Инструмент</b><span>Stellarium Web / Mobile</span></div>
+      </div>
+      <p class="cover-author reveal">Выполнил: <b>Губицкий Тимофей</b> · 11 «Б»</p>
+    </div>
+
+    <div class="cover-art reveal" aria-hidden="true">
+      <svg viewBox="0 0 420 420">
+        <defs>
+          <radialGradient id="covGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#f3e3b8" stop-opacity=".38"/>
+            <stop offset="45%" stop-color="#c9a45e" stop-opacity=".12"/>
+            <stop offset="100%" stop-color="#c9a45e" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="covLit" cx="66%" cy="34%" r="78%">
+            <stop offset="0%" stop-color="#fffaf0"/>
+            <stop offset="52%" stop-color="#e9dfc6"/>
+            <stop offset="100%" stop-color="#b3a98f"/>
+          </radialGradient>
+          <clipPath id="covClip">
+            <path d="M 210,110 A 100 100 0 0 1 210,310 A 76 100 0 0 1 210,110 Z"/>
+          </clipPath>
+          <filter id="covBlur"><feGaussianBlur stdDeviation="7"/></filter>
+        </defs>
+
+        <!-- орбита -->
+        <ellipse cx="210" cy="210" rx="196" ry="120" fill="none" stroke="rgba(190,210,255,.22)" stroke-width="1" stroke-dasharray="3 7" transform="rotate(-18 210 210)"/>
+        <circle cx="352" cy="128" r="4.5" fill="#fff6dd"/>
+        <circle cx="352" cy="128" r="11" fill="#ffe9b5" opacity=".28" filter="url(#covBlur)"/>
+
+        <!-- сияние Луны -->
+        <circle cx="210" cy="210" r="176" fill="url(#covGlow)"/>
+        <!-- тёмная сторона -->
+        <circle cx="210" cy="210" r="100" fill="#0b1124" stroke="rgba(190,205,255,.20)" stroke-width="1"/>
+        <!-- освещённая часть (88%) -->
+        <g clip-path="url(#covClip)">
+          <rect x="100" y="100" width="220" height="220" fill="url(#covLit)"/>
+          <g fill="#8b8579" opacity=".34">
+            <ellipse cx="252" cy="168" rx="30" ry="21" transform="rotate(-24 252 168)"/>
+            <ellipse cx="272" cy="214" rx="20" ry="27" transform="rotate(14 272 214)"/>
+            <ellipse cx="236" cy="260" rx="26" ry="15" transform="rotate(28 236 260)"/>
+            <ellipse cx="288" cy="146" rx="14" ry="10"/>
+            <ellipse cx="260" cy="288" rx="12" ry="8"/>
+            <circle cx="294" cy="252" r="9"/>
+          </g>
+          <g fill="#fff" opacity=".42">
+            <circle cx="286" cy="292" r="4.5"/>
+            <circle cx="240" cy="298" r="2.6"/>
+            <circle cx="300" cy="190" r="3.2"/>
+            <circle cx="268" cy="132" r="2.4"/>
+          </g>
+          <g fill="#6f6a60" opacity=".45">
+            <circle cx="224" cy="146" r="5"/>
+            <circle cx="290" cy="232" r="4"/>
+            <circle cx="250" cy="222" r="3"/>
+          </g>
+        </g>
+        <!-- терминатор-подсветка -->
+        <path d="M 210,110 A 76 100 0 0 1 210,310" fill="none" stroke="rgba(255,248,230,.35)" stroke-width="1.2"/>
+
+        <!-- подпись Сатурна -->
+        <line x1="352" y1="128" x2="352" y2="92" stroke="rgba(236,200,128,.55)" stroke-width="1"/>
+        <text x="352" y="80" text-anchor="middle" fill="#ecc880" font-family="JetBrains Mono,monospace" font-size="11" letter-spacing="2">САТУРН</text>
+
+        <!-- подпись Луны -->
+        <text x="210" y="336" text-anchor="middle" fill="#e9dfc6" font-family="JetBrains Mono,monospace" font-size="12" letter-spacing="3">ЛУНА · 88%</text>
+        <text x="210" y="356" text-anchor="middle" fill="#7e8aa7" font-family="JetBrains Mono,monospace" font-size="10" letter-spacing="2">21 НОЯБРЯ · 19:30</text>
+      </svg>
+    </div>
+  </div>
+
+  <div class="cover-foot">
+    <span>3 обязательных наблюдения + бонус</span>
+    <span>16 → 19 → 21 → 24 → 27 ноября</span>
+    <span>Скриншоты: Stellarium Web</span>
+  </div>
+</section>
+
+<!-- ============================================================
+     02 · МЕТОДИКА
+     ============================================================ -->
+<section class="slide" aria-label="Методика: как проводились наблюдения">
+  <div class="head">
+    <span class="eyebrow"><b>01</b> · Методика</span>
+    <span class="counter">02 / 10</span>
+  </div>
+
+  <h2 class="reveal">Как <em>проводились наблюдения</em></h2>
+  <p class="sub reveal">Наблюдения выполнены 16, 19, 21, 24 и 27 ноября 2026 г. в 19:30 по минскому времени. Место — Минск (53,90° с. ш., 27,57° в. д.). Для каждой даты зафиксированы положение объекта и данные его карточки.</p>
+
+  <div class="grid-3 stagger" style="margin-top:4px">
+    <div class="card card--amber">
+      <div class="card-label">Прибор и приложение</div>
+      <h3>Stellarium Web / Mobile</h3>
+      <p>Бесплатный планетарий: по координатам Минска и времени наблюдения показывает положение светил, фазу, звёздную величину, азимут и высоту. В листе указан <b>SkyWalker</b> — по сути это <b>Star Walk 2 / Sky Tonight</b>, логика та же.</p>
+      <small style="margin-top:.6em">Скриншоты в презентации — из Stellarium Web: в кадре видны Minsk, дата и время наблюдения.</small>
+    </div>
+
+    <div class="card">
+      <div class="card-label">Ход наблюдения</div>
+      <ul class="bullets" style="gap:.45em">
+        <li><b>Место:</b> Минск (53,90° с. ш., 27,57° в. д.)</li>
+        <li><b>Дата и время:</b> 19:30 по минскому времени (для Ориона — 21:00)</li>
+        <li><b>Найти объект:</b> Moon, Saturn, M45, Orion → нажать на него</li>
+        <li><b>Записать в карточке:</b> Phase, Magnitude, Az/Alt → скриншот</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-label">План наблюдений</div>
+      <div class="timeline">
+        <div class="tl-row"><span class="d">16 и 19.11</span><span class="t">Луна: фаза и направление<small>Наблюдение № 1 · 19:30</small></span><span class="n">01</span></div>
+        <div class="tl-row"><span class="d">21.11</span><span class="t">Луна и Сатурн<small>Наблюдение № 2 · 19:30</small></span><span class="n">02</span></div>
+        <div class="tl-row"><span class="d">24.11</span><span class="t">Полнолуние<small>Наблюдение № 3 · 19:30</small></span><span class="n">03</span></div>
+        <div class="tl-row"><span class="d">27.11</span><span class="t">Плеяды (M45)<small>Бонус · наблюдение № 4 · 19:30</small></span><span class="n">04</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="monthline reveal" style="margin-top:auto">
+    <div class="monthline-head">
+      <span class="card-label" style="margin:0">Ноябрь 2026 · пять остановок</span>
+      <span class="note">все моменты — по минскому времени (UTC+3)</span>
+    </div>
+    <div class="ml-track">
+      <div class="ml-stop">
+        <span class="d">16.11</span>
+        <span class="ic" aria-hidden="true">
+          <svg viewBox="-50 -50 100 100"><defs><clipPath id="ml16"><path d="M 0,-44 A 44 44 0 0 1 0,44 A 7.04 44 0 0 0 0,-44 Z"/></clipPath></defs><circle r="44" fill="#0c1226" stroke="rgba(190,205,255,.2)" stroke-width="2"/><g clip-path="url(#ml16)"><rect x="-50" y="-50" width="100" height="100" fill="#e9dfc6"/></g></svg>
+        </span>
+        <span class="t">Луна · 42%</span>
+        <span class="s">№ 1 · 19:30</span>
+      </div>
+      <div class="ml-stop">
+        <span class="d">19.11</span>
+        <span class="ic" aria-hidden="true">
+          <svg viewBox="-50 -50 100 100"><defs><clipPath id="ml19"><path d="M 0,-44 A 44 44 0 0 1 0,44 A 18.48 44 0 0 1 0,-44 Z"/></clipPath></defs><circle r="44" fill="#0c1226" stroke="rgba(190,205,255,.2)" stroke-width="2"/><g clip-path="url(#ml19)"><rect x="-50" y="-50" width="100" height="100" fill="#e9dfc6"/></g></svg>
+        </span>
+        <span class="t">Луна · 71%</span>
+        <span class="s">№ 1 · повтор · 19:30</span>
+      </div>
+      <div class="ml-stop">
+        <span class="d">21.11</span>
+        <span class="ic" aria-hidden="true">
+          <svg viewBox="-50 -50 100 100"><defs><clipPath id="ml21"><path d="M 0,-44 A 44 44 0 0 1 0,44 A 33.44 44 0 0 1 0,-44 Z"/></clipPath></defs><circle r="44" fill="#0c1226" stroke="rgba(190,205,255,.2)" stroke-width="2"/><g clip-path="url(#ml21)"><rect x="-50" y="-50" width="100" height="100" fill="#e9dfc6"/></g><circle cx="46" cy="46" r="7" fill="#fff6dd"/></svg>
+        </span>
+        <span class="t">Луна + Сатурн</span>
+        <span class="s">№ 2 · 19:30</span>
+      </div>
+      <div class="ml-stop">
+        <span class="d">24.11</span>
+        <span class="ic" aria-hidden="true">
+          <svg viewBox="-50 -50 100 100"><circle r="44" fill="#ece2ca"/><g fill="#8b8579" opacity=".34"><ellipse cx="18" cy="-18" rx="15" ry="10"/><ellipse cx="28" cy="6" rx="10" ry="13"/><ellipse cx="-8" cy="20" rx="15" ry="9"/></g></svg>
+        </span>
+        <span class="t">Полнолуние · 100%</span>
+        <span class="s">№ 3 · 19:30</span>
+      </div>
+      <div class="ml-stop">
+        <span class="d">27.11</span>
+        <span class="ic" aria-hidden="true">
+          <svg viewBox="-50 -50 100 100"><g fill="#cfe6ff"><circle cx="-12" cy="-8" r="6"/><circle cx="4" cy="-16" r="4.5"/><circle cx="16" cy="-2" r="5.5"/><circle cx="2" cy="8" r="4.5"/><circle cx="-10" cy="14" r="3.6"/><circle cx="20" cy="16" r="3.2"/><circle cx="-24" cy="6" r="2.8"/><circle cx="-2" cy="-2" r="2.6"/></g></svg>
+        </span>
+        <span class="t">Плеяды (M45)</span>
+        <span class="s">бонус · № 4 · 19:30</span>
+      </div>
+    </div>
+  </div>
+
+  <p class="note reveal"><b>Условия:</b> погода ясная, видимость хорошая. Окно наблюдений 18:30–21:00; все моменты — по минскому времени (UTC+3).</p>
+</section>
+
+<!-- ============================================================
+     03 · НАБЛЮДЕНИЕ № 1 — СКРИНШОТЫ
+     ============================================================ -->
+<section class="slide" aria-label="Наблюдение 1: Луна 16 и 19 ноября">
+  <div class="head">
+    <span class="eyebrow"><b>02</b> · Наблюдение № 1 · Как меняется Луна?</span>
+    <span class="counter">03 / 10</span>
+  </div>
+
+  <h2 class="reveal">Луна 16 и 19 ноября: <em>42% → 71%</em></h2>
+
+  <div class="passport reveal">
+    <span class="item"><span class="k">Дата и время</span><span class="v">16.11.2026, 19:30 → повтор 19.11.2026, 19:30</span></span>
+    <span class="item"><span class="k">Погода</span><span class="v">ясно, видимость хорошая</span></span>
+    <span class="item"><span class="k">Объект</span><span class="v">Луна · растущая фаза</span></span>
+    <span class="item"><span class="k">Место</span><span class="v">Минск</span></span>
+  </div>
+
+  <div class="shots reveal">
+    <figure>
+      <div class="shot">
+        <img src="img/obs1_16nov.png" alt="Stellarium Web: Луна 16 ноября 2026 в 19:30, Минск, фаза 42%">
+        <figcaption class="shot-bar"><span>16 ноября · 19:30</span><b>Фаза 42%</b></figcaption>
+      </div>
+      <div class="chips">
+        <span class="chip"><b>Az 193°</b> · h +17°</span>
+        <span class="chip">m <b>−11,62</b></span>
+        <span class="chip">восход 14:18</span>
+        <span class="chip">398 729 км</span>
+      </div>
+    </figure>
+
+    <figure>
+      <div class="shot">
+        <img src="img/obs1_19nov.png" alt="Stellarium Web: Луна 19 ноября 2026 в 19:30, Минск, фаза 71%">
+        <figcaption class="shot-bar"><span>19 ноября · 19:30 · через 3 суток</span><b>Фаза 71%</b></figcaption>
+      </div>
+      <div class="chips">
+        <span class="chip"><b>Az 158°</b> · h +32°</span>
+        <span class="chip">m <b>−12,28</b></span>
+        <span class="chip">восход 14:49</span>
+        <span class="chip">382 419 км</span>
+      </div>
+    </figure>
+  </div>
+
+  <p class="note reveal">Направление на Луну: <b>16.11 — юг, чуть к западу (193°)</b>; <b>19.11 — юг–юго-восток (158°)</b>. Освещённая часть растёт справа; сама Луна смещается по небу к востоку.</p>
+
+  <div class="grid-4 reveal" style="margin-top:2px">
+    <div class="card" style="padding:11px 14px">
+      <div class="card-label" style="margin-bottom:.25em">Освещённость</div>
+      <div class="mono" style="font-size:clamp(15px,1.2vw,19px)">42% → <b class="amber" style="font-weight:500">71%</b></div>
+      <div class="note" style="font-size:.86em">+29 п.п. за 3 суток</div>
+    </div>
+    <div class="card" style="padding:11px 14px">
+      <div class="card-label" style="margin-bottom:.25em">Азимут в 19:30</div>
+      <div class="mono" style="font-size:clamp(15px,1.2vw,19px)">193° → <b class="amber" style="font-weight:500">158°</b></div>
+      <div class="note" style="font-size:.86em">смещение к востоку</div>
+    </div>
+    <div class="card" style="padding:11px 14px">
+      <div class="card-label" style="margin-bottom:.25em">Высота над горизонтом</div>
+      <div class="mono" style="font-size:clamp(15px,1.2vw,19px)">+17° → <b class="amber" style="font-weight:500">+32°</b></div>
+      <div class="note" style="font-size:.86em">Луна поднялась выше</div>
+    </div>
+    <div class="card" style="padding:11px 14px">
+      <div class="card-label" style="margin-bottom:.25em">Восход Луны</div>
+      <div class="mono" style="font-size:clamp(15px,1.2vw,19px)">14:18 → <b class="amber" style="font-weight:500">14:49</b></div>
+      <div class="note" style="font-size:.86em">позже на 31 минуту</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     04 · НАБЛЮДЕНИЕ № 1 — ЗАРИСОВКА И ОБЪЯСНЕНИЕ
+     ============================================================ -->
+<section class="slide" aria-label="Наблюдение 1: зарисовка фаз и объяснение">
+  <div class="head">
+    <span class="eyebrow"><b>02</b> · Наблюдение № 1 · Зарисовка и вывод</span>
+    <span class="counter">04 / 10</span>
+  </div>
+
+  <h2 class="reveal">Почему освещённая часть <em>увеличивается</em></h2>
+
+  <div class="sidebar-grid" style="flex:1;align-items:stretch">
+    <div class="card reveal" style="display:flex;flex-direction:column;justify-content:space-between;gap:10px">
+      <div class="card-label">Зарисовка видимой формы диска</div>
+
+      <div class="phase-strip">
+        <div class="phase-step">
+          <svg class="moon-svg" viewBox="-50 -50 100 100" role="img" aria-label="Луна 42%, растущий серп">
+            <defs>
+              <radialGradient id="g42" cx="66%" cy="34%" r="78%"><stop offset="0%" stop-color="#fffaf0"/><stop offset="52%" stop-color="#e9dfc6"/><stop offset="100%" stop-color="#b3a98f"/></radialGradient>
+              <clipPath id="c42"><path d="M 0,-44 A 44 44 0 0 1 0,44 A 7.04 44 0 0 0 0,-44 Z"/></clipPath>
+            </defs>
+            <circle cx="0" cy="0" r="44" fill="#0c1226" stroke="rgba(190,205,255,.18)" stroke-width=".7"/>
+            <g clip-path="url(#c42)">
+              <rect x="-50" y="-50" width="100" height="100" fill="url(#g42)"/>
+              <g fill="#8b8579" opacity=".36">
+                <ellipse cx="30" cy="-16" rx="11" ry="8" transform="rotate(-24 30 -16)"/>
+                <ellipse cx="34" cy="8" rx="7" ry="11" transform="rotate(14 34 8)"/>
+                <ellipse cx="26" cy="28" rx="9" ry="5" transform="rotate(28 26 28)"/>
+                <circle cx="36" cy="30" r="3"/>
+              </g>
+              <g fill="#fff" opacity=".4"><circle cx="38" cy="-4" r="1.8"/><circle cx="32" cy="36" r="1.5"/></g>
+            </g>
+          </svg>
+          <span class="d">16.11 · 19:30</span>
+          <span class="p">42% · растущая</span>
+        </div>
+
+        <div class="phase-arrow"><i></i><span>+3 суток</span><i></i></div>
+
+        <div class="phase-step">
+          <svg class="moon-svg" viewBox="-50 -50 100 100" role="img" aria-label="Луна 71%, растущая выпуклая">
+            <defs>
+              <radialGradient id="g71" cx="66%" cy="34%" r="78%"><stop offset="0%" stop-color="#fffaf0"/><stop offset="52%" stop-color="#e9dfc6"/><stop offset="100%" stop-color="#b3a98f"/></radialGradient>
+              <clipPath id="c71"><path d="M 0,-44 A 44 44 0 0 1 0,44 A 18.48 44 0 0 1 0,-44 Z"/></clipPath>
+            </defs>
+            <circle cx="0" cy="0" r="44" fill="#0c1226" stroke="rgba(190,205,255,.18)" stroke-width=".7"/>
+            <g clip-path="url(#c71)">
+              <rect x="-50" y="-50" width="100" height="100" fill="url(#g71)"/>
+              <g fill="#8b8579" opacity=".34">
+                <ellipse cx="20" cy="-20" rx="15" ry="11" transform="rotate(-24 20 -20)"/>
+                <ellipse cx="28" cy="4" rx="10" ry="14" transform="rotate(14 28 4)"/>
+                <ellipse cx="14" cy="26" rx="13" ry="8" transform="rotate(28 14 26)"/>
+                <ellipse cx="34" cy="-30" rx="7" ry="5"/>
+                <circle cx="32" cy="30" r="5"/>
+              </g>
+              <g fill="#fff" opacity=".4"><circle cx="36" cy="36" r="2.2"/><circle cx="20" cy="38" r="1.5"/><circle cx="40" cy="-8" r="1.7"/></g>
+            </g>
+          </svg>
+          <span class="d">19.11 · 19:30</span>
+          <span class="p">71% · растущая</span>
+        </div>
+
+        <div class="phase-arrow"><i></i><span>+5 суток</span><i></i></div>
+
+        <div class="phase-step">
+          <svg class="moon-svg" viewBox="-50 -50 100 100" role="img" aria-label="Луна 100%, полнолуние 24 ноября">
+            <defs>
+              <radialGradient id="g100" cx="50%" cy="42%" r="72%"><stop offset="0%" stop-color="#fffdf5"/><stop offset="60%" stop-color="#e4dac1"/><stop offset="100%" stop-color="#ada289"/></radialGradient>
+            </defs>
+            <circle cx="0" cy="0" r="44" fill="url(#g100)"/>
+            <g fill="#8b8579" opacity=".34">
+              <ellipse cx="18" cy="-18" rx="15" ry="10" transform="rotate(-24 18 -18)"/>
+              <ellipse cx="28" cy="6" rx="10" ry="13" transform="rotate(15 28 6)"/>
+              <ellipse cx="-8" cy="20" rx="15" ry="9" transform="rotate(20 -8 20)"/>
+              <ellipse cx="-22" cy="-14" rx="12" ry="8" transform="rotate(-30 -22 -14)"/>
+              <ellipse cx="-26" cy="12" rx="8" ry="6"/>
+              <circle cx="34" cy="-28" r="6"/>
+            </g>
+            <g fill="#fff" opacity=".35"><circle cx="22" cy="32" r="2.2"/><circle cx="-2" cy="-34" r="1.7"/><circle cx="40" cy="-6" r="1.6"/><circle cx="-36" cy="-2" r="1.4"/></g>
+          </svg>
+          <span class="d">24.11 · 19:30</span>
+          <span class="p">100% · полная</span>
+        </div>
+      </div>
+
+      <div class="chips" style="margin-top:2px">
+        <span class="chip">Высота: <b>+17° → +32° → +24°</b></span>
+        <span class="chip">Восход: <b>14:18 → 14:49 → 16:10</b></span>
+        <span class="chip">Растущая Луна освещена <b>справа</b></span>
+      </div>
+    </div>
+
+    <div class="card card--amber reveal" style="display:flex;flex-direction:column;justify-content:center">
+      <div class="card-label">Ответ на вопрос № 1</div>
+      <h3>Почему освещённая часть Луны постепенно увеличивается?</h3>
+      <ul class="answer">
+        <li><b>Солнце всегда освещает ровно половину Луны</b> — сама она не светит, а отражает солнечный свет.</li>
+        <li>Луна обходит Землю примерно за <em>29,5 суток</em> (синодический месяц) и смещается по небу к востоку примерно на <em>13° в сутки</em>.</li>
+        <li>После новолуния <em>9 ноября</em> угол Солнце–Земля–Луна растёт: с Земли видно всё большую долю освещённого полушария.</li>
+        <li><b>17 ноября в 08:47</b> — первая четверть (50%), <b>24 ноября в 17:53</b> — полнолуние (100%).</li>
+        <li>В Северном полушарии растущая Луна освещена <b>справа</b> — это видно на зарисовке и скриншотах: 42% → 71% → 100%.</li>
+      </ul>
+      <p class="note" style="margin-top:.7em">Доля освещённого диска: <span class="mono amber">f = (1 − cos φ) / 2</span>, где φ — угол между направлениями на Солнце и на Луну из точки наблюдения.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     05 · НАБЛЮДЕНИЕ № 2 — СКРИНШОТЫ
+     ============================================================ -->
+<section class="slide" aria-label="Наблюдение 2: Луна рядом с Сатурном, 21 ноября">
+  <div class="head">
+    <span class="eyebrow"><b>03</b> · Наблюдение № 2 · Луна рядом с Сатурном</span>
+    <span class="counter">05 / 10</span>
+  </div>
+
+  <h2 class="reveal">21 ноября: Луна и Сатурн <em>в одном кадре</em></h2>
+
+  <div class="passport reveal">
+    <span class="item"><span class="k">Дата и время</span><span class="v">21.11.2026, 19:30</span></span>
+    <span class="item"><span class="k">Погода</span><span class="v">ясно, видимость хорошая</span></span>
+    <span class="item"><span class="k">Объект</span><span class="v">Луна (88%) и Сатурн (m +0,65)</span></span>
+    <span class="item"><span class="k">Место</span><span class="v">Минск</span></span>
+  </div>
+
+  <div class="sidebar-grid sidebar-grid--wide reveal" style="flex:1">
+    <figure style="display:flex;flex-direction:column;min-height:0">
+      <div class="shot" style="flex:1">
+        <img src="img/obs2_moon_21nov.png" alt="Stellarium Web: Луна 21 ноября 2026 в 19:30, Минск; правее и ниже виден Сатурн">
+        <figcaption class="shot-bar"><span>Stellarium Web · Минск · 21 ноября, 19:30</span><b>Луна 88% · Сатурн в том же поле</b></figcaption>
+      </div>
+      <div class="chips">
+        <span class="chip"><b>Между объектами 12,9°</b> ≈ 25 диаметров Луны</span>
+        <span class="chip">Сатурн — правее и ниже Луны</span>
+        <span class="chip chip--ice">Луна: Az 127° · h +36°</span>
+        <span class="chip chip--ice">Сатурн: Az 141° · h +30,5°</span>
+      </div>
+    </figure>
+
+    <div style="display:flex;flex-direction:column;gap:10px;min-height:0">
+      <div class="card" style="padding:clamp(11px,1.1vw,16px)">
+        <div class="card-label" style="margin-bottom:.45em">Данные объектов</div>
+        <div class="data-table">
+          <div class="row"><span class="k">Луна · фаза</span><span class="v"><em>88%</em>, растущая выпуклая</span></div>
+          <div class="row"><span class="k">Луна · блеск</span><span class="v">m −12,59</span></div>
+          <div class="row"><span class="k">Сатурн · блеск</span><span class="v"><em>m +0,65</em> · 8,77 а.е.</span></div>
+          <div class="row"><span class="k">Сатурн · размер</span><span class="v">≈ 19″ (0,005°)</span></div>
+        </div>
+      </div>
+
+      <div class="shot" style="flex:1;min-height:0">
+        <div style="flex:1;min-height:0;overflow:hidden"><img src="img/obs2_saturn_21nov.png" alt="Stellarium Web: карточка Сатурна 21 ноября 2026 в 19:30, звёздная величина 0,65" style="width:100%;height:100%;aspect-ratio:auto;object-fit:cover;object-position:left center"></div>
+        <figcaption class="shot-bar"><span>Карточка Сатурна</span><b>Magnitude 0.65</b></figcaption>
+      </div>
+    </div>
+  </div>
+
+  <p class="note reveal">В кадре есть и Нептун (m +7,8) — без приложения его не увидеть. Ближе всего Луна и Сатурн прошли накануне, 20 ноября в 22:30: 5,5°.</p>
+</section>
+
+<!-- ============================================================
+     06 · НАБЛЮДЕНИЕ № 2 — СХЕМА И ОТВЕТ
+     ============================================================ -->
+<section class="slide" aria-label="Наблюдение 2: схема положения Сатурна и объяснение">
+  <div class="head">
+    <span class="eyebrow"><b>03</b> · Наблюдение № 2 · Схема и вывод</span>
+    <span class="counter">06 / 10</span>
+  </div>
+
+  <h2 class="reveal">Сатурн в 13° от Луны. <em>Почему же он выглядит как звезда?</em></h2>
+
+  <div class="sidebar-grid" style="flex:1">
+    <div class="card reveal" style="display:flex;flex-direction:column;justify-content:space-between;gap:8px">
+      <div class="card-label">Схема взаимного расположения · 21.11.2026, 19:30</div>
+
+      <svg class="scheme" viewBox="0 0 620 400" role="img" aria-label="Схема: Сатурн правее и ниже Луны, угловое расстояние 12,9 градуса">
+        <defs>
+          <radialGradient id="sMoon" cx="66%" cy="34%" r="78%"><stop offset="0%" stop-color="#fffaf0"/><stop offset="55%" stop-color="#e6dcc3"/><stop offset="100%" stop-color="#aaa089"/></radialGradient>
+          <clipPath id="sMoonClip"><path d="M 0,-52 A 52 52 0 0 1 0,52 A 39.52 52 0 0 1 0,-52 Z"/></clipPath>
+          <radialGradient id="sGlow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#fff" stop-opacity=".9"/><stop offset="28%" stop-color="#ffe9b8" stop-opacity=".55"/><stop offset="100%" stop-color="#ffe9b8" stop-opacity="0"/></radialGradient>
+        </defs>
+
+        <!-- компас -->
+        <g transform="translate(64 62)">
+          <circle r="34" fill="rgba(8,13,28,.7)" stroke="rgba(196,212,255,.22)" stroke-width="1"/>
+          <line x1="0" y1="-44" x2="0" y2="44" stroke="rgba(196,212,255,.10)"/>
+          <line x1="-44" y1="0" x2="44" y2="0" stroke="rgba(196,212,255,.10)"/>
+          <text x="0" y="-37" text-anchor="middle" fill="#7e8aa7" font-size="10">С</text>
+          <text x="40" y="3.5" text-anchor="middle" fill="#7e8aa7" font-size="10">В</text>
+          <text x="0" y="46" text-anchor="middle" fill="#7e8aa7" font-size="10">Ю</text>
+          <text x="-40" y="3.5" text-anchor="middle" fill="#7e8aa7" font-size="10">З</text>
+          <!-- направления: az 127 (Луна) и 141 (Сатурн), угол от севера по часовой -->
+          <line x1="0" y1="0" x2="27.2" y2="20.5" stroke="#ecc880" stroke-width="2.2" stroke-linecap="round"/>
+          <line x1="0" y1="0" x2="21.4" y2="26.4" stroke="#9ad3ff" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="27.2" cy="20.5" r="2.6" fill="#ecc880"/>
+          <circle cx="21.4" cy="26.4" r="2.6" fill="#9ad3ff"/>
+        </g>
+        <text x="64" y="124" text-anchor="middle" fill="#7e8aa7" font-family="JetBrains Mono,monospace" font-size="9.5" letter-spacing="1">АЗИМУТЫ</text>
+        <text x="64" y="138" text-anchor="middle" fill="#ecc880" font-family="JetBrains Mono,monospace" font-size="9.5">Луна 127°</text>
+        <text x="64" y="151" text-anchor="middle" fill="#9ad3ff" font-family="JetBrains Mono,monospace" font-size="9.5">Сатурн 141°</text>
+
+        <!-- горизонт -->
+        <line x1="20" y1="356" x2="600" y2="356" stroke="rgba(196,212,255,.28)" stroke-width="1"/>
+        <text x="600" y="374" text-anchor="end" fill="#7e8aa7" font-family="JetBrains Mono,monospace" font-size="10" letter-spacing="2">ГОРИЗОНТ · ЮГО-ВОСТОК</text>
+
+        <!-- прямоугольный треугольник: катеты -->
+        <line x1="235" y1="156" x2="430" y2="156" stroke="rgba(154,211,255,.42)" stroke-width="1.2" stroke-dasharray="4 6"/>
+        <line x1="430" y1="156" x2="430" y2="262" stroke="rgba(154,211,255,.42)" stroke-width="1.2" stroke-dasharray="4 6"/>
+        <text x="392" y="144" text-anchor="middle" fill="#9ad3ff" font-family="JetBrains Mono,monospace" font-size="10.5">≈ 11,7° правее (к западу)</text>
+        <text x="440" y="214" fill="#9ad3ff" font-family="JetBrains Mono,monospace" font-size="11">≈ 5,5°</text>
+        <text x="440" y="228" fill="#9ad3ff" font-family="JetBrains Mono,monospace" font-size="11">ниже</text>
+
+        <!-- гипотенуза -->
+        <line x1="235" y1="156" x2="430" y2="262" stroke="#ecc880" stroke-width="1.6" stroke-dasharray="2 6" stroke-linecap="round"/>
+
+        <!-- Луна -->
+        <g transform="translate(235 156)">
+          <circle r="82" fill="rgba(236,214,160,.07)"/>
+          <g transform="scale(1.18)">
+            <circle r="52" fill="#0c1226" stroke="rgba(190,205,255,.2)" stroke-width="1"/>
+            <g clip-path="url(#sMoonClip)">
+              <rect x="-60" y="-60" width="120" height="120" fill="url(#sMoon)"/>
+              <g fill="#8b8579" opacity=".34">
+                <ellipse cx="22" cy="-22" rx="18" ry="12" transform="rotate(-24 22 -22)"/>
+                <ellipse cx="32" cy="4" rx="12" ry="16" transform="rotate(14 32 4)"/>
+                <ellipse cx="16" cy="30" rx="15" ry="9" transform="rotate(28 16 30)"/>
+              </g>
+            </g>
+          </g>
+          <text x="0" y="-104" text-anchor="middle" fill="#f3e7c4" font-family="Cormorant Garamond,serif" font-size="24" font-weight="600">Луна</text>
+          <text x="0" y="-86" text-anchor="middle" fill="#b9c3da" font-family="JetBrains Mono,monospace" font-size="10.5" letter-spacing="1">88% · h +36° · m −12,6</text>
+        </g>
+
+        <!-- Сатурн -->
+        <g transform="translate(430 262)">
+          <circle r="34" fill="url(#sGlow)"/>
+          <circle r="5.2" fill="#fffdf4"/>
+          <text x="0" y="46" text-anchor="middle" fill="#fff3d6" font-family="Cormorant Garamond,serif" font-size="24" font-weight="600">Сатурн</text>
+          <text x="0" y="63" text-anchor="middle" fill="#b9c3da" font-family="JetBrains Mono,monospace" font-size="10.5" letter-spacing="1">m +0,65 · h +30,5°</text>
+        </g>
+
+        <!-- подпись гипотенузы — поверх схемы -->
+        <g transform="translate(345 215) rotate(28.5)">
+          <rect x="-52" y="-11" width="104" height="20" rx="10" fill="rgba(8,13,28,.94)" stroke="rgba(236,200,128,.45)"/>
+          <text x="0" y="3.5" text-anchor="middle" fill="#ecc880" font-family="JetBrains Mono,monospace" font-size="11">12,9° на небе</text>
+        </g>
+      </svg>
+
+      <div class="size-compare">
+        <div class="size-row">
+          <span>Луна</span>
+          <span class="size-bar size-bar--moon"><i></i></span>
+          <span class="val">31′ ≈ 1860″</span>
+        </div>
+        <div class="size-row">
+          <span>Сатурн</span>
+          <span class="size-bar size-bar--sat"><i></i></span>
+          <span class="val">19″</span>
+        </div>
+      </div>
+      <p class="note" style="margin-top:2px">Угловой диаметр Сатурна примерно <b>в 100 раз меньше</b> лунного — поэтому на глаз это точка.</p>
+    </div>
+
+    <div class="card card--amber reveal" style="display:flex;flex-direction:column;justify-content:center">
+      <div class="card-label">Ответ на вопрос № 2</div>
+      <h3>Почему Сатурн выглядит как яркая звезда, хотя это планета?</h3>
+      <ul class="answer">
+        <li><b>Сатурн не светит сам</b> — как и все планеты, он отражает солнечный свет.</li>
+        <li>Это газовый гигант: диаметр ≈ <em>120 500 км</em> (в 9,5 раз больше Земли), но расстояние до него <em>8,77 а.е. ≈ 1,31 млрд км</em> — свет идёт около 73 минут.</li>
+        <li>Угловой диаметр Сатурна всего <em>≈ 19″</em> — в 3 раза меньше предела разрешения глаза (≈ 60″). Глаз не может разглядеть диск и получает точечный источник.</li>
+        <li>Блеск <em>+0,65</em> — ярче почти всех звёзд. Яркая точка без заметного диска и воспринимается как «яркая звезда».</li>
+        <li>В бинокль 10× Сатурн уже не точка — заметен овал диска и намёк на кольца (их размах ≈ 44″); в телескоп от 30× кольца видны уверенно.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     07 · НАБЛЮДЕНИЕ № 3 — ПОЛНОЛУНИЕ
+     ============================================================ -->
+<section class="slide" aria-label="Наблюдение 3: полнолуние 24 ноября">
+  <div class="head">
+    <span class="eyebrow"><b>04</b> · Наблюдение № 3 · Полнолуние</span>
+    <span class="counter">07 / 10</span>
+  </div>
+
+  <h2 class="reveal">24 ноября, 19:30: <em>полная Луна</em> над восточным горизонтом</h2>
+
+  <div class="passport reveal">
+    <span class="item"><span class="k">Дата и время</span><span class="v">24.11.2026, 19:30 <em>(полнолуние — 17:53)</em></span></span>
+    <span class="item"><span class="k">Погода</span><span class="v">ясно, видимость хорошая</span></span>
+    <span class="item"><span class="k">Объект</span><span class="v">Луна · полнолуние</span></span>
+    <span class="item"><span class="k">Место</span><span class="v">Минск</span></span>
+  </div>
+
+  <div class="sidebar-grid sidebar-grid--wide reveal" style="flex:1">
+    <figure style="display:flex;flex-direction:column;min-height:0">
+      <div class="shot" style="flex:1">
+        <img src="img/obs3_24nov.png" alt="Stellarium Web: полная Луна 24 ноября 2026 в 19:30, Минск, фаза 100%, звёздная величина -12.79">
+        <figcaption class="shot-bar"><span>Stellarium Web · Минск · 24 ноября, 19:30</span><b>Фаза 100% · m −12,79</b></figcaption>
+      </div>
+      <div class="chips">
+        <span class="chip"><b>Az 81°</b> · h +24°</span>
+        <span class="chip">восход Луны <b>16:10</b></span>
+        <span class="chip">356 000 км · диск 33′</span>
+        <span class="chip">в кадре справа вверху — Плеяды</span>
+      </div>
+    </figure>
+
+    <div class="card" style="display:flex;flex-direction:column;justify-content:center">
+      <div class="card-label">Что видно в карточке приложения</div>
+      <div class="data-table">
+        <div class="row"><span class="k">Фаза</span><span class="v"><em>100%</em> (99,8%) · полная</span></div>
+        <div class="row"><span class="k">Звёздная величина</span><span class="v"><em>−12,79</em></span></div>
+        <div class="row"><span class="k">Азимут / высота</span><span class="v">80°34′ / +24°28′</span></div>
+        <div class="row"><span class="k">Расстояние</span><span class="v">357 943 км</span></div>
+        <div class="row"><span class="k">Восход / заход</span><span class="v">16:10 / 08:57</span></div>
+      </div>
+      <p style="margin-top:.7em;color:var(--soft);line-height:1.42;font-size:clamp(14.5px,1.12vw,18px)">
+        Точный момент полнолуния — <b style="color:var(--amber)">17:53 по минскому времени</b> (14:53 UTC). Наблюдение в 19:30 сделано через 1,5 часа после него: освещено 99,8% диска. Закат Солнца в этот день — около 17:05, Луна взошла в 16:10.
+      </p>
+    </div>
+  </div>
+
+  <p class="note reveal">Луна находится близко к перигею (357 943 км), поэтому её диск — один из самых крупных в году: около 33′ (0,56°).</p>
+</section>
+
+<!-- ============================================================
+     08 · НАБЛЮДЕНИЕ № 3 — СРАВНЕНИЕ И ОТВЕТ
+     ============================================================ -->
+<section class="slide" aria-label="Наблюдение 3: сравнение с наблюдением 1 и почему не видно слабых звёзд">
+  <div class="head">
+    <span class="eyebrow"><b>04</b> · Наблюдение № 3 · Сравнение и вывод</span>
+    <span class="counter">08 / 10</span>
+  </div>
+
+  <h2 class="reveal">От серпа к полному диску — и <em>почему гаснут звёзды</em></h2>
+
+  <div class="sidebar-grid" style="flex:1">
+    <div class="card reveal" style="display:flex;flex-direction:column;justify-content:space-between;gap:8px">
+      <div class="card-label">Сравнение с наблюдением № 1</div>
+
+      <div class="phase-strip" style="padding-top:0">
+        <div class="phase-step">
+          <svg class="moon-svg" viewBox="-50 -50 100 100" aria-hidden="true">
+            <defs><clipPath id="c42b"><path d="M 0,-44 A 44 44 0 0 1 0,44 A 7.04 44 0 0 0 0,-44 Z"/></clipPath></defs>
+            <circle r="44" fill="#0c1226" stroke="rgba(190,205,255,.18)" stroke-width=".7"/>
+            <g clip-path="url(#c42b)"><rect x="-50" y="-50" width="100" height="100" fill="#e9dfc6"/><g fill="#8b8579" opacity=".34"><ellipse cx="30" cy="-14" rx="10" ry="8"/><ellipse cx="32" cy="14" rx="8" ry="11"/></g></g>
+          </svg>
+          <span class="d">16.11</span><span class="p">42% · Az 193°</span>
+        </div>
+        <div class="phase-arrow"><i></i><span>+3 сут</span><i></i></div>
+        <div class="phase-step">
+          <svg class="moon-svg" viewBox="-50 -50 100 100" aria-hidden="true">
+            <defs><clipPath id="c71b"><path d="M 0,-44 A 44 44 0 0 1 0,44 A 18.48 44 0 0 1 0,-44 Z"/></clipPath></defs>
+            <circle r="44" fill="#0c1226" stroke="rgba(190,205,255,.18)" stroke-width=".7"/>
+            <g clip-path="url(#c71b)"><rect x="-50" y="-50" width="100" height="100" fill="#e9dfc6"/><g fill="#8b8579" opacity=".34"><ellipse cx="20" cy="-18" rx="14" ry="10"/><ellipse cx="28" cy="10" rx="11" ry="13"/><ellipse cx="8" cy="28" rx="12" ry="8"/></g></g>
+          </svg>
+          <span class="d">19.11</span><span class="p">71% · Az 158°</span>
+        </div>
+        <div class="phase-arrow"><i></i><span>+5 сут</span><i></i></div>
+        <div class="phase-step">
+          <svg class="moon-svg" viewBox="-50 -50 100 100" aria-hidden="true">
+            <circle r="44" fill="#ece2ca"/>
+            <g fill="#8b8579" opacity=".34"><ellipse cx="18" cy="-18" rx="15" ry="10" transform="rotate(-24 18 -18)"/><ellipse cx="28" cy="6" rx="10" ry="13" transform="rotate(15 28 6)"/><ellipse cx="-8" cy="20" rx="15" ry="9" transform="rotate(20 -8 20)"/><ellipse cx="-22" cy="-14" rx="12" ry="8" transform="rotate(-30 -22 -14)"/></g>
+          </svg>
+          <span class="d">24.11</span><span class="p">100% · Az 81°</span>
+        </div>
+      </div>
+
+      <div class="cmi" style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:6px">
+        <div class="stat" style="padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:rgba(9,14,30,.5)">
+          <div style="font-family:var(--mono);font-size:.7em;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)">Освещённость</div>
+          <div style="font-family:var(--mono);font-size:1.05em;color:var(--ink);margin-top:3px">42% → 71% → <b style="color:var(--amber);font-weight:500">100%</b></div>
+        </div>
+        <div class="stat" style="padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:rgba(9,14,30,.5)">
+          <div style="font-family:var(--mono);font-size:.7em;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)">Азимут в 19:30</div>
+          <div style="font-family:var(--mono);font-size:1.05em;color:var(--ink);margin-top:3px">193° → 158° → <b style="color:var(--amber);font-weight:500">81°</b></div>
+        </div>
+        <div class="stat" style="padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:rgba(9,14,30,.5)">
+          <div style="font-family:var(--mono);font-size:.7em;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)">Восход Луны</div>
+          <div style="font-family:var(--mono);font-size:1.05em;color:var(--ink);margin-top:3px">14:18 → 14:49 → <b style="color:var(--amber);font-weight:500">16:10</b></div>
+        </div>
+        <div class="stat" style="padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:rgba(9,14,30,.5)">
+          <div style="font-family:var(--mono);font-size:.7em;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)">Высота в 19:30</div>
+          <div style="font-family:var(--mono);font-size:1.05em;color:var(--ink);margin-top:3px">+17° → +32° → <b style="color:var(--amber);font-weight:500">+24°</b></div>
+        </div>
+      </div>
+
+      <p class="note">За 8 дней от 16 до 24 ноября диск вырос с 42% до 100%, а Луна в 19:30 сместилась с юга (193°) на восток (81°) и стала восходить на 1 ч 52 мин позже — сказывается восточное смещение ~13° в сутки. 17 ноября в 08:47 — первая четверть, 24 ноября в 17:53 — полнолуние.</p>
+    </div>
+
+    <div class="card card--amber reveal" style="display:flex;flex-direction:column;justify-content:center">
+      <div class="card-label">Ответ на вопрос № 3</div>
+      <h3>Почему во время полнолуния плохо видны слабые звёзды?</h3>
+      <ul class="answer">
+        <li><b>Лунный свет рассеивается в атмосфере</b> и подсвечивает всё небо — это природная «засветка». Фон неба становится ярче, и слабые звёзды тонут в нём.</li>
+        <li><b>Глаз перестраивается на «дневное» зрение:</b> зрачок сужается, палочки — рецепторы слабого света — перестают работать, включаются колбочки.</li>
+        <li><b>Полнолуние — самая яркая фаза:</b> у лунного грунта-реголита есть эффект оппозиции — свет возвращается к наблюдателю, и полная Луна примерно вдвое ярче Луны в четверти.</li>
+        <li>Блики и ореол вокруг яркой Луны дополнительно маскируют слабые звёзды.</li>
+        <li><b>Проверка:</b> на скриншотах с одинаковым полем 5° 16 ноября вокруг серпа звёзд много, а 24 ноября около полной Луны их заметно меньше.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     09 · БОНУС · ПЛЕЯДЫ
+     ============================================================ -->
+<section class="slide" aria-label="Бонус: звёздное скопление Плеяды, 27 ноября">
+  <div class="head">
+    <span class="eyebrow"><b>05</b> · Бонус · Наблюдение № 4 · Звёздное скопление Плеяды</span>
+    <span class="counter">09 / 10</span>
+  </div>
+
+  <h2 class="reveal">Плеяды 27 ноября: <em>семь сестёр</em> в Тельце</h2>
+
+  <div class="passport reveal">
+    <span class="item"><span class="k">Дата и время</span><span class="v">27.11.2026, 19:30</span></span>
+    <span class="item"><span class="k">Погода</span><span class="v">ясно, видимость хорошая</span></span>
+    <span class="item"><span class="k">Объект</span><span class="v">Плеяды (M45) · созвездие Тельца</span></span>
+    <span class="item"><span class="k">Место</span><span class="v">Минск</span></span>
+  </div>
+
+  <div class="sidebar-grid sidebar-grid--wide reveal" style="flex:1">
+    <figure style="display:flex;flex-direction:column;min-height:0">
+      <div class="shot" style="flex:1">
+        <img src="img/obs4_pleiades_27nov.png" alt="Stellarium Web: звёздное скопление Плеяды (M45) 27 ноября 2026 в 19:30, Минск">
+        <figcaption class="shot-bar"><span>Stellarium Web · Минск · 27 ноября, 19:30</span><b>M45 · m 1,59 · 1,8°</b></figcaption>
+      </div>
+      <div class="chips">
+        <span class="chip"><b>Az 86°</b> · h +28°</span>
+        <span class="chip">невооружённым глазом <b>6–7 звёзд</b></span>
+        <span class="chip">в тёмном месте — до 9</span>
+        <span class="chip">в Stellarium — десятки</span>
+      </div>
+    </figure>
+
+    <div class="card card--amber" style="display:flex;flex-direction:column;justify-content:center">
+      <div class="card-label">Бонус · вопрос № 4</div>
+      <h3>Почему близкие звёзды образуют заметную группу?</h3>
+      <p>Плеяды — не случайная проекция далёких светил, а <b>рассеянное звёздное скопление</b>:</p>
+      <ul class="answer" style="margin-top:.6em">
+        <li>Все его звёзды <b>родились вместе</b> из одного газопылевого облака около 100 млн лет назад.</li>
+        <li>Они находятся на расстоянии <b>≈ 444 световых лет</b> от нас — в одном месте пространства, а не просто на одной линии зрения.</li>
+        <li>Звёзды скопления <b>связаны взаимным тяготением</b> и движутся в одну сторону; всего в M45 более 1000 звёзд, самые яркие — голубые гиганты.</li>
+        <li>Поэтому группа и заметна: несколько ярких звёзд кучно, на площади всего <b>1,8°</b> — меньше чем в 4 диаметра полной Луны.</li>
+      </ul>
+      <p class="note" style="margin-top:.7em">Проверка на небе: 24 ноября полная Луна прошла всего в <b>3,4°</b> от Плеяд — они попали в правый верхний угол скриншота полнолуния.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     10 · ВЫВОДЫ
+     ============================================================ -->
+<section class="slide" aria-label="Выводы и источники">
+  <div class="head">
+    <span class="eyebrow"><b>06</b> · Выводы</span>
+    <span class="counter">10 / 10</span>
+  </div>
+
+  <h2 class="reveal">Что показали <em>три вечера</em></h2>
+
+  <div class="grid-2 stagger" style="flex:0 1 auto">
+    <div class="card">
+      <div class="card-label">01 · Луна</div>
+      <p>За 8 дней (16 → 24 ноября) освещённость Луны выросла с <b>42% до 100%</b>. Растущая Луна освещена справа, смещается по небу к востоку на ~13° в сутки и восходит позже — так Луна проходит фазы за синодический месяц <b>29,5 суток</b>.</p>
+    </div>
+    <div class="card">
+      <div class="card-label">02 · Сатурн</div>
+      <p>Планета-гигант выглядит как яркая звезда, потому что её угловой диаметр всего <b>19″</b> — меньше предела разрешения глаза. Блеск <b>+0,65</b> — это отражённый солнечный свет, собранный в одну точку; 21 ноября Сатурн был в 12,9° правее и ниже Луны.</p>
+    </div>
+    <div class="card">
+      <div class="card-label">03 · Полнолуние</div>
+      <p>В полнолуние Луна засвечивает атмосферу и переводит глаз на «дневное» зрение — слабые звёзды исчезают. Фаза достигла <b>100%</b> в 17:53 по Минску; в 19:30 диск был освещён на 99,8%, а Луна стояла на востоке на высоте +24°.</p>
+    </div>
+    <div class="card">
+      <div class="card-label">04 · Плеяды</div>
+      <p>Заметная группа на небе — потому что Плеяды (M45) реально находятся рядом в пространстве: это <b>рассеянное скопление</b> из одного газопылевого облака на расстоянии ≈ 444 световых лет, связанное тяготением.</p>
+    </div>
+  </div>
+
+  <div class="grid-2 reveal" style="align-items:start">
+    <div class="card" style="padding:12px 16px;background:rgba(9,14,30,.5)">
+      <div class="card-label" style="margin-bottom:.35em">Почему не Орион?</div>
+      <p style="font-size:clamp(14.5px,1.1vw,17.5px);line-height:1.4">В окне 18:30–21:00 25–30 ноября Орион только восходит: 30.11 в 21:00 его центр — на высоте ≈ 11°, а Ригель — ≈ 4° над горизонтом. Комфортно наблюдать его в декабре, после 20:00. <span style="color:var(--dim)">Скриншот 30.11, 21:00 — в дополнительных материалах.</span></p>
+    </div>
+    <div class="card" style="padding:12px 16px;background:rgba(9,14,30,.5)">
+      <div class="card-label" style="margin-bottom:.35em">Инструменты и данные</div>
+      <p style="font-size:clamp(14.5px,1.1vw,17.5px);line-height:1.4">Наблюдения и скриншоты — <b>Stellarium Web</b> (stellarium-web.org) и Stellarium Mobile; справочно — Star Walk / starwalk.space. Время в кадрах — минское (UTC+3).</p>
+    </div>
+  </div>
+
+  <p class="display reveal" style="margin:auto auto 0;text-align:center;font-size:clamp(20px,2.05vw,33px);line-height:1.3;color:var(--soft);font-style:italic;max-width:60ch">Небо можно «перемотать» —<br><span class="amber" style="font-style:normal">но понять его помогает сравнение дат, углов и яркостей.</span></p>
+
+  <div class="cover-foot reveal" style="margin-top:14px">
+    <span>Астрономические наблюдения · Минск · 16–30 ноября 2026</span>
+    <span>Спасибо за внимание</span>
+  </div>
+</section>
+
+</main>
+
+<script>
+(() => {
+  'use strict';
+
+  /* ---------- Звёздное небо (детерминированное) ---------- */
+  const canvas = document.getElementById('stars');
+  const ctx = canvas.getContext('2d');
+  function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+  function drawStars(){
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    const w = window.innerWidth, h = window.innerHeight;
+    canvas.width = w * dpr; canvas.height = h * dpr;
+    canvas.style.width = w + 'px'; canvas.style.height = h + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+    const rnd = mulberry32(20261124);
+    const n = Math.round(w * h / 5200);
+    for (let i = 0; i < n; i++) {
+      const x = rnd() * w, y = rnd() * h;
+      const r = rnd() < .86 ? .5 + rnd() * .7 : 1.1 + rnd() * 1.1;
+      const a = .18 + rnd() * .62;
+      const tint = rnd();
+      ctx.beginPath();
+      ctx.arc(x, y, r, 0, Math.PI * 2);
+      ctx.fillStyle = tint < .72 ? `rgba(232,238,255,${a})` : tint < .88 ? `rgba(255,236,200,${a})` : `rgba(170,205,255,${a})`;
+      ctx.fill();
+      if (r > 1.55) {
+        ctx.beginPath();
+        ctx.arc(x, y, r * 3.4, 0, Math.PI * 2);
+        const g = ctx.createRadialGradient(x, y, 0, x, y, r * 3.4);
+        g.addColorStop(0, `rgba(220,232,255,${a * .35})`);
+        g.addColorStop(1, 'rgba(220,232,255,0)');
+        ctx.fillStyle = g; ctx.fill();
+      }
+    }
+  }
+  drawStars();
+  let resizeT = null;
+  window.addEventListener('resize', () => { clearTimeout(resizeT); resizeT = setTimeout(drawStars, 150); });
+
+  /* ---------- Навигация ---------- */
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const dotsBox = document.getElementById('dots');
+  const progress = document.getElementById('progress');
+  const hudNow = document.getElementById('hudNow');
+  const hudTitle = document.getElementById('hudTitle');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isExport = new URLSearchParams(location.search).get('slide') !== null;
+  const titles = slides.map(s => (s.getAttribute('aria-label') || '').split(':')[0]);
+
+  let index = 0;
+  let locked = false;
+  const pad = n => String(n).padStart(2, '0');
+
+  slides.forEach((_, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.setAttribute('role', 'tab');
+    b.setAttribute('aria-label', `Слайд ${i + 1}`);
+    b.addEventListener('click', () => go(i));
+    dotsBox.appendChild(b);
+  });
+  const dots = Array.from(dotsBox.children);
+
+  function updateUI(){
+    dots.forEach((d, i) => d.setAttribute('aria-current', i === index ? 'true' : 'false'));
+    hudNow.textContent = `${pad(index + 1)} / ${pad(slides.length)}`;
+    if (hudTitle) hudTitle.textContent = titles[index] || '';
+    progress.style.width = ((index + 1) / slides.length * 100) + '%';
+  }
+
+  function go(i, scroll = true){
+    index = Math.max(0, Math.min(slides.length - 1, i));
+    slides.forEach((s, k) => s.classList.toggle('active', k === index));
+    if (scroll) slides[index].scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    updateUI();
+  }
+
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        const i = slides.indexOf(e.target);
+        if (i !== -1 && !isExport) { index = i; updateUI(); }
+      }
+    });
+  }, { threshold: 0.45 });
+  slides.forEach(s => io.observe(s));
+
+  document.addEventListener('keydown', e => {
+    const k = e.key;
+    if (k === 'ArrowDown' || k === 'ArrowRight' || k === 'PageDown' || k === ' ') {
+      if (e.target && /INPUT|TEXTAREA/.test(e.target.tagName)) return;
+      e.preventDefault(); go(index + 1);
+    } else if (k === 'ArrowUp' || k === 'ArrowLeft' || k === 'PageUp') {
+      e.preventDefault(); go(index - 1);
+    } else if (k === 'Home') {
+      e.preventDefault(); go(0);
+    } else if (k === 'End') {
+      e.preventDefault(); go(slides.length - 1);
+    } else if (k === 'f' || k === 'F' || k === 'а' || k === 'А') {
+      e.preventDefault(); toggleFullscreen();
+    }
+  });
+
+  window.addEventListener('wheel', e => {
+    if (isExport) return;
+    if (Math.abs(e.deltaY) < 12) return;
+    e.preventDefault();
+    if (locked) return;
+    locked = true;
+    go(index + (e.deltaY > 0 ? 1 : -1));
+    setTimeout(() => { locked = false; }, 750);
+  }, { passive: false });
+
+  let touchY = null;
+  window.addEventListener('touchstart', e => { touchY = e.touches[0].clientY; }, { passive: true });
+  window.addEventListener('touchend', e => {
+    if (touchY === null) return;
+    const dy = touchY - e.changedTouches[0].clientY;
+    if (Math.abs(dy) > 45) go(index + (dy > 0 ? 1 : -1));
+    touchY = null;
+  }, { passive: true });
+
+  function toggleFullscreen(){
+    if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+    else document.exitFullscreen?.();
+  }
+
+  /* ---------- Режим экспорта ?slide=N ---------- */
+  const exportN = new URLSearchParams(location.search).get('slide');
+  if (exportN !== null) {
+    const n = Math.max(1, Math.min(slides.length, parseInt(exportN, 10) || 1));
+    document.body.classList.add('export');
+    slides.forEach((s, i) => s.classList.toggle('is-export', i === n - 1));
+    slides[n - 1].classList.add('visible', 'active');
+    index = n - 1;
+    updateUI();
+    return;
+  }
+
+  slides[0].classList.add('visible');
+  go(0, false);
+})();
+</script>
+</body>
+</html>
