@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#14181d">
 <meta name="color-scheme" content="dark">
 <title>ГРЮНВАЛЬД 1410 — Битва хоругвей | проект Никиты Пархутича, 11 «Б»</title>
-<meta name="description" content="ГРЮНВАЛЬД 1410 — тактическая игра о Грюнвальдской битве 15 июля 1410 года: расставь хоругви Великого Княжества Литовского на трёх линиях и выстой против тевтонских клиньев. Учебный проект по истории Беларуси, автор — Никита Пархутич, 11 «Б».">
+<meta name="description" content="ГРЮНВАЛЬД 1410 — тактическая игра о Грюнвальдской битве 15 июля 1410 года: расставь хоругви Великого Княжества Литовского на трёх линиях и выстой против тевтонских клиньев. Школьный проект-реконструкция, автор — Никита Пархутич, 11 «Б».">
 <meta name="author" content="Никита Пархутич, 11 «Б»">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2314181d'/%3E%3Cpath d='M32 8 54 15v16c0 13-8 21-22 26C18 52 10 44 10 31V15Z' fill='%23b3262e' stroke='%23f0cd7a' stroke-width='3'/%3E%3Cpath d='M32 20l8 8-8 8-8-8z' fill='%23f0cd7a'/%3E%3C/svg%3E">
 <style>
@@ -173,7 +173,8 @@ h1,h2,h3,p,dl,dd{margin:0}
 .best-line{margin-top:14px;display:inline-block;max-width:100%;padding:7px 18px;font:500 13.5px/1.4 var(--f-b);color:var(--text-2);background:linear-gradient(90deg,transparent,rgba(240,205,122,.10) 12%,rgba(240,205,122,.10) 88%,transparent);border-top:1px solid rgba(240,205,122,.45);border-bottom:1px solid rgba(240,205,122,.45)}
 .best-line b{color:var(--gold-2)}
 .best-line.best-empty{color:var(--muted);font-style:italic}
-.cover-foot{padding-top:8px;display:flex;justify-content:center}
+.cover-foot{padding-top:8px;display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:nowrap}
+.cover-foot .sound-btn{width:44px;height:48px;min-width:44px}
 .victory-foot{padding-top:18px;padding-bottom:4px}
 .author-banner{
   position:relative;display:inline-flex;flex-direction:column;align-items:center;gap:1px;
@@ -190,7 +191,7 @@ h1,h2,h3,p,dl,dd{margin:0}
 /* ---------- HUD ---------- */
 .game{max-width:1080px;margin:0 auto}
 .hud{
-  display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"logo phase status";
+  display:grid;grid-template-columns:auto auto 1fr auto;grid-template-areas:"logo sound phase status";
   align-items:center;gap:6px 16px;width:100%;padding:6px 12px;margin-bottom:8px;
   background:linear-gradient(180deg,rgba(26,32,39,.94),rgba(18,22,27,.82));
   border:1px solid var(--line-soft);border-radius:14px;box-shadow:inset 0 1px 0 rgba(255,255,255,.05);
@@ -219,7 +220,7 @@ h1,h2,h3,p,dl,dd{margin:0}
 .hud-repelled{display:inline-flex;align-items:center;gap:4px;font:700 13px var(--f-b);color:var(--text-2);white-space:nowrap}
 .hud-repelled .ico{color:var(--gold)}
 .hud-repelled b{font-weight:700;color:var(--ivory)}
-.hud-status .sound-btn{width:44px;height:50px;min-width:44px}
+.hud > .sound-btn{grid-area:sound;width:44px;height:50px;min-width:44px}
 
 /* ---------- Поле боя ---------- */
 .field{display:flex;flex-direction:column;gap:8px;width:100%}
@@ -607,14 +608,14 @@ h1,h2,h3,p,dl,dd{margin:0}
 }
 @media (max-width:720px){
   .app{padding:10px 10px;padding-top:max(10px,env(safe-area-inset-top));padding-bottom:max(10px,env(safe-area-inset-bottom))}
-  .hud{grid-template-columns:auto 1fr;grid-template-areas:"logo status" "phase phase";gap:4px 8px;padding:5px 10px 6px;margin-bottom:6px}
+  .hud{grid-template-columns:auto auto 1fr;grid-template-areas:"logo sound status" "phase phase phase";gap:4px 8px;padding:5px 10px 6px;margin-bottom:6px}
   .hud-logo{min-height:44px;padding:2px 6px 2px 2px;gap:6px}
   .hud-logo-mark svg{width:22px;height:22px}
   .hud-logo-text{font-size:14px}
   .hud-status{gap:6px;justify-self:end}
   .shield{width:18px;height:21px}
   .hud-repelled .hr-label{display:none}
-  .hud-status .sound-btn{width:44px;height:48px;min-width:44px}
+  .hud > .sound-btn{width:44px;height:48px;min-width:44px}
   .hud-assault{font-size:11px}
   .hud-turn{font-size:12px}
   .field{gap:6px}
@@ -656,7 +657,7 @@ h1,h2,h3,p,dl,dd{margin:0}
   .splash{padding:22px 16px 20px}
   .splash-text{text-align:left}
   .modal{padding:20px 16px 16px;max-height:calc(100dvh - 16px)}
-  .war-banner{padding:5px 20px 5px 10px;gap:6px;max-width:calc(100vw - 72px)}
+  .war-banner{padding:5px 20px 5px 10px;gap:6px;max-width:100%}
   .war-banner b{font-size:8.5px;letter-spacing:.08em}
   .war-banner i{font-size:8.5px;letter-spacing:.04em}
   .cover-actions .btn{min-height:52px}
@@ -670,6 +671,11 @@ h1,h2,h3,p,dl,dd{margin:0}
   .author-kicker{font-size:9px;letter-spacing:.22em}
   .author-name{font-size:23px}
   .slogan{margin-bottom:12px}
+}
+@media (max-width:420px){
+  .cover-foot{gap:10px}
+  .cover-foot .author-banner{padding:7px 20px 18px}
+  .cover-foot .author-name{font-size:20px}
 }
 @media (max-width:380px){
   .hud-logo-text{font-size:13px}
@@ -1580,7 +1586,7 @@ h1,h2,h3,p,dl,dd{margin:0}
       primary = '<button type="button" class="btn btn-primary btn-lg" data-act="start">Начать битву</button>';
     }
     return '<div class="screen cover">' +
-      '<header class="topbar"><span class="war-banner"><b>Учебный проект по истории Беларуси</b><i>11 «Б»</i></span>' + soundBtnHTML() + '</header>' +
+      '<header class="topbar"><span class="war-banner"><b>Битва хоругвей · школьный проект</b><i>11 «Б»</i></span></header>' +
       '<div class="cover-main">' +
       '<div class="cover-emblem">' + emblemSVG() + '</div>' +
       '<h1 class="logo" aria-label="Грюнвальд 1410"><span class="logo-word">Грюнвальд</span><span class="logo-year" aria-hidden="true"><i></i><span>1410</span><i></i></span></h1>' +
@@ -1590,7 +1596,7 @@ h1,h2,h3,p,dl,dd{margin:0}
       '<button type="button" class="btn btn-ghost" data-act="rules">Устав битвы</button></div>' +
       bestHTML() +
       '</div>' +
-      '<footer class="cover-foot">' + authorPlateHTML() + '</footer>' +
+      '<footer class="cover-foot">' + authorPlateHTML() + soundBtnHTML() + '</footer>' +
       '</div>';
   }
 
@@ -1688,6 +1694,7 @@ h1,h2,h3,p,dl,dd{margin:0}
     }
     return '<header class="hud">' +
       '<button type="button" class="hud-logo" data-act="home" aria-label="Выйти на обложку — прогресс сохранится" title="На обложку"><span class="hud-logo-mark">' + ICON.crest + '</span><span class="hud-logo-text">Грюнвальд</span></button>' +
+      soundBtnHTML() +
       '<div class="hud-phase">' +
       '<div class="hud-phase-top"><span class="hud-assault">Натиск ' + ASSAULT_ROMAN[ai] + ' из III</span><span class="hud-turn">Ход ' + (b.turn + 1) + ' из ' + TURNS + '</span></div>' +
       '<div class="hud-dots" aria-hidden="true">' + dots + '</div>' +
@@ -1695,7 +1702,6 @@ h1,h2,h3,p,dl,dd{margin:0}
       '<div class="hud-status">' +
       '<div class="hud-shields" role="img" data-n="' + b.shields + '" aria-label="Стяги: ' + b.shields + ' из ' + MAX_SHIELDS + '">' + shieldsHudHTML(b.shields) + '</div>' +
       '<span class="hud-repelled" title="Отбито атак: ' + b.stats.repelled + '" aria-label="Отбито атак: ' + b.stats.repelled + '"><span class="hr-label">Отбито атак:</span>' + ICON.sword + '<b>' + b.stats.repelled + '</b></span>' +
-      soundBtnHTML() +
       '</div>' +
       '</header>';
   }
@@ -2242,7 +2248,7 @@ h1,h2,h3,p,dl,dd{margin:0}
     ctx.fillText('Выдано: ' + R.date, CX, 1204);
 
     setFont(ctx, '500 17px "Alegreya Sans"', '#b9b19f', 'center', 2.2);
-    ctx.fillText('ПОХОДНАЯ КАНЦЕЛЯРИЯ · УЧЕБНЫЙ ПРОЕКТ ПО ИСТОРИИ БЕЛАРУСИ', CX, 1272);
+    ctx.fillText('ПОХОДНАЯ КАНЦЕЛЯРИЯ · ШКОЛЬНЫЙ ПРОЕКТ «БИТВА ХОРУГВЕЙ»', CX, 1272);
     setFont(ctx, '700 27px "Alegreya Sans"', '#f0cd7a', 'center', 1);
     ctx.fillText('Автор проекта: Никита Пархутич, 11 «Б»', CX, 1310);
 
@@ -2306,7 +2312,7 @@ h1,h2,h3,p,dl,dd{margin:0}
           document.fonts.load('400 26px "Alegreya Sans"', 'Настоящая грамота вручена за стойкость в битве хоругвей'),
           document.fonts.load('italic 400 27px "Alegreya Sans"', 'Настоящая грамота вручена'),
           document.fonts.load('700 36px "Alegreya Sans"', 'Отбито атак Сохранено стягов Проект Никита Пархутич'),
-          document.fonts.load('500 17px "Alegreya Sans"', 'ПОХОДНАЯ КАНЦЕЛЯРИЯ · УЧЕБНЫЙ ПРОЕКТ ПО ИСТОРИИ БЕЛАРУСИ')
+          document.fonts.load('500 17px "Alegreya Sans"', 'ПОХОДНАЯ КАНЦЕЛЯРИЯ · ШКОЛЬНЫЙ ПРОЕКТ «БИТВА ХОРУГВЕЙ»')
         ]);
       } catch (e) {}
       await drawDiploma(canvas, S.lastResult);

@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0e1a2b">
 <title>ЛЕТАПІС — хроника Беларуси в датах | игра-таймлайн</title>
-<meta name="description" content="ЛЕТАПІС — браузерная игра о хронологии истории Беларуси: расставьте события на ленте времени от первого упоминания Полоцка до наших дней. Учебный проект по истории Беларуси. Авторы: Мария Чопик и Ульяна Довнар, 11 «Б».">
+<meta name="description" content="ЛЕТАПІС — браузерная игра-хроника: расставьте события белорусской истории на ленте времени от первого упоминания Полоцка до наших дней. Авторы: Мария Чопик и Ульяна Довнар, 11 «Б».">
 <meta name="author" content="Мария Чопик и Ульяна Довнар, 11 «Б»">
 <meta property="og:title" content="ЛЕТАПІС — хроника Беларуси в датах">
-<meta property="og:description" content="Игра-таймлайн по истории Беларуси: 12 событий, 5 опорных дат, итоговая хроника и выписка из летописи. Проект Марии Чопик и Ульяны Довнар, 11 «Б».">
+<meta property="og:description" content="Игра-хроника: 12 событий белорусской истории, 5 опорных дат, итоговая хроника и выписка из летописи. Проект Марии Чопик и Ульяны Довнар, 11 «Б».">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e1a2b'/%3E%3Ccircle cx='32' cy='32' r='25' fill='none' stroke='%23d4a94f' stroke-width='3'/%3E%3Cpath d='M22 16h20M22 48h20' stroke='%23e6c87a' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M24 18c0 8 5 10 8 14 3-4 8-6 8-14M24 46c0-8 5-10 8-14 3 4 8 6 8 14' fill='none' stroke='%23dcb45f' stroke-width='2.5'/%3E%3Cpath d='M25 43c4-3 10-3 14 0z' fill='%23e6c87a'/%3E%3C/svg%3E">
 <style>
@@ -119,7 +119,7 @@ svg.ic-up{transform:rotate(-90deg)}
 .btn[disabled]{opacity:.5;cursor:default;transform:none}
 
 .icon-btn{
-  display:inline-grid;place-items:center;width:46px;height:34px;flex:0 0 auto;padding:0;
+  display:inline-grid;place-items:center;width:42px;height:32px;flex:0 0 auto;padding:0;
   border-radius:6px;border:1px solid var(--gold);background:#12233a;
   box-shadow:inset 0 0 0 2px #12233a, inset 0 0 0 3px rgba(212,169,79,.45), 0 3px 0 rgba(4,9,17,.6);
   color:var(--gold-pale);cursor:pointer;transition:background .2s,border-color .2s,transform .15s,filter .2s,box-shadow .15s;
@@ -127,7 +127,7 @@ svg.ic-up{transform:rotate(-90deg)}
 }
 .icon-btn:hover{filter:brightness(1.18);border-color:var(--gold-pale)}
 .icon-btn:active{transform:translateY(2px);box-shadow:inset 0 0 0 2px #12233a, inset 0 0 0 3px rgba(212,169,79,.45), 0 1px 0 rgba(4,9,17,.6)}
-.icon-btn svg{width:16px;height:16px}
+.icon-btn svg{width:15px;height:15px}
 
 /* ---------- Обложка ---------- */
 .cover{
@@ -188,8 +188,9 @@ svg.ic-up{transform:rotate(-90deg)}
 .era-legend__item{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;color:rgba(245,237,217,.82);white-space:nowrap}
 .era-legend__item i{width:9px;height:9px;border-radius:50%;flex:0 0 auto;box-shadow:0 0 0 2px rgba(255,255,255,.08)}
 .era-legend__item em{font-style:normal;color:rgba(245,237,217,.5)}
+.cover-bottom{display:flex;align-items:flex-end;gap:10px;width:100%;max-width:560px;margin:14px auto 0}
 .catalog-card{
-  width:100%;max-width:560px;margin:14px auto 0;display:flex;flex-direction:column;overflow:hidden;
+  flex:1;min-width:0;display:flex;flex-direction:column;overflow:hidden;
   border:1px solid rgba(212,169,79,.35);border-radius:4px;background:rgba(14,26,43,.45);text-align:left;
 }
 .cc-row{display:flex;gap:10px;align-items:baseline;padding:4px 12px;border-bottom:1px dashed rgba(212,169,79,.22)}
@@ -206,7 +207,12 @@ svg.ic-up{transform:rotate(-90deg)}
   background:rgba(10,21,36,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
   border-bottom:1px solid rgba(212,169,79,.22);
 }
-.hud__left{display:flex;align-items:center;gap:12px;min-width:0}
+.hud__left{display:flex;align-items:center;gap:12px;min-width:0;flex:1 1 0}
+.hud-progress{display:flex;align-items:center;justify-content:center;gap:10px;flex:0 1 auto;min-width:0}
+.hud-dots{display:inline-flex;align-items:center;gap:5px}
+.hud-dot{width:7px;height:7px;border-radius:50%;background:rgba(245,237,217,.16);border:1px solid rgba(212,169,79,.32);transition:background .2s,border-color .2s,box-shadow .2s,transform .2s}
+.hud-dot.is-done{background:var(--gold);border-color:var(--gold)}
+.hud-dot.is-cur{background:var(--gold-pale);border-color:var(--gold-pale);box-shadow:0 0 0 3px rgba(212,169,79,.28);transform:scale(1.15)}
 .hud__home{
   display:inline-flex;align-items:center;gap:8px;padding:8px 10px;border-radius:9px;cursor:pointer;
   background:none;border:1px solid transparent;color:var(--gold-hi);
@@ -217,7 +223,7 @@ svg.ic-up{transform:rotate(-90deg)}
 .hud__home svg{width:18px;height:18px}
 .hud__step{font-size:14px;color:rgba(245,237,217,.72);white-space:nowrap}
 .hud__step b{font-family:'Prata',serif;font-weight:400;font-size:17px;color:var(--cream)}
-.hud__right{display:flex;align-items:center;gap:8px;margin-left:auto;flex-wrap:wrap;justify-content:flex-end}
+.hud__right{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end;flex:1 1 0;min-width:0}
 .stat{
   display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;white-space:nowrap;
   border:1px solid rgba(212,169,79,.28);background:rgba(212,169,79,.07);
@@ -621,23 +627,26 @@ svg.ic-up{transform:rotate(-90deg)}
   .era-legend{gap:6px 12px;margin-top:16px}
   .era-legend__item{font-size:11px;gap:5px}
   .era-legend__item em{display:none}
-  .catalog-card{margin-top:12px}
+  .cover-bottom{margin-top:12px;gap:8px}
   .cc-row b{font-size:12.5px}
   .cc-code{font-size:10.5px}
 
-  .hud{padding:8px 12px;gap:6px;row-gap:7px}
-  .hud__left{flex:1 1 auto;gap:6px}
+  .hud{padding:7px 12px;gap:6px;row-gap:6px}
+  .hud__left{flex:1 1 100%;gap:6px}
   .hud__home{padding:8px 9px}
   .hud__home-name{display:none}
   .hud__step{font-size:12.5px}
   .hud__step b{font-size:15px}
-  .hud__right{flex:1 1 100%;margin-left:0;justify-content:space-between;gap:6px;flex-wrap:nowrap}
+  .hud-progress{flex:1 1 100%;gap:9px}
+  .hud-dots{gap:4px}
+  .hud-dot{width:6px;height:6px}
+  .hud__right{flex:1 1 100%;justify-content:space-between;gap:6px;flex-wrap:nowrap}
   .stat{padding:5px 10px;font-size:12.5px;gap:5px}
   .stat b{font-size:15px}
   .stat svg{width:13px;height:13px}
   .hint-btn{padding:7px 11px;min-height:38px;font-size:13px;gap:6px}
   .hint-btn i{min-width:20px;height:20px;font-size:11px}
-  .icon-btn{width:42px;height:32px}
+  .icon-btn{width:44px;height:34px}
   .icon-btn svg{width:15px;height:15px}
 
   .game-grid{grid-template-columns:minmax(0,1fr);gap:13px;padding:12px 12px 24px}
@@ -753,7 +762,7 @@ svg.ic-up{transform:rotate(-90deg)}
   .cover-actions{margin-top:14px;gap:9px}
   .cover-best{margin-top:10px}
   .era-legend{margin-top:12px}
-  .catalog-card{margin-top:10px}
+  .cover-bottom{margin-top:10px}
 }
 
 @media (prefers-reduced-motion:reduce){
@@ -770,7 +779,7 @@ svg.ic-up{transform:rotate(-90deg)}
 <script>
 /* ============================================================
    ЛЕТАПІС — игровая логика
-   Таймлайн-игра о хронологии истории Беларуси.
+   Таймлайн-игра о хронологии белорусской истории.
    Без внешних зависимостей: один файл, localStorage, WebAudio, Canvas.
    ============================================================ */
 (function () {
@@ -1244,11 +1253,10 @@ svg.ic-up{transform:rotate(-90deg)}
 
     app.innerHTML = `<section class="screen cover" aria-label="Обложка игры «Летапіс»">
       <header class="cover-top">
-        <div class="archive-stamp" aria-label="Учебный проект по истории Беларуси">
-          <span class="archive-stamp__main">Учебный проект по истории Беларуси</span>
+        <div class="archive-stamp" aria-label="Хроника Беларуси · школьный проект">
+          <span class="archive-stamp__main">Хроника Беларуси · школьный проект</span>
           <span class="archive-stamp__sub">Фонд 11-Б · опись «Летапіс»</span>
         </div>
-        ${soundBtnHtml()}
       </header>
       <div class="cover-frame">
         <i class="fc fc-tl" aria-hidden="true"></i><i class="fc fc-tr" aria-hidden="true"></i><i class="fc fc-bl" aria-hidden="true"></i><i class="fc fc-br" aria-hidden="true"></i>
@@ -1256,7 +1264,7 @@ svg.ic-up{transform:rotate(-90deg)}
         <h1 class="logo">ЛЕТАПІС</h1>
         <p class="logo-sub">Хроника Беларуси в датах</p>
         <div class="rule" aria-hidden="true"><span></span>${diamondSvg()}<span></span></div>
-        <p class="slogan">Расставьте события истории Беларуси по своим местам — от первого упоминания Полоцка до наших дней.</p>
+        <p class="slogan">Расставьте события белорусской истории по своим местам — от первого упоминания Полоцка до наших дней.</p>
         <div class="cover-actions">
           <button type="button" class="btn btn--primary" data-act="${primaryAct}">${esc(primaryLabel)}${primaryAct === 'start-new' || primaryAct === 'resume' || primaryAct === 'open-final' ? ' ' + uiSvg(primaryAct === 'open-final' ? 'scroll' : 'arrowRight') : ''}</button>
           ${secondary}
@@ -1264,10 +1272,13 @@ svg.ic-up{transform:rotate(-90deg)}
         ${bestHtml}
       </div>
       <div class="era-legend" aria-label="Эпохи игры">${legend}</div>
-      <footer class="catalog-card">
-        <span class="cc-row"><i>Авторы</i><b>Мария Чопик и Ульяна Довнар</b></span>
-        <span class="cc-row"><i>Класс</i><b>11 «Б»</b></span>
-        <span class="cc-code">Шифр: ЛЕТ-11/Б · 12 событий · 5 опорных дат</span>
+      <footer class="cover-bottom">
+        <div class="catalog-card">
+          <span class="cc-row"><i>Авторы</i><b>Мария Чопик и Ульяна Довнар</b></span>
+          <span class="cc-row"><i>Класс</i><b>11 «Б»</b></span>
+          <span class="cc-code">Шифр: ЛЕТ-11/Б · 12 событий · 5 опорных дат</span>
+        </div>
+        ${soundBtnHtml()}
       </footer>
     </section>`;
     window.scrollTo(0, 0);
@@ -1384,6 +1395,8 @@ svg.ic-up{transform:rotate(-90deg)}
     const prevSc = app.querySelector('#tlScroll');
     const keepLeft = prevSc ? prevSc.scrollLeft : 0;
     const streakHot = g.streak >= 2 ? ' is-hot' : '';
+    const dotHtml = Array.from({ length: DECK_SIZE }, (_, i) =>
+      `<i class="hud-dot${i < g.idx || (i === g.idx && answered) ? ' is-done' : ''}${i === g.idx && !answered ? ' is-cur' : ''}" aria-hidden="true"></i>`).join('');
 
     app.innerHTML = `<section class="screen game${answered ? ' is-answered' : ''}" aria-label="Игра «Летапіс»">
       <header class="hud">
@@ -1391,11 +1404,14 @@ svg.ic-up{transform:rotate(-90deg)}
           <button type="button" class="hud__home" data-act="home" aria-label="Выйти на обложку (прогресс сохранится)" title="На обложку">${uiSvg('arrowLeft')}<span class="hud__home-name">ЛЕТАПІС</span></button>
           <span class="hud__step">Событие <b>${g.idx + 1}</b> из ${DECK_SIZE}</span>
         </div>
+        <div class="hud-progress" role="group" aria-label="Пройдено событий: ${g.idx + (answered ? 1 : 0)} из ${DECK_SIZE}">
+          <span class="hud-dots" aria-hidden="true">${dotHtml}</span>
+          ${soundBtnHtml()}
+        </div>
         <div class="hud__right">
           <span class="stat stat--score" title="Очки" aria-label="Очки: ${g.score}">${uiSvg('star')}<b>${formatNum(g.score)}</b></span>
           <span class="stat stat--streak${streakHot}" title="Серия точных попаданий" aria-label="Серия точных попаданий: ${g.streak}">${uiSvg('flame')}<b>×${g.streak}</b></span>
           <button type="button" class="hint-btn" data-act="hint" ${hintDisabled ? 'disabled' : ''} aria-label="${hintUsed ? `Век открыт: ${centuryLabel(ev.year)}` : `Подсказка: показать век события, осталось ${g.hintsLeft}`}">${hintUsed ? 'Век открыт' : 'Подсказка'} <i>${g.hintsLeft}</i></button>
-          ${soundBtnHtml()}
         </div>
       </header>
       <div class="game-grid">
@@ -1917,9 +1933,9 @@ svg.ic-up{transform:rotate(-90deg)}
     ctx.fillText(dateStr ? 'Дата: ' + dateStr : '', 100, 812);
     let fs = 19;
     ctx.font = 'italic 400 ' + fs + 'px "PT Sans"';
-    while (fs > 14 && ctx.measureText('Выписка подготовлена в рамках учебного проекта по истории Беларуси').width > 580) { fs -= 1; ctx.font = 'italic 400 ' + fs + 'px "PT Sans"'; }
+    while (fs > 14 && ctx.measureText('Выписка подготовлена в рамках проекта «Хроника Беларуси»').width > 580) { fs -= 1; ctx.font = 'italic 400 ' + fs + 'px "PT Sans"'; }
     ctx.fillStyle = 'rgba(230,200,122,.8)';
-    ctx.fillText('Выписка подготовлена в рамках учебного проекта по истории Беларуси', 100, 844);
+    ctx.fillText('Выписка подготовлена в рамках проекта «Хроника Беларуси»', 100, 844);
     let ps = 28;
     ctx.font = '400 ' + ps + 'px Prata';
     while (ps > 18 && ctx.measureText('Мария Чопик и Ульяна Довнар, 11 «Б»').width > 540) { ps -= 1; ctx.font = '400 ' + ps + 'px Prata'; }
@@ -2066,7 +2082,7 @@ svg.ic-up{transform:rotate(-90deg)}
           <div class="rule-step"><span class="rule-step__n">№ 2</span><div><h3>Выберите место на ленте</h3><p>Нажмите на промежуток между событиями, где, по-вашему, должно стоять событие. На телефоне это крупные кнопки «+».</p></div></div>
           <div class="rule-step"><span class="rule-step__n">№ 3</span><div><h3>Собирайте очки</h3><p>Точное попадание — 100 очков и бонус за серию до 50. Соседний промежуток — 50 очков, промах — 0. Три подсказки показывают век события, но уменьшают награду на 25 очков.</p></div></div>
         </div>
-        <div class="rules-block"><h3>О фонде</h3><p>«Летапіс» — игра о хронологии истории Беларуси: от первого упоминания Полоцка в 862 году до Конституции Республики Беларусь 1994 года. Даты и события исторические, оформление — авторская стилизация под музейный архив.</p></div>
+        <div class="rules-block"><h3>О фонде</h3><p>«Летапіс» — игра о датах белорусской истории: от первого упоминания Полоцка в 862 году до Конституции Республики Беларусь 1994 года. Даты и события исторические, оформление — авторская стилизация под музейный архив.</p></div>
         <div class="rules-block"><h3>Эпохи</h3><div class="rules-eras">${eras}</div></div>
         <div class="rules-block"><h3>Управление</h3><p>Мышь или палец: нажмите на промежуток на ленте. Клавиатура: цифры 1–9 выбирают промежуток, стрелки влево и вправо переходят между промежутками, Enter подтверждает, H — подсказка.</p></div>
         <div class="rules-authors">Фонд 11-Б · составили: <b>Мария Чопик и Ульяна Довнар, 11 «Б» класс</b></div>

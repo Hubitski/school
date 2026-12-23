@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#1d0d14">
 <meta name="color-scheme" content="dark">
 <title>ЗОЛОТО И ЭМАЛЬ — Крест Евфросинии Полоцкой · 1161 | головоломка Янины Колесниковой, 11 «Б»</title>
-<meta name="description" content="ЗОЛОТО И ЭМАЛЬ — игра-мастерская о кресте Евфросинии Полоцкой 1161 года: поворачивай эмалевые плитки и восстанови реликвию. Школьный проект по истории Беларуси (мастерская „Золото и эмаль“), автор — Янина Колесникова, 11 «Б».">
+<meta name="description" content="ЗОЛОТО И ЭМАЛЬ — игра-мастерская о кресте Евфросинии Полоцкой 1161 года: поворачивай эмалевые плитки и восстанови реликвию. Творческий проект-головоломка (мастерская „Золото и эмаль“), автор — Янина Колесникова, 11 «Б».">
 <meta name="author" content="Янина Колесникова, 11 «Б»">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231d0d14'/%3E%3Cpath d='M29 6h6v12h11v6H35v20h8v6h-8v8h-6v-8h-8v-6h8V24H18v-6h11z' fill='%23f0cd7a'/%3E%3Ccircle cx='32' cy='44' r='4.5' fill='%231f6f8b'/%3E%3C/svg%3E">
 <style>
@@ -176,6 +176,8 @@ button{font-family:inherit}
 .best-line::before{content:'◆'; color:var(--gold-2); font-style:normal; font-size:.7em; margin-right:2px}
 .best-line svg{width:15px; height:15px; color:var(--gold-2); flex:none}
 .plaque-cover{margin-top:8px}
+.cover-foot-row{display:flex; align-items:center; justify-content:center; gap:10px; flex-wrap:wrap; width:100%}
+.cover-foot-row .plaque-cover{margin:8px 0 0; min-width:0; max-width:calc(100% - 54px)}
 .credit{display:flex; align-items:center; justify-content:center; gap:8px; flex-wrap:wrap; width:100%; max-width:640px; margin:10px auto 0; padding:4px 14px; border:1px solid rgba(240,205,122,.32); border-radius:8px; background:rgba(20,8,14,.45)}
 .credit-line{display:none}
 .credit-line.flip{display:none}
@@ -189,7 +191,7 @@ button{font-family:inherit}
 
 /* ---------- Заставка пластины ---------- */
 .intro{display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:64px 20px 26px; position:relative}
-.intro-top{position:absolute; top:10px; left:16px; right:16px; display:flex; justify-content:space-between; align-items:center}
+.intro-top{position:absolute; top:10px; left:16px; right:16px; display:flex; justify-content:flex-start; gap:8px; align-items:center}
 .intro-kicker{font:700 11.5px/1.4 var(--sans); letter-spacing:.26em; text-transform:uppercase; color:var(--gold-2)}
 .preview{
   width:clamp(150px, 25vh, 232px); aspect-ratio:1; padding:6px; margin:10px 0 14px; border-radius:16px;
@@ -222,7 +224,7 @@ button{font-family:inherit}
 /* ---------- Игровой экран ---------- */
 .play{display:flex; flex-direction:column; padding:0 20px 16px; max-width:1320px; margin:0 auto; width:100%}
 .hud{
-  display:grid; grid-template-columns:auto 1fr auto auto; grid-template-areas:"logo prog stats sound";
+  display:grid; grid-template-columns:auto auto 1fr auto; grid-template-areas:"sound logo prog stats";
   align-items:center; gap:6px 20px; padding:10px 0 10px; margin-bottom:14px;
   border-bottom:1px solid rgba(240,205,122,.17);
 }
@@ -244,7 +246,7 @@ button{font-family:inherit}
 }
 .hud-stat b{font:700 14px/1 var(--sans); color:var(--gold-3); letter-spacing:.02em}
 .hud-stat svg{width:14px; height:14px; color:var(--gold-2); flex:none}
-.sound-btn{grid-area:sound; justify-self:end}
+.sound-btn{grid-area:sound; justify-self:start}
 
 .play-wrap{
   flex:1; display:grid; grid-template-columns:auto 400px;
@@ -486,6 +488,8 @@ button{font-family:inherit}
   .cover-btns .btn + .btn{flex:1 1 auto}
   .best-line{font-size:12px; margin-top:6px; padding:4px 12px}
   .plaque-cover{margin-top:4px}
+  .cover-foot-row{gap:8px}
+  .cover-foot-row .plaque-cover{margin-top:4px}
   .plaque-name{font-size:36px}
   .nameplate{padding:10px 24px 8px}
   .np-rivet{width:6px; height:6px}
@@ -505,7 +509,7 @@ button{font-family:inherit}
   .intro-text{font-size:15px}
 
   .play{padding:0 14px 12px}
-  .hud{grid-template-columns:1fr auto; grid-template-areas:"logo sound" "prog stats"; gap:0 8px; padding:5px 0 7px; margin-bottom:10px}
+  .hud{grid-template-columns:auto 1fr auto; grid-template-areas:"sound logo stats" "prog prog prog"; gap:0 8px; padding:5px 0 7px; margin-bottom:10px}
   .hud-logo{font-size:17px; min-height:44px; padding:2px 0}
   .hud-progress{justify-content:flex-start; gap:9px}
   .hud-level{font-size:10.5px; letter-spacing:.08em}
@@ -513,7 +517,7 @@ button{font-family:inherit}
   .dots{gap:4px}
   .dot{width:15px; height:15px}
   .dot.done .dot-art{inset:1px}
-  .hud-stats{gap:5px}
+  .hud-stats{gap:5px; justify-self:end}
   .hud-stat{padding:4px 8px; font-size:9.5px; letter-spacing:.06em; gap:4px}
   .hud-stat b{font-size:12px}
   .hud-stat svg{width:12px; height:12px}
@@ -1238,7 +1242,7 @@ function renderCover(){
     ? `Лучший результат: ${esc(S.best.rank)} · ${S.best.stars} из 21 ${IC.star} · ${S.best.moves} ходов`
     : 'Работ в мастерской ещё нет — начни с первой пластины';
   var html = `<section class="screen cover">
-    <div class="cover-top"><div class="engraved-plaque" aria-label="Учебный проект по истории Беларуси"><i class="ep-rivet" aria-hidden="true"></i><span class="ep-text">Учебный проект по истории Беларуси</span><i class="ep-rivet" aria-hidden="true"></i></div>${soundBtn('covSound')}</div>
+    <div class="cover-top"><div class="engraved-plaque" aria-label="Мастерская эмальера · 11 «Б»"><i class="ep-rivet" aria-hidden="true"></i><span class="ep-text">Мастерская эмальера · 11 «Б»</span><i class="ep-rivet" aria-hidden="true"></i></div></div>
     <div class="cover-main">
       ${emblemSVG()}
       <h1 class="title">ЗОЛОТО И ЭМАЛЬ</h1>
@@ -1252,7 +1256,7 @@ function renderCover(){
       </div>
       ${hasCur ? '<div class="cover-rules"><button class="btn-text" id="btnRules" type="button">Тайна реликвии</button></div>' : ''}
       <div class="best-line">${bestTxt}</div>
-      ${plaque('plaque-cover')}
+      <div class="cover-foot-row">${plaque('plaque-cover')}${soundBtn('covSound')}</div>
     </div>
   </section>`;
   document.getElementById('app').innerHTML = html;
@@ -1393,10 +1397,10 @@ function renderPlay(){
   var doneCount = c.results.length;
   document.getElementById('app').innerHTML = `<section class="screen play">
     <header class="hud">
+      ${soundBtn('playSound')}
       <button class="hud-logo" id="btnHome" type="button" aria-label="Золото и эмаль — выйти на обложку">Золото и эмаль</button>
       <div class="hud-progress"><span class="hud-level">Пластина <b>${c.level + 1}</b> из 7</span>${dotsHTML(doneCount, c.level)}</div>
       <div class="hud-stats"><span class="hud-stat">Ходы <b id="hudMoves">${c.moves}</b></span><span class="hud-stat">${IC.star}<b id="hudStars">${totalStars()}</b></span></div>
-      ${soundBtn('playSound')}
     </header>
     <div class="play-wrap">
       <section class="board-col" aria-label="Поле пластины ${c.level + 1}">
@@ -1955,7 +1959,7 @@ function drawDiploma(canvas, R){
   ctx.beginPath(); ctx.moveTo(400, 1036); ctx.lineTo(578, 1036); ctx.moveTo(622, 1036); ctx.lineTo(800, 1036); ctx.stroke();
   ctx.fillStyle = '#d9a441'; ctx.save(); ctx.translate(600, 1036); ctx.rotate(Math.PI / 4); ctx.fillRect(-4, -4, 8, 8); ctx.restore();
 
-  ctext(ctx, 'УЧЕБНЫЙ ПРОЕКТ ПО ИСТОРИИ БЕЛАРУСИ · МАСТЕРСКАЯ «ЗОЛОТО И ЭМАЛЬ»', 600, 1082, '600 17px "Raleway"', '#f0cd7a', 'center', 2.2);
+  ctext(ctx, 'МАСТЕРСКАЯ «ЗОЛОТО И ЭМАЛЬ» · ПОЛОЦК · 1161', 600, 1082, '600 17px "Raleway"', '#f0cd7a', 'center', 2.2);
   var authorLine = 'Автор проекта: ' + AUTHOR_NAME + ', ' + AUTHOR_CLASS + ' класс';
   var as = fitFont(ctx, authorLine, 'normal', 700, 'Raleway', 28, 1020, 16);
   ctext(ctx, authorLine, 600, 1126, '700 ' + as + 'px "Raleway"', '#fff3cf', 'center', .3);
@@ -1972,7 +1976,7 @@ function downloadDiploma(btn){
         await document.fonts.ready;
         await Promise.all([
           document.fonts.load('400 90px "Oranienbaum"', 'ГРАМОТА МАСТЕРА ПОДМАСТЕРЬЯ УЧЕНИКА Золото и эмаль Янина Колесникова 11 «Б» 0123456789'),
-          document.fonts.load('600 24px "Raleway"', 'Звёзды мастерства Ходы Подсказки УЧЕБНЫЙ ПРОЕКТ ПО ИСТОРИИ БЕЛАРУСИ · МАСТЕРСКАЯ «ЗОЛОТО И ЭМАЛЬ»'),
+          document.fonts.load('600 24px "Raleway"', 'Звёзды мастерства Ходы Подсказки МАСТЕРСКАЯ «ЗОЛОТО И ЭМАЛЬ» · ПОЛОЦК · 1161'),
           document.fonts.load('500 27px "Raleway"', 'за восстановление креста Евфросинии Полоцкой'),
           document.fonts.load('italic 400 26px "Raleway"', 'Настоящая грамота вручена Выдано'),
           document.fonts.load('700 26px "Raleway"', 'Автор проекта: Янина Колесникова, 11 «Б» класс')
