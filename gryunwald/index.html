@@ -135,13 +135,18 @@ h1,h2,h3,p,dl,dd{margin:0}
 /* ---------- Обложка ---------- */
 .cover{max-width:1060px;margin:0 auto;align-items:stretch;justify-content:space-between}
 .topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%}
-.topbar-note{font:700 10.5px/1.3 var(--f-b);letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.war-banner{display:inline-flex;align-items:center;gap:8px;min-width:0;padding:6px 26px 6px 16px;background:linear-gradient(180deg,#c02c34 0%,#8a1a22 100%);color:#fff6e4;border-left:3px solid var(--gold-2);clip-path:polygon(0 0,100% 0,calc(100% - 12px) 50%,100% 100%,0 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.22);max-width:calc(100vw - 80px)}
+.war-banner b{font:700 10px/1.3 var(--f-b);letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.war-banner i{font:700 10px/1.3 var(--f-b);font-style:normal;color:var(--gold-2);letter-spacing:.08em;white-space:nowrap;flex:none}
 .sound-btn{
-  width:42px;height:42px;min-width:42px;border-radius:50%;border:1px solid rgba(240,205,122,.32);
-  background:rgba(255,255,255,.04);color:var(--gold-2);display:inline-flex;align-items:center;justify-content:center;
-  cursor:pointer;flex:none;transition:border-color .2s,background .2s,color .2s;
+  width:42px;height:48px;min-width:42px;border-radius:8px 8px 50% 50% / 8px 8px 62% 62%;border:1px solid var(--gold);
+  background:linear-gradient(180deg,#3a434f 0%,#232a33 55%,#151a20 100%);color:var(--gold-2);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 0 0 2px rgba(20,24,29,.75),inset 0 0 0 3px rgba(217,164,65,.28),0 3px 0 #0b0e12,0 6px 12px rgba(0,0,0,.5);
+  display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex:none;
+  transition:border-color .2s,background .2s,color .2s,transform .15s;
 }
-.sound-btn:hover{border-color:var(--gold-2);background:rgba(240,205,122,.12);color:#fff3d4}
+.sound-btn:hover{border-color:var(--gold-2);background:linear-gradient(180deg,#4a5563,#2a323d);color:#fff3d4}
+.sound-btn:active{transform:translateY(2px)}
 .sound-btn svg{width:20px;height:20px}
 .cover-main{display:flex;flex-direction:column;align-items:center;text-align:center;padding:4px 0 10px;margin:auto 0}
 .cover-emblem{width:min(290px,64vw);margin:0 auto 2px;filter:drop-shadow(0 14px 26px rgba(0,0,0,.55))}
@@ -165,31 +170,22 @@ h1,h2,h3,p,dl,dd{margin:0}
 .slogan b{color:var(--gold-2);font-weight:700}
 .cover-actions{display:flex;flex-direction:column;gap:10px;width:min(360px,100%);margin:0 auto}
 .cover-actions .btn{width:100%}
-.best-line{margin-top:14px;font-size:14px;color:var(--text-2);min-height:20px}
+.best-line{margin-top:14px;display:inline-block;max-width:100%;padding:7px 18px;font:500 13.5px/1.4 var(--f-b);color:var(--text-2);background:linear-gradient(90deg,transparent,rgba(240,205,122,.10) 12%,rgba(240,205,122,.10) 88%,transparent);border-top:1px solid rgba(240,205,122,.45);border-bottom:1px solid rgba(240,205,122,.45)}
 .best-line b{color:var(--gold-2)}
 .best-line.best-empty{color:var(--muted);font-style:italic}
 .cover-foot{padding-top:8px;display:flex;justify-content:center}
 .victory-foot{padding-top:18px;padding-bottom:4px}
-.author-plate{
+.author-banner{
   position:relative;display:inline-flex;flex-direction:column;align-items:center;gap:1px;
-  padding:10px 48px 9px;text-align:center;max-width:100%;
-  border-top:1px solid rgba(217,164,65,.62);border-bottom:1px solid rgba(217,164,65,.62);
-  background:linear-gradient(90deg,rgba(217,164,65,0),rgba(217,164,65,.12) 18%,rgba(217,164,65,.12) 82%,rgba(217,164,65,0));
+  padding:8px 44px 22px;text-align:center;max-width:100%;
+  background:linear-gradient(180deg,#8f1c24 0%,#6a1219 100%);
+  border-top:2px solid var(--gold);
+  clip-path:polygon(0 0,100% 0,100% calc(100% - 12px),50% 100%,0 calc(100% - 12px));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16);
 }
-.author-plate::before,.author-plate::after{
-  content:'';position:absolute;top:-4.5px;width:8px;height:8px;background:var(--crimson-2);
-  transform:rotate(45deg);box-shadow:0 0 10px rgba(208,64,58,.75);
-}
-.author-plate::before{left:-1px}
-.author-plate::after{right:-1px}
-.author-kicker{font:700 10px/1.3 var(--f-b);letter-spacing:.28em;text-transform:uppercase;color:var(--gold-2)}
-.author-name{
-  font-family:var(--f-d);font-weight:400;font-size:clamp(24px,2.5vw,32px);line-height:1.08;letter-spacing:.02em;white-space:nowrap;
-  background:linear-gradient(180deg,#fff5da 0%,#f0cd7a 48%,#c28e32 100%);
-  -webkit-background-clip:text;background-clip:text;color:transparent;
-  filter:drop-shadow(0 2px 0 rgba(34,14,6,.9));
-}
-.author-class{font:italic 500 13.5px/1.35 var(--f-b);letter-spacing:.04em;color:var(--text-2)}
+.author-kicker{font:700 9.5px/1.3 var(--f-b);letter-spacing:.28em;text-transform:uppercase;color:var(--gold-2)}
+.author-name{font-family:var(--f-d);font-weight:400;font-size:clamp(20px,2.4vw,26px);line-height:1.15;letter-spacing:.02em;white-space:nowrap;color:var(--ivory);text-shadow:0 2px 0 rgba(34,14,6,.6)}
+.author-class{font:700 10px/1.3 var(--f-b);letter-spacing:.16em;text-transform:uppercase;color:var(--text-2)}
 
 /* ---------- HUD ---------- */
 .game{max-width:1080px;margin:0 auto}
@@ -223,7 +219,7 @@ h1,h2,h3,p,dl,dd{margin:0}
 .hud-repelled{display:inline-flex;align-items:center;gap:4px;font:700 13px var(--f-b);color:var(--text-2);white-space:nowrap}
 .hud-repelled .ico{color:var(--gold)}
 .hud-repelled b{font-weight:700;color:var(--ivory)}
-.hud-status .sound-btn{width:40px;height:40px;min-width:40px}
+.hud-status .sound-btn{width:44px;height:50px;min-width:44px}
 
 /* ---------- Поле боя ---------- */
 .field{display:flex;flex-direction:column;gap:8px;width:100%}
@@ -440,8 +436,8 @@ h1,h2,h3,p,dl,dd{margin:0}
 .splash-author span{display:block;margin-bottom:2px;font:700 9px/1.3 var(--f-b);letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
 .splash-author b{font-family:var(--f-d);font-weight:400;font-size:17px;letter-spacing:.02em;color:var(--gold-2)}
 .defeat-foot{margin-top:16px;display:flex;justify-content:center}
-.defeat-foot .author-plate{padding:8px 30px 7px}
-.defeat-foot .author-name{font-size:clamp(22px,2.2vw,28px)}
+.defeat-foot .author-banner{padding:7px 30px 19px}
+.defeat-foot .author-name{font-size:clamp(20px,2.2vw,26px)}
 
 /* ---------- Оверлеи ---------- */
 .overlay{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:14px;overflow-y:auto}
@@ -512,15 +508,16 @@ h1,h2,h3,p,dl,dd{margin:0}
   animation:sheetIn .3s var(--ease) both;
 }
 .rules-modal{max-width:640px}
-.modal-x{position:absolute;top:10px;right:10px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line-soft);background:rgba(0,0,0,.25);color:var(--text-2);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:color .2s,border-color .2s}
-.modal-x:hover{color:var(--ivory);border-color:var(--gold)}
-.modal-x svg{width:18px;height:18px}
-.modal-title{font-family:var(--f-d);font-weight:400;font-size:clamp(23px,4.4vw,32px);color:var(--ivory);margin:2px 40px 10px 0;line-height:1.14;text-transform:uppercase;letter-spacing:.03em}
+.modal-x{position:absolute;top:10px;right:10px;width:40px;height:44px;border-radius:6px 6px 50% 50% / 6px 6px 62% 62%;border:1px solid var(--gold);background:linear-gradient(180deg,#3a434f,#1a2027);color:var(--gold-2);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 3px 0 #0b0e12;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:color .2s,border-color .2s,background .2s}
+.modal-x:hover{color:#fff3d4;border-color:var(--gold-2);background:linear-gradient(180deg,#4a5563,#222a33)}
+.modal-x svg{width:17px;height:17px}
+.modal .kicker{padding-right:46px}
+.modal-title{font-family:var(--f-d);font-weight:400;font-size:clamp(23px,4.4vw,32px);color:var(--ivory);margin:2px 52px 10px 0;line-height:1.14;text-transform:uppercase;letter-spacing:.03em}
 .modal-sub{font:700 12px var(--f-b);letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin:16px 0 8px}
 .modal-text{color:var(--text-2);font-size:15.5px;margin:0 0 12px}
 .rules-list{list-style:none;margin:0 0 6px;padding:0;display:flex;flex-direction:column;gap:9px}
 .rules-list li{display:flex;gap:12px;align-items:flex-start;background:rgba(0,0,0,.22);border:1px solid var(--line-soft);border-radius:12px;padding:10px 12px;font-size:15.5px;line-height:1.42;color:var(--text)}
-.rules-list .num{flex:none;width:28px;height:28px;border-radius:50%;background:linear-gradient(180deg,#d0403a,#8d1c24);border:1px solid var(--gold);color:#fff6e4;font:700 15px/1 var(--f-b);display:inline-flex;align-items:center;justify-content:center}
+.rules-list .num{flex:none;width:30px;height:30px;padding-top:3px;display:inline-flex;align-items:center;justify-content:center;font:400 22px/1 var(--f-d);color:var(--gold-2);text-shadow:0 2px 0 rgba(0,0,0,.45)}
 .rules-list b{color:var(--ivory)}
 .facts p{margin:0 0 8px;font-size:15px;line-height:1.5;color:var(--text-2)}
 .facts p b{color:var(--text)}
@@ -617,7 +614,7 @@ h1,h2,h3,p,dl,dd{margin:0}
   .hud-status{gap:6px;justify-self:end}
   .shield{width:18px;height:21px}
   .hud-repelled .hr-label{display:none}
-  .hud-status .sound-btn{width:44px;height:44px;min-width:44px}
+  .hud-status .sound-btn{width:44px;height:48px;min-width:44px}
   .hud-assault{font-size:11px}
   .hud-turn{font-size:12px}
   .field{gap:6px}
@@ -659,7 +656,9 @@ h1,h2,h3,p,dl,dd{margin:0}
   .splash{padding:22px 16px 20px}
   .splash-text{text-align:left}
   .modal{padding:20px 16px 16px;max-height:calc(100dvh - 16px)}
-  .topbar-note{font-size:9px;letter-spacing:.15em}
+  .war-banner{padding:5px 20px 5px 10px;gap:6px;max-width:calc(100vw - 72px)}
+  .war-banner b{font-size:8.5px;letter-spacing:.08em}
+  .war-banner i{font-size:8.5px;letter-spacing:.04em}
   .cover-actions .btn{min-height:52px}
   .v-hero{padding:18px 14px}
   .scroll{padding:16px 14px 14px}
@@ -667,10 +666,9 @@ h1,h2,h3,p,dl,dd{margin:0}
   .chron p{font-size:14.5px}
   .cover-main{padding-top:2px}
   .cover-emblem{width:min(232px,58vw)}
-  .author-plate{padding:7px 30px 6px}
+  .author-banner{padding:7px 28px 18px}
   .author-kicker{font-size:9px;letter-spacing:.22em}
-  .author-name{font-size:clamp(22px,6.4vw,28px)}
-  .author-class{font-size:12.5px}
+  .author-name{font-size:23px}
   .slogan{margin-bottom:12px}
 }
 @media (max-width:380px){
@@ -684,6 +682,9 @@ h1,h2,h3,p,dl,dd{margin:0}
   .tactic{padding:5px 17px 5px 5px;gap:5px}
   .tac-ico{width:24px;height:24px}
   .logo-word{font-size:33px}
+  .war-banner{padding:5px 18px 5px 8px;gap:5px}
+  .war-banner b{font-size:8px;letter-spacing:.05em}
+  .war-banner i{font-size:8px;letter-spacing:.02em}
 }
 @media (min-width:1500px){
   .hand,.tactics{max-width:620px}
@@ -1544,8 +1545,8 @@ h1,h2,h3,p,dl,dd{margin:0}
   }
 
   function bestHTML() {
-    if (!S.best) return '<p class="best-line best-empty">Лучший результат: пока не записан — отбей первый натиск</p>';
-    return '<p class="best-line">Лучший результат: <b>' + esc(S.best.title) + '</b> · ' + S.best.shields + ' ' + shieldsWord(S.best.shields) + ' · ' + esc(S.best.name) + '</p>';
+    if (!S.best) return '<p class="best-line best-empty">Летопись боёв пуста — прими первый натиск</p>';
+    return '<p class="best-line">Лучший бой в летописи: <b>' + esc(S.best.title) + '</b> · ' + S.best.shields + ' ' + shieldsWord(S.best.shields) + ' · ' + esc(S.best.name) + '</p>';
   }
 
   function gameFootHTML() {
@@ -1559,7 +1560,7 @@ h1,h2,h3,p,dl,dd{margin:0}
   }
 
   function authorPlateHTML() {
-    return '<div class="author-plate">' +
+    return '<div class="author-banner">' +
       '<span class="author-kicker">Автор проекта</span>' +
       '<span class="author-name">Никита Пархутич</span>' +
       '<span class="author-class">11 «Б» класс</span>' +
@@ -1570,23 +1571,23 @@ h1,h2,h3,p,dl,dd{margin:0}
     var primary, secondary = '';
     if (S.battle) {
       var n = S.battle.turn + 1;
-      primary = '<button type="button" class="btn btn-primary btn-lg" data-act="continue"><span>Продолжить битву<span class="btn-sub">ход ' + n + ' из ' + TURNS + '</span></span></button>';
-      secondary = '<button type="button" class="btn btn-ghost btn-lg" data-act="restart">Начать заново</button>';
+      primary = '<button type="button" class="btn btn-primary btn-lg" data-act="continue"><span>Вернуться в бой<span class="btn-sub">ход ' + n + ' из ' + TURNS + '</span></span></button>';
+      secondary = '<button type="button" class="btn btn-ghost btn-lg" data-act="restart">Новая битва</button>';
     } else if (S.lastResult) {
-      primary = '<button type="button" class="btn btn-primary btn-lg" data-act="open-diploma">Открыть грамоту</button>';
-      secondary = '<button type="button" class="btn btn-ghost btn-lg" data-act="restart">Начать заново</button>';
+      primary = '<button type="button" class="btn btn-primary btn-lg" data-act="open-diploma">Открыть свиток</button>';
+      secondary = '<button type="button" class="btn btn-ghost btn-lg" data-act="restart">Новая битва</button>';
     } else {
       primary = '<button type="button" class="btn btn-primary btn-lg" data-act="start">Начать битву</button>';
     }
     return '<div class="screen cover">' +
-      '<header class="topbar"><span class="topbar-note">Учебный проект по истории Беларуси</span>' + soundBtnHTML() + '</header>' +
+      '<header class="topbar"><span class="war-banner"><b>Учебный проект по истории Беларуси</b><i>11 «Б»</i></span>' + soundBtnHTML() + '</header>' +
       '<div class="cover-main">' +
       '<div class="cover-emblem">' + emblemSVG() + '</div>' +
       '<h1 class="logo" aria-label="Грюнвальд 1410"><span class="logo-word">Грюнвальд</span><span class="logo-year" aria-hidden="true"><i></i><span>1410</span><i></i></span></h1>' +
       '<div class="subtitle-row"><span class="rule"></span><h2 class="subtitle">Битва хоругвей</h2><span class="rule"></span></div>' +
       '<p class="slogan">15 июля 1410 · Расставь хоругви Великого Княжества и выстой против тевтонского клина</p>' +
       '<div class="cover-actions">' + primary + secondary +
-      '<button type="button" class="btn btn-ghost" data-act="rules">О битве и правилах</button></div>' +
+      '<button type="button" class="btn btn-ghost" data-act="rules">Устав битвы</button></div>' +
       bestHTML() +
       '</div>' +
       '<footer class="cover-foot">' + authorPlateHTML() + '</footer>' +
@@ -1596,13 +1597,13 @@ h1,h2,h3,p,dl,dd{margin:0}
   function rulesHTML() {
     return '<div class="modal card-modal rules-modal" role="dialog" aria-modal="true" aria-labelledby="rules-title">' +
       '<button type="button" class="modal-x" data-act="modal-close" aria-label="Закрыть">' + ICON.x + '</button>' +
-      '<p class="kicker">Грюнвальд · 15 июля 1410</p>' +
-      '<h2 id="rules-title" class="modal-title">О битве и правилах</h2>' +
+      '<p class="kicker">Походная канцелярия · 15 июля 1410</p>' +
+      '<h2 id="rules-title" class="modal-title">Устав битвы</h2>' +
       '<h3 class="modal-sub">Как играть</h3>' +
       '<ol class="rules-list">' +
-      '<li><span class="num">1</span><div><b>Смотри, куда бьют клинья.</b> До начала хода видно, какие линии атакует орден и с какой силой.</div></li>' +
-      '<li><span class="num">2</span><div><b>Выкладывай хоругви на линии.</b> Нажми на карту, затем на линию — и следи, чтобы оборона была не меньше атаки. Нажми на выложенный стяг, чтобы вернуть его в руку.</div></li>' +
-      '<li><span class="num">3</span><div><b>Жми «Отбить удар»; хитрости спасают в трудный момент.</b> «Ложный отход» отменяет атаку, «Залп» снижает её на 4, «Удар с фланга» добавляет 4 к обороне. Каждая хитрость действует один раз за битву. Пробитая линия отнимает стяг; потеряешь все четыре — битва проиграна.</div></li>' +
+      '<li><span class="num">I</span><div><b>Смотри, куда бьют клинья.</b> До начала хода видно, какие линии атакует орден и с какой силой.</div></li>' +
+      '<li><span class="num">II</span><div><b>Выкладывай хоругви на линии.</b> Нажми на карту, затем на линию — и следи, чтобы оборона была не меньше атаки. Нажми на выложенный стяг, чтобы вернуть его в руку.</div></li>' +
+      '<li><span class="num">III</span><div><b>Жми «Отбить удар»; хитрости спасают в трудный момент.</b> «Ложный отход» отменяет атаку, «Залп» снижает её на 4, «Удар с фланга» добавляет 4 к обороне. Каждая хитрость действует один раз за битву. Пробитая линия отнимает стяг; потеряешь все четыре — битва проиграна.</div></li>' +
       '</ol>' +
       '<h3 class="modal-sub">О битве</h3>' +
       '<div class="facts">' +
@@ -1615,19 +1616,19 @@ h1,h2,h3,p,dl,dd{margin:0}
       '</div>' +
       '<p class="disclaimer">Стяги и гербы — художественная стилизация; реальная геральдика хоругвей 1410 года не сохранилась.</p>' +
       '<p class="modal-author"><span class="ma-kicker">Автор проекта</span><b>Никита Пархутич</b><span class="ma-class">11 «Б» класс</span></p>' +
-      '<button type="button" class="btn btn-primary" data-act="modal-close">Понятно</button>' +
+      '<button type="button" class="btn btn-primary" data-act="modal-close">К бою</button>' +
       '</div>';
   }
 
   function nameModalHTML() {
     return '<form class="modal card-modal name-modal" id="name-form" role="dialog" aria-modal="true" aria-labelledby="name-title" novalidate>' +
       '<button type="button" class="modal-x" data-act="modal-close" aria-label="Закрыть">' + ICON.x + '</button>' +
-      '<p class="kicker">Летопись Грюнвальда</p>' +
-      '<h2 id="name-title" class="modal-title">Как записать тебя в летопись?</h2>' +
-      '<p class="modal-text">Имя появится в грамоте, которой награждают за победу. Оставь поле пустым — запишем как «Воевода».</p>' +
+      '<p class="kicker">Походная канцелярия</p>' +
+      '<h2 id="name-title" class="modal-title">Чьё имя впишем в грамоту?</h2>' +
+      '<p class="modal-text">Имя встанет в грамоту-свиток, которую вручают за победу. Оставь поле пустым — запишем как «Воевода».</p>' +
       '<label class="sr-only" for="name-input">Твоё имя</label>' +
       '<input id="name-input" class="name-input" type="text" maxlength="' + NAME_MAX + '" autocomplete="off" spellcheck="false" placeholder="Воевода" value="' + esc(S.name) + '">' +
-      '<div class="modal-actions"><button type="submit" class="btn btn-primary">В летопись ' + ICON.arrow + '</button>' +
+      '<div class="modal-actions"><button type="submit" class="btn btn-primary">В грамоту ' + ICON.arrow + '</button>' +
       '<button type="button" class="btn btn-ghost" data-act="modal-close">Отмена</button></div>' +
       '</form>';
   }
@@ -1866,9 +1867,9 @@ h1,h2,h3,p,dl,dd{margin:0}
       '<div><dt>Ход</dt><dd>9 <small>из 9</small></dd></div>' +
       '</dl>' +
       '<div class="v-actions">' +
-      '<button type="button" class="btn btn-gold btn-lg" data-act="download" id="btn-download"><span class="btn-label">Скачать грамоту</span></button>' +
-      '<button type="button" class="btn btn-ghost btn-lg" data-act="again">Ещё раз</button>' +
-      '<button type="button" class="btn btn-ghost btn-lg" data-act="rules">О битве</button>' +
+      '<button type="button" class="btn btn-gold btn-lg" data-act="download" id="btn-download"><span class="btn-label">Скачать свиток</span></button>' +
+      '<button type="button" class="btn btn-ghost btn-lg" data-act="again">Новый бой</button>' +
+      '<button type="button" class="btn btn-ghost btn-lg" data-act="rules">Устав битвы</button>' +
       '<button type="button" class="btn btn-link" data-act="to-cover-victory">На обложку</button>' +
       '</div>' +
       '</section>' +
@@ -2055,7 +2056,7 @@ h1,h2,h3,p,dl,dd{margin:0}
   }
 
   /* ==========================================================
-     9. ГРАМОТА (Canvas 1000×1414 → PNG)
+     9. ГРАМОТА-СВИТОК (Canvas 880×1560 → PNG)
      ========================================================== */
   function svgImage(svg) {
     return new Promise(function (resolve, reject) {
@@ -2100,20 +2101,21 @@ h1,h2,h3,p,dl,dd{margin:0}
   }
 
   async function drawDiploma(canvas, R) {
-    var W = 1000, H = 1414;
+    var W = 880, H = 1560;
     canvas.width = W; canvas.height = H;
     var ctx = canvas.getContext('2d');
     var st = R.stats;
     var rank = R.rank;
+    var CX = W / 2;
 
     /* фон: тёмная сталь */
     var bg = ctx.createLinearGradient(0, 0, 0, H);
     bg.addColorStop(0, '#222932'); bg.addColorStop(.45, '#181d24'); bg.addColorStop(1, '#101419');
     ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
-    var glow = ctx.createRadialGradient(500, H + 60, 40, 500, H + 60, 760);
+    var glow = ctx.createRadialGradient(CX, H + 60, 40, CX, H + 60, 760);
     glow.addColorStop(0, 'rgba(220,130,48,.30)'); glow.addColorStop(.45, 'rgba(150,74,28,.12)'); glow.addColorStop(1, 'rgba(0,0,0,0)');
     ctx.fillStyle = glow; ctx.fillRect(0, 0, W, H);
-    var top = ctx.createRadialGradient(500, 120, 20, 500, 120, 620);
+    var top = ctx.createRadialGradient(CX, 120, 20, CX, 120, 620);
     top.addColorStop(0, 'rgba(240,205,122,.13)'); top.addColorStop(1, 'rgba(0,0,0,0)');
     ctx.fillStyle = top; ctx.fillRect(0, 0, W, H);
 
@@ -2130,70 +2132,93 @@ h1,h2,h3,p,dl,dd{margin:0}
       ctx.fillStyle = pat; ctx.fillRect(0, 0, W, H);
     } catch (e) {}
 
-    /* рамка */
-    ctx.save();
-    var frame = ctx.createLinearGradient(0, 0, W, H);
-    frame.addColorStop(0, '#f6d98e'); frame.addColorStop(.35, '#c4902f'); frame.addColorStop(.65, '#f0cd7a'); frame.addColorStop(1, '#9a6f24');
-    ctx.strokeStyle = frame; ctx.lineWidth = 6; ctx.strokeRect(40, 40, W - 80, H - 80);
-    ctx.strokeStyle = 'rgba(240,205,122,.6)'; ctx.lineWidth = 1.6; ctx.strokeRect(58, 58, W - 116, H - 116);
-    ctx.strokeStyle = 'rgba(240,205,122,.22)'; ctx.lineWidth = 1; ctx.strokeRect(68, 68, W - 136, H - 136);
-    /* угловые орнаменты */
-    var corners = [[58, 58, 1, 1], [W - 58, 58, -1, 1], [58, H - 58, 1, -1], [W - 58, H - 58, -1, -1]];
-    corners.forEach(function (c) {
-      var x = c[0], y = c[1], sx = c[2], sy = c[3];
-      ctx.save(); ctx.translate(x, y); ctx.scale(sx, sy);
-      ctx.fillStyle = '#f0cd7a';
-      ctx.beginPath(); ctx.moveTo(26, 0); ctx.lineTo(36, 10); ctx.lineTo(26, 20); ctx.lineTo(16, 10); ctx.closePath(); ctx.fill();
-      ctx.strokeStyle = '#d9a441'; ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.moveTo(10, 62); ctx.lineTo(10, 10); ctx.lineTo(62, 10); ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(40, 24); ctx.lineTo(24, 24); ctx.lineTo(24, 40); ctx.stroke();
-      ctx.restore();
-    });
-    ctx.restore();
+    /* полотно свитка */
+    var sheet = ctx.createLinearGradient(0, 96, 0, H - 96);
+    sheet.addColorStop(0, 'rgba(38,47,59,.78)'); sheet.addColorStop(.5, 'rgba(29,36,45,.72)'); sheet.addColorStop(1, 'rgba(20,25,31,.82)');
+    ctx.fillStyle = sheet; ctx.fillRect(48, 96, W - 96, H - 192);
+    var shL = ctx.createLinearGradient(48, 0, 92, 0);
+    shL.addColorStop(0, 'rgba(0,0,0,.55)'); shL.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = shL; ctx.fillRect(48, 96, 44, H - 192);
+    var shR = ctx.createLinearGradient(W - 48, 0, W - 92, 0);
+    shR.addColorStop(0, 'rgba(0,0,0,.55)'); shR.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = shR; ctx.fillRect(W - 92, 96, 44, H - 192);
+    ctx.strokeStyle = 'rgba(217,164,65,.38)'; ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.moveTo(48, 96); ctx.lineTo(48, H - 96); ctx.moveTo(W - 48, 96); ctx.lineTo(W - 48, H - 96); ctx.stroke();
+    ctx.strokeStyle = 'rgba(240,205,122,.14)'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(56, 104); ctx.lineTo(56, H - 104); ctx.moveTo(W - 56, 104); ctx.lineTo(W - 56, H - 104); ctx.stroke();
+
+    /* тени под валиками */
+    var tsh = ctx.createLinearGradient(0, 80, 0, 100);
+    tsh.addColorStop(0, 'rgba(0,0,0,.5)'); tsh.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = tsh; ctx.fillRect(56, 80, W - 112, 20);
+    var bsh = ctx.createLinearGradient(0, H - 100, 0, H - 80);
+    bsh.addColorStop(0, 'rgba(0,0,0,0)'); bsh.addColorStop(1, 'rgba(0,0,0,.5)');
+    ctx.fillStyle = bsh; ctx.fillRect(56, H - 100, W - 112, 20);
+
+    /* валики сверху и снизу + навершия */
+    function roller(y) {
+      var rg = ctx.createLinearGradient(0, y, 0, y + 46);
+      rg.addColorStop(0, '#4a3010'); rg.addColorStop(.28, '#8a6420'); rg.addColorStop(.5, '#f0cd7a'); rg.addColorStop(.72, '#8a6420'); rg.addColorStop(1, '#3a2508');
+      rr(ctx, 24, y, W - 48, 46, 23);
+      ctx.fillStyle = rg; ctx.fill();
+      ctx.strokeStyle = '#3a2508'; ctx.lineWidth = 2; ctx.stroke();
+      var rc = y + 23;
+      [24, W - 24].forEach(function (kx) {
+        var kg = ctx.createLinearGradient(0, rc - 24, 0, rc + 24);
+        kg.addColorStop(0, '#8a6420'); kg.addColorStop(.28, '#f6d98e'); kg.addColorStop(.52, '#f0cd7a'); kg.addColorStop(.76, '#8a6420'); kg.addColorStop(1, '#3a2508');
+        ctx.beginPath(); ctx.arc(kx, rc, 24, 0, Math.PI * 2); ctx.fillStyle = kg; ctx.fill();
+        ctx.lineWidth = 2; ctx.strokeStyle = '#8a6420'; ctx.stroke();
+        ctx.beginPath(); ctx.arc(kx, rc, 14, 0, Math.PI * 2); ctx.lineWidth = 1.4; ctx.strokeStyle = 'rgba(255,246,218,.42)'; ctx.stroke();
+        ctx.beginPath(); ctx.arc(kx, rc, 4, 0, Math.PI * 2); ctx.fillStyle = '#3a2508'; ctx.fill();
+      });
+    }
+    roller(34);
+    roller(H - 80);
 
     /* эмблема */
     try {
       var img = await svgImage(emblemSVG());
-      ctx.drawImage(img, 350, 96, 300, 193);
+      var ew = 260, eh = ew * 232 / 360;
+      ctx.drawImage(img, (W - ew) / 2, 120, ew, eh);
     } catch (e) {}
 
     /* шапка */
-    setFont(ctx, '500 25px "Alegreya Sans"', '#f0cd7a', 'center', 5);
-    ctx.fillText('15 ИЮЛЯ 1410 · ГРЮНВАЛЬДСКАЯ БИТВА', 500, 352);
+    setFont(ctx, '500 23px "Alegreya Sans"', '#f0cd7a', 'center', 4.5);
+    ctx.fillText('15 ИЮЛЯ 1410 · ГРЮНВАЛЬДСКАЯ БИТВА', CX, 340);
 
     var title = 'ГРАМОТА ' + rank.gen;
     ctx.letterSpacing = '0px';
-    setFont(ctx, fitFont(ctx, '400', 72, 'Yeseva One', title, 800, 44), '#f4ead2', 'center', 2);
+    setFont(ctx, fitFont(ctx, '400', 72, 'Yeseva One', title, 700, 44), '#f4ead2', 'center', 2);
     ctx.shadowColor = 'rgba(0,0,0,.6)'; ctx.shadowBlur = 12; ctx.shadowOffsetY = 4;
-    ctx.fillText(title, 500, 442);
+    ctx.fillText(title, CX, 430);
     ctx.shadowColor = 'transparent'; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
 
-    ornamentLine(ctx, 500, 488, 250, '#d9a441');
+    ornamentLine(ctx, CX, 476, 220, '#d9a441');
 
     /* имя */
     setFont(ctx, 'italic 400 27px "Alegreya Sans"', '#cfc8b8', 'center', 1);
-    ctx.fillText('Настоящая грамота вручена', 500, 552);
+    ctx.fillText('Настоящая грамота вручена', CX, 540);
 
     var name = R.name;
-    setFont(ctx, fitFont(ctx, '400', 78, 'Yeseva One', name, 800, 40), '#f0cd7a', 'center', 1);
+    setFont(ctx, fitFont(ctx, '400', 78, 'Yeseva One', name, 700, 40), '#f0cd7a', 'center', 1);
     ctx.shadowColor = 'rgba(0,0,0,.65)'; ctx.shadowBlur = 14; ctx.shadowOffsetY = 5;
-    ctx.fillText(name, 500, 656);
+    ctx.fillText(name, CX, 644);
     ctx.shadowColor = 'transparent'; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
 
     setFont(ctx, '400 26px "Alegreya Sans"', '#d9d3c3', 'center', .5);
-    ctx.fillText('за стойкость в битве хоругвей 15 июля 1410 года', 500, 714);
+    ctx.fillText('за стойкость в битве хоругвей 15 июля 1410 года', CX, 702);
 
     /* звание */
     setFont(ctx, '700 21px "Alegreya Sans"', '#d9a441', 'center', 9);
-    ctx.fillText('ЗВАНИЕ', 500, 796);
+    ctx.fillText('ЗВАНИЕ', CX, 784);
     var rn = rank.title.toUpperCase();
-    setFont(ctx, '400 86px "Yeseva One"', '#f0cd7a', 'center', 3);
+    setFont(ctx, '400 80px "Yeseva One"', '#f0cd7a', 'center', 3);
     ctx.shadowColor = 'rgba(0,0,0,.65)'; ctx.shadowBlur = 16; ctx.shadowOffsetY = 5;
-    ctx.fillText(rn, 500, 886);
+    ctx.fillText(rn, CX, 874);
     ctx.shadowColor = 'transparent'; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
-    ornamentLine(ctx, 500, 928, 230, '#d9a441');
+    ornamentLine(ctx, CX, 916, 200, '#d9a441');
 
-    /* статистика */
+    /* статистика 2×2 */
     var cells = [
       ['ОТБИТО АТАК', st.repelled + ' из ' + st.attacks],
       ['СОХРАНЕНО СТЯГОВ', R.shields + ' из ' + MAX_SHIELDS],
@@ -2202,48 +2227,66 @@ h1,h2,h3,p,dl,dd{margin:0}
     ];
     for (var ci = 0; ci < cells.length; ci++) {
       var col = ci % 2, row = Math.floor(ci / 2);
-      var cx = 130 + col * 380, cy = 972 + row * 106;
-      rr(ctx, cx, cy, 360, 92, 14);
+      var cx = 70 + col * 380, cy = 956 + row * 104;
+      rr(ctx, cx, cy, 360, 90, 14);
       ctx.fillStyle = 'rgba(255,255,255,.035)'; ctx.fill();
       ctx.strokeStyle = 'rgba(217,164,65,.55)'; ctx.lineWidth = 1.6; ctx.stroke();
-      setFont(ctx, '700 18px "Alegreya Sans"', '#b9b19f', 'center', 2.5);
-      ctx.fillText(cells[ci][0], cx + 180, cy + 36);
-      setFont(ctx, '700 36px "Alegreya Sans"', '#f4ead2', 'center', .5);
-      ctx.fillText(cells[ci][1], cx + 180, cy + 76);
+      setFont(ctx, '700 17px "Alegreya Sans"', '#b9b19f', 'center', 2.2);
+      ctx.fillText(cells[ci][0], cx + 180, cy + 34);
+      setFont(ctx, '700 34px "Alegreya Sans"', '#f4ead2', 'center', .5);
+      ctx.fillText(cells[ci][1], cx + 180, cy + 74);
     }
 
-    /* дата, подпись, печать */
+    /* дата, канцелярия, автор */
     setFont(ctx, '400 24px "Alegreya Sans"', '#c6bfaf', 'center', .5);
-    ctx.fillText('Выдано: ' + R.date, 500, 1228);
+    ctx.fillText('Выдано: ' + R.date, CX, 1204);
 
-    setFont(ctx, '400 19px "Alegreya Sans"', '#9a978e', 'center', 2);
-    ctx.fillText('УЧЕБНЫЙ ПРОЕКТ ПО ИСТОРИИ БЕЛАРУСИ', 500, 1296);
-    setFont(ctx, '700 29px "Alegreya Sans"', '#f0cd7a', 'center', 1);
-    ctx.fillText('Автор проекта: Никита Пархутич, 11 «Б»', 500, 1336);
+    setFont(ctx, '500 17px "Alegreya Sans"', '#b9b19f', 'center', 2.2);
+    ctx.fillText('ПОХОДНАЯ КАНЦЕЛЯРИЯ · УЧЕБНЫЙ ПРОЕКТ ПО ИСТОРИИ БЕЛАРУСИ', CX, 1272);
+    setFont(ctx, '700 27px "Alegreya Sans"', '#f0cd7a', 'center', 1);
+    ctx.fillText('Автор проекта: Никита Пархутич, 11 «Б»', CX, 1310);
 
-    /* печать */
-    var sx = 848, sy = 1240, sr = 58;
+    /* печать с лентами */
+    var sx = 772, sy = 1370, sr = 50;
     ctx.save();
-    var sg = ctx.createRadialGradient(sx - 18, sy - 20, 6, sx, sy, sr);
+    ctx.fillStyle = '#6f151b';
+    ctx.beginPath();
+    ctx.moveTo(sx - 10, sy + sr - 6);
+    ctx.lineTo(sx - 34, sy + sr - 12);
+    ctx.lineTo(sx - 54, sy + sr + 32);
+    ctx.lineTo(sx - 37, sy + sr + 18);
+    ctx.lineTo(sx - 24, sy + sr + 30);
+    ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#8f1c24';
+    ctx.beginPath();
+    ctx.moveTo(sx + 10, sy + sr - 6);
+    ctx.lineTo(sx + 34, sy + sr - 12);
+    ctx.lineTo(sx + 54, sy + sr + 32);
+    ctx.lineTo(sx + 37, sy + sr + 18);
+    ctx.lineTo(sx + 24, sy + sr + 30);
+    ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = 'rgba(240,205,122,.35)'; ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.moveTo(sx - 34, sy + sr - 12); ctx.lineTo(sx - 54, sy + sr + 32); ctx.moveTo(sx + 34, sy + sr - 12); ctx.lineTo(sx + 54, sy + sr + 32); ctx.stroke();
+    var sg = ctx.createRadialGradient(sx - 16, sy - 18, 6, sx, sy, sr);
     sg.addColorStop(0, '#c73a3c'); sg.addColorStop(.6, '#9b2129'); sg.addColorStop(1, '#6c141b');
     ctx.beginPath(); ctx.arc(sx, sy, sr, 0, Math.PI * 2); ctx.fillStyle = sg; ctx.fill();
     ctx.lineWidth = 4; ctx.strokeStyle = '#f0cd7a'; ctx.stroke();
-    ctx.beginPath(); ctx.arc(sx, sy, sr - 10, 0, Math.PI * 2); ctx.lineWidth = 1.5; ctx.strokeStyle = 'rgba(240,205,122,.75)'; ctx.stroke();
+    ctx.beginPath(); ctx.arc(sx, sy, sr - 9, 0, Math.PI * 2); ctx.lineWidth = 1.5; ctx.strokeStyle = 'rgba(240,205,122,.75)'; ctx.stroke();
     /* скрещённые мечи на печати */
     ctx.strokeStyle = '#f4ead2'; ctx.lineWidth = 4; ctx.lineCap = 'round';
     ctx.beginPath();
-    ctx.moveTo(sx - 17, sy - 27); ctx.lineTo(sx + 9, sy - 9);
-    ctx.moveTo(sx + 17, sy - 27); ctx.lineTo(sx - 9, sy - 9);
+    ctx.moveTo(sx - 16, sy - 25); ctx.lineTo(sx + 8, sy - 9);
+    ctx.moveTo(sx + 16, sy - 25); ctx.lineTo(sx - 8, sy - 9);
     ctx.stroke();
-    ctx.strokeStyle = '#f0cd7a'; ctx.lineWidth = 2.6;
+    ctx.strokeStyle = '#f0cd7a'; ctx.lineWidth = 2.4;
     ctx.beginPath();
-    ctx.moveTo(sx + 11, sy - 15); ctx.lineTo(sx + 5, sy - 4);
-    ctx.moveTo(sx - 11, sy - 15); ctx.lineTo(sx - 5, sy - 4);
+    ctx.moveTo(sx + 10, sy - 14); ctx.lineTo(sx + 4, sy - 4);
+    ctx.moveTo(sx - 10, sy - 14); ctx.lineTo(sx - 4, sy - 4);
     ctx.stroke();
     ctx.fillStyle = '#f0cd7a';
-    ctx.beginPath(); ctx.arc(sx + 11, sy - 5, 2.6, 0, Math.PI * 2); ctx.arc(sx - 11, sy - 5, 2.6, 0, Math.PI * 2); ctx.fill();
-    setFont(ctx, '400 30px "Yeseva One"', '#f6e3b4', 'center', 1);
-    ctx.fillText('1410', sx, sy + 32);
+    ctx.beginPath(); ctx.arc(sx + 10, sy - 5, 2.4, 0, Math.PI * 2); ctx.arc(sx - 10, sy - 5, 2.4, 0, Math.PI * 2); ctx.fill();
+    setFont(ctx, '400 27px "Yeseva One"', '#f6e3b4', 'center', 1);
+    ctx.fillText('1410', sx, sy + 30);
     ctx.restore();
   }
 
@@ -2252,17 +2295,18 @@ h1,h2,h3,p,dl,dd{margin:0}
     var label = btn.querySelector('.btn-label') || btn;
     var oldText = label.textContent;
     btn.disabled = true;
-    label.textContent = 'Готовим грамоту…';
+    label.textContent = 'Свиваем свиток…';
     try {
       var canvas = document.createElement('canvas');
       try {
         await document.fonts.ready;
         await Promise.all([
           document.fonts.load('400 78px "Yeseva One"', 'ГРАМОТА ВОЕВОДЫ ХОРУНЖЕГО РАТНИКА 1410'),
-          document.fonts.load('500 25px "Alegreya Sans"', 'Грюнвальдская битва 15 июля 1410'),
+          document.fonts.load('500 23px "Alegreya Sans"', '15 ИЮЛЯ 1410 · ГРЮНВАЛЬДСКАЯ БИТВА'),
           document.fonts.load('400 26px "Alegreya Sans"', 'Настоящая грамота вручена за стойкость в битве хоругвей'),
           document.fonts.load('italic 400 27px "Alegreya Sans"', 'Настоящая грамота вручена'),
-          document.fonts.load('700 36px "Alegreya Sans"', 'Отбито атак Сохранено стягов Проект Никита Пархутич')
+          document.fonts.load('700 36px "Alegreya Sans"', 'Отбито атак Сохранено стягов Проект Никита Пархутич'),
+          document.fonts.load('500 17px "Alegreya Sans"', 'ПОХОДНАЯ КАНЦЕЛЯРИЯ · УЧЕБНЫЙ ПРОЕКТ ПО ИСТОРИИ БЕЛАРУСИ')
         ]);
       } catch (e) {}
       await drawDiploma(canvas, S.lastResult);
@@ -2270,20 +2314,20 @@ h1,h2,h3,p,dl,dd{margin:0}
         try {
           canvas.toBlob(function (blob) {
             try {
-              if (!blob) { toast('Не удалось сохранить грамоту'); resolve(); return; }
+              if (!blob) { toast('Не удалось сохранить свиток'); resolve(); return; }
               var url = URL.createObjectURL(blob);
               var a = document.createElement('a');
-              a.href = url; a.download = 'gramota-gryunwald-1410.png';
+              a.href = url; a.download = 'svitok-gryunwald-1410.png';
               document.body.appendChild(a); a.click(); a.remove();
               setTimeout(function () { try { URL.revokeObjectURL(url); } catch (e) {} }, 5000);
-              toast('Грамота сохранена: gramota-gryunwald-1410.png');
-            } catch (e) { toast('Не удалось сохранить грамоту'); }
+              toast('Свиток сохранён: svitok-gryunwald-1410.png');
+            } catch (e) { toast('Не удалось сохранить свиток'); }
             resolve();
           }, 'image/png');
-        } catch (e) { toast('Не удалось сохранить грамоту'); resolve(); }
+        } catch (e) { toast('Не удалось сохранить свиток'); resolve(); }
       });
     } catch (e) {
-      toast('Не удалось сохранить грамоту');
+      toast('Не удалось сохранить свиток');
     }
     btn.disabled = false;
     label.textContent = oldText;
