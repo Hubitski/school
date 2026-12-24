@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STIMULA ONE — интеллектуальный медицинский нейропротез-браслет</title>
+<link rel="stylesheet" href="assets/deck.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <linearGradient id="logoGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0D9488"/><stop offset="1" stop-color="#0284C7"/></linearGradient>
+  <symbol id="logo-mark" viewBox="0 0 48 48">
+    <rect x="1" y="1" width="46" height="46" rx="14" fill="url(#logoGrad)"/>
+    <rect x="1.5" y="1.5" width="45" height="45" rx="13.5" fill="none" stroke="rgba(255,255,255,.24)" stroke-width="1"/>
+    <path d="M8.5 25h8.7l3.5-10.5 5.3 20 3.7-12.4 2.2 2.9h7.6" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="39.2" cy="25" r="2.1" fill="#99F6E4"/>
+  </symbol>
+  <symbol id="i-brain" viewBox="0 0 24 24"><path d="M12 5a3 3 0 0 0-5.7-1.2A3.2 3.2 0 0 0 4 9.2a3.2 3.2 0 0 0 .8 5.4A3.3 3.3 0 0 0 8 19.5 3.2 3.2 0 0 0 12 18V5Z"/><path d="M12 5a3 3 0 0 1 5.7-1.2A3.2 3.2 0 0 1 20 9.2a3.2 3.2 0 0 1-.8 5.4 3.3 3.3 0 0 1-3.2 4.9A3.2 3.2 0 0 1 12 18"/></symbol>
+  <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></symbol>
+  <symbol id="i-activity" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></symbol>
+  <symbol id="i-waves" viewBox="0 0 24 24"><path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5s2.5 2 5 2 2.5-2 5-2c1.3 0 1.9.5 2.5 1M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2c1.3 0 1.9.5 2.5 1M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2c1.3 0 1.9.5 2.5 1"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+  <symbol id="i-hand" viewBox="0 0 24 24"><path d="M18 11V6a2 2 0 0 0-4 0v5"/><path d="M14 10V4a2 2 0 0 0-4 0v6"/><path d="M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.9-6-2.8l-3.6-4.7a2 2 0 0 1 3-2.6L8 14"/></symbol>
+  <symbol id="i-pill" viewBox="0 0 24 24"><path d="M10.5 20.5a5 5 0 0 1-7-7l7-7a5 5 0 0 1 7 7l-7 7Z"/><path d="m8.5 8.5 7 7"/></symbol>
+  <symbol id="i-hospital" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M9 8h6M12 5v6M8 21v-4h8v4"/></symbol>
+  <symbol id="i-timer" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6M12 2v3"/></symbol>
+  <symbol id="i-usb" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="7" rx="2"/><path d="M9 9v3a3 3 0 0 0 6 0V9M12 15v7M9 19h6"/></symbol>
+  <symbol id="i-battery" viewBox="0 0 24 24"><rect x="2" y="7" width="17" height="10" rx="2.5"/><path d="M22 11v2M6 11v2M9.5 11v2M13 11v2"/></symbol>
+  <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 2.7 6.5 8.2a7.8 7.8 0 1 0 11 0L12 2.7Z"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2.5"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7l10-5Z"/><path d="m2 12 10 5 10-5M2 17l10 5 10-5"/></symbol>
+  <symbol id="i-bt" viewBox="0 0 24 24"><path d="m7 7 10 10-5 5V2l5 5L7 17"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z"/><path d="m19 16 .8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16Z"/></symbol>
+  <symbol id="i-osc" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="14" rx="2.5"/><path d="M3 11h4l2-5 4 9 2-4h6M8 21h8M12 18v3"/></symbol>
+  <symbol id="i-factory" viewBox="0 0 24 24"><path d="M3 21V9l6 4V9l6 4V9l6 4v8H3Z"/><path d="M7 21v-4M12 21v-4M17 21v-4"/></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24"><path d="M12 21s7-5.2 7-11a7 7 0 1 0-14 0c0 5.8 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6Z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></symbol>
+  <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5.2 8.7A2 2 0 0 0 6.5 21h11a2 2 0 0 0 1.7-3.3L14 9V3"/><path d="M7.5 16h9"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4 20-7Z"/><path d="M22 2 11 13"/></symbol>
+  <symbol id="i-power" viewBox="0 0 24 24"><path d="M12 2v10"/><path d="M18.4 6.6a9 9 0 1 1-12.8 0"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1L12 21l7.7-7.6 1.1-1a5.5 5.5 0 0 0 0-7.8Z"/></symbol>
+</defs></svg>
+
+<main class="deck" id="deck">
+
+<!-- ═══════════ SLIDE 1 · TITLE ═══════════ -->
+<section class="slide s1" data-n="1">
+  <div class="hero-copy">
+    <div class="eyebrow reveal"><span class="edot"></span>Stimula Bionics<span class="esep"></span>Республиканский конкурс «100 идей для Беларуси»</div>
+    <h1 class="wordmark reveal" style="--d:.06s"><img class="brand-lockup" src="assets/img/stimula-logo.svg" alt="STIMULA ONE"></h1>
+    <div class="kicker reveal" style="--d:.12s">Интеллектуальный медицинский<br>нейропротез-браслет</div>
+    <div class="desc reveal" style="--d:.18s">Аппаратно-программный комплекс неинвазивной нейромодуляции для купирования моторных тиков, тремора рук и вегетативных расстройств.</div>
+    <div class="nom reveal" style="--d:.24s"><svg class="ic"><use href="#i-heart"/></svg>Номинация · Здравоохранение</div>
+  </div>
+  <div class="author reveal" style="--d:.3s">
+    <div class="avatar">ГТ</div>
+    <div>
+      <div class="author-name">Губицкий Тимофей Павлович</div>
+      <div class="author-school">ГУО «Средняя школа № 44 им. Якуба Коласа г. Минска» · 11 «Б» класс</div>
+    </div>
+  </div>
+  <div class="visual">
+    <div class="halo"></div>
+    <div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div>
+    <img src="assets/img/pcb_top_iso.png" alt="6-слойная плата Stimula One, изометрия сверху">
+    <div class="chip c1 reveal" style="--d:.38s"><span class="cd"></span>6 слоёв · 30 × 45 мм</div>
+    <div class="chip c2 blue reveal" style="--d:.46s"><span class="cd"></span>nRF52833 · BLE 5-класса</div>
+    <div class="chip c3 reveal" style="--d:.42s"><span class="cd"></span>SafePulse Core™</div>
+  </div>
+</section>
+
+<!-- ═══════════ SLIDE 2 · PROBLEM ═══════════ -->
+<section class="slide s2" data-n="2">
+  <header class="head">
+    <div class="eyebrow reveal"><span class="edot"></span>02<span class="esep"></span>Проблема и социальная значимость</div>
+    <h2 class="title reveal" style="--d:.05s">Проблема, которую <em>нельзя откладывать</em></h2>
+    <div class="sub reveal" style="--d:.1s">Тики, тремор и укачивание — у детей, взрослых и людей с инвалидностью по всей Беларуси.</div>
+  </header>
+  <div class="main">
+    <div class="s2-grid">
+      <div class="card dark s2-hero reveal" style="--d:.14s">
+        <div>
+          <div class="lab"><i></i>Масштаб проблемы</div>
+          <div class="big">десятки тысяч</div>
+          <div class="big-sub">граждан Республики Беларусь всех возрастных групп</div>
+          <div class="ages"><span>дети</span><span>взрослые</span><span>люди с инвалидностью</span></div>
+        </div>
+        <div class="conds">
+          <span>синдром Туретта</span><span>моторные тики</span><span>тремор рук</span><span>синдром укачивания</span>
+        </div>
+      </div>
+      <div class="s2-side">
+        <div class="card prob reveal" style="--d:.2s">
+          <div class="ico blue"><svg class="ic"><use href="#i-pill"/></svg></div>
+          <div>
+            <h3>Таблетки</h3>
+            <p>Побочные эффекты, когнитивное угнетение, длительный приём и зависимость от курса.</p>
+          </div>
+        </div>
+        <div class="card prob reveal" style="--d:.26s">
+          <div class="ico"><svg class="ic"><use href="#i-hospital"/></svg></div>
+          <div>
+            <h3>Стационары</h3>
+            <p>Громоздкая аппаратура, поездки в клинику и курс процедур — недоступно каждый день.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="s2-task reveal" style="--d:.32s">
+      <div class="task-ic"><svg class="ic"><use href="#i-globe"/></svg></div>
+      <div>
+        <div class="tk">Задача проекта</div>
+        <div class="tt"><b>Импортозамещение в РБ:</b> своё доступное носимое решение для здравоохранения и социальной защиты.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ SLIDE 3 · SOLUTION ═══════════ -->
+<section class="slide s3page" data-n="3">
+  <header class="head">
+    <div class="eyebrow reveal"><span class="edot"></span>03<span class="esep"></span>Решение</div>
+    <h2 class="title reveal" style="--d:.05s">Решение — <em>Stimula One</em></h2>
+    <div class="sub reveal" style="--d:.1s">Браслет на внутреннюю сторону запястья: срединный и лучевой нервы — точка входа.</div>
+  </header>
+  <div class="main">
+    <div class="s3">
+      <div class="s3-left">
+        <div class="s3-lead reveal" style="--d:.14s">Компактный браслет вместо курса процедур — <b>надевается за секунды</b> и работает каждый день.</div>
+        <div class="s3-feats">
+          <div class="card feat reveal" style="--d:.18s">
+            <div class="ico"><svg class="ic"><use href="#i-drop"/></svg></div>
+            <div class="feat-body">
+              <h3>HydroTouch<span class="tm">™</span></h3>
+              <p>Многоразовые электроды из медицинского токопроводящего силикона. Смачиваются обычной водой — 0 BYN на расходники.</p>
+              <div class="fnote"><svg class="ic"><use href="#i-check"/></svg>Многоразовые · без гелей</div>
+            </div>
+          </div>
+          <div class="card feat reveal" style="--d:.22s">
+            <div class="ico blue"><svg class="ic"><use href="#i-timer"/></svg></div>
+            <div class="feat-body">
+              <h3>Автокалибровка за 60 секунд</h3>
+              <p>Удобное мобильное приложение по Bluetooth за минуту настраивает комфортный уровень под любой возраст — от ребёнка до пожилого человека.</p>
+              <div class="fnote"><svg class="ic"><use href="#i-bt"/></svg>Bluetooth · без сложных настроек</div>
+            </div>
+          </div>
+          <div class="card feat reveal" style="--d:.26s">
+            <div class="ico"><svg class="ic"><use href="#i-battery"/></svg></div>
+            <div class="feat-body">
+              <h3>Автономность и комфорт</h3>
+              <p>Компактный Li-Po аккумулятор — до 20 часов работы. Универсальная зарядка через USB Type-C.</p>
+              <div class="fnote"><svg class="ic"><use href="#i-usb"/></svg>До 20 часов · USB Type-C</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="s3-visual reveal" style="--d:.18s">
+        <div class="vlabel">3D-модель корпуса</div>
+        <div class="vcode">STEP / STL</div>
+        <svg class="device" viewBox="0 0 744 600" aria-label="Концепт-визуализация браслета Stimula One">
+          <defs>
+            <linearGradient id="strapG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#334155"/><stop offset=".5" stop-color="#1E293B"/><stop offset="1" stop-color="#0F172A"/></linearGradient>
+            <linearGradient id="podG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1E293B"/><stop offset=".48" stop-color="#0F172A"/><stop offset="1" stop-color="#0B3B3A"/></linearGradient>
+            <linearGradient id="podShine" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".22"/><stop offset=".45" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>
+            <filter id="blurS" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="20"/></filter>
+            <filter id="podShadow" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="24" stdDeviation="20" flood-color="#0F172A" flood-opacity=".28"/></filter>
+          </defs>
+          <ellipse cx="372" cy="516" rx="250" ry="28" fill="#0F172A" opacity=".14" filter="url(#blurS)"/>
+          <ellipse cx="372" cy="302" rx="284" ry="196" fill="none" stroke="url(#strapG)" stroke-width="58"/>
+          <ellipse cx="372" cy="302" rx="284" ry="196" fill="none" stroke="#94A3B8" stroke-width="1.5" opacity=".28"/>
+          <ellipse cx="372" cy="302" rx="312" ry="224" fill="none" stroke="#0D9488" stroke-width="1.2" opacity=".22" stroke-dasharray="4 10"/>
+          <g transform="rotate(-7 372 302)">
+            <rect x="204" y="186" width="336" height="232" rx="92" fill="url(#podG)" filter="url(#podShadow)"/>
+            <rect x="205.5" y="187.5" width="333" height="229" rx="90.5" fill="none" stroke="#FFFFFF" stroke-opacity=".18" stroke-width="2"/>
+            <path d="M222 246c28-38 82-56 138-56h92c58 0 80 18 86 50-38-20-92-28-160-28-68 0-118 10-156 34Z" fill="url(#podShine)"/>
+            <rect x="194" y="270" width="13" height="56" rx="6.5" fill="#334155"/>
+            <rect x="195.3" y="271.3" width="10.4" height="53.4" rx="5.2" fill="none" stroke="#64748B" stroke-opacity=".5" stroke-width="1"/>
+            <text x="372" y="246" text-anchor="middle" font-family="Manrope" font-size="11.5" font-weight="700" fill="#5EEAD4" letter-spacing="3.2">STIMULA BIONICS</text>
+            <text x="372" y="300" text-anchor="middle" font-family="Manrope" font-size="38" font-weight="800" fill="#FFFFFF" letter-spacing="-1.6">STIMULA ONE</text>
+            <path d="M292 334h34l11-22 16 46 12-32 8 8h24" fill="none" stroke="#5EEAD4" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="372" y="380" text-anchor="middle" font-family="Manrope" font-size="13" font-weight="600" fill="#94A3B8" letter-spacing=".5">SafePulse Core™</text>
+            <circle cx="492" cy="238" r="11" fill="#2DD4BF" opacity=".16"/>
+            <circle cx="492" cy="238" r="4.6" fill="#2DD4BF"/>
+          </g>
+        </svg>
+        <div class="vcaption"><svg class="ic"><use href="#i-target"/></svg><div><b>Внутренняя сторона запястья</b><span>срединный и лучевой нервы · электроды HydroTouch™</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ SLIDE 4 · 5-in-1 ═══════════ -->
+<section class="slide s4" data-n="4">
+  <header class="head">
+    <div class="head-row">
+      <div>
+        <div class="eyebrow reveal"><span class="edot"></span>04<span class="esep"></span>Мультифункциональность</div>
+        <h2 class="title reveal" style="--d:.05s">Одна платформа — <em>пять сценариев</em></h2>
+        <div class="sub reveal" style="--d:.1s">Программное переключение режимов в одном корпусе: от тиков и тремора до укачивания в VR.</div>
+      </div>
+      <div class="head-meta reveal" style="--d:.12s"><span class="meta-chip teal">5 в 1</span><span class="meta-chip">1 корпус</span></div>
+    </div>
+  </header>
+  <div class="main">
+    <div class="bento">
+      <div class="card dark bcard b1 reveal" style="--d:.14s">
+        <div class="bwave"></div>
+        <div class="bnum">01</div>
+        <div class="ico"><svg class="ic"><use href="#i-zap"/></svg></div>
+        <h3>Моторные тики и синдром Туретта</h3>
+        <div class="tech">Mu-Sync Engine™</div>
+        <p>Импульсы низкой частоты синхронизируют сенсомоторный мю-ритм коры и мягко подавляют непроизвольные тики без таблеток.</p>
+        <div class="trace">
+          <svg viewBox="0 0 620 62" width="100%" height="62" preserveAspectRatio="none">
+            <path d="M0 31h110" stroke="#5EEAD4" stroke-opacity=".35" stroke-width="2" stroke-dasharray="4 7"/>
+            <path d="M110 31h44l10-20 14 40 12-34 10 14h52l10-18 14 36 12-30 10 12h56l10-20 14 40 12-34 10 14h58l10-18 14 36 12-30 10 12h96" fill="none" stroke="#5EEAD4" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="freq">
+          <div class="num">10–12 Гц</div>
+          <div class="cap">низкочастотный режим против тиков</div>
+        </div>
+      </div>
+
+      <div class="card bcard b2 reveal" style="--d:.18s">
+        <div class="bnum">02</div>
+        <div class="ico blue"><svg class="ic"><use href="#i-activity"/></svg></div>
+        <h3>Эссенциальный тремор рук</h3>
+        <div class="tech">TremorCancel™</div>
+        <p>Встроенный датчик движения определяет частоту дрожания кисти и запускает пачечную стабилизацию мелкой моторики.</p>
+        <svg class="bplot" viewBox="0 0 165 54" aria-hidden="true">
+          <rect x="20" y="38" width="7" height="12" rx="2" fill="#94A3B8" opacity=".45"/><rect x="32" y="30" width="7" height="20" rx="2" fill="#94A3B8" opacity=".55"/><rect x="44" y="16" width="7" height="34" rx="2" fill="#1D4ED8"/><rect x="56" y="8" width="7" height="42" rx="2" fill="#1D4ED8"/><rect x="68" y="18" width="7" height="32" rx="2" fill="#1D4ED8"/><rect x="80" y="34" width="7" height="16" rx="2" fill="#94A3B8" opacity=".5"/><rect x="92" y="39" width="7" height="11" rx="2" fill="#94A3B8" opacity=".4"/><rect x="104" y="36" width="7" height="14" rx="2" fill="#94A3B8" opacity=".45"/><rect x="116" y="40" width="7" height="10" rx="2" fill="#94A3B8" opacity=".35"/><path d="M118 26h36" stroke="#0D9488" stroke-width="3" stroke-linecap="round"/><path d="m146 19 8 7-8 7" fill="none" stroke="#0D9488" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+
+      <div class="card bcard b3 reveal" style="--d:.22s">
+        <div class="mini-rings"></div>
+        <div class="bnum">03</div>
+        <div class="ico"><svg class="ic"><use href="#i-waves"/></svg></div>
+        <h3>Синдром укачивания</h3>
+        <div class="tech">KinetoShield™</div>
+        <p>Импульсы высокой частоты блокируют рвотный рефлекс и головокружение в транспорте, на воде и в VR.</p>
+      </div>
+
+      <div class="card bcard b4 reveal" style="--d:.26s">
+        <div class="moon-orb"></div>
+        <div class="bnum">04</div>
+        <div class="ico"><svg class="ic"><use href="#i-moon"/></svg></div>
+        <h3>Вегетативный стресс и нарушение сна</h3>
+        <div class="tech">AdaptiveFlow™</div>
+        <p>Снижение нейромышечного напряжения и нормализация засыпания.</p>
+      </div>
+
+      <div class="card bcard b5 reveal" style="--d:.3s">
+        <div class="bnum">05</div>
+        <div class="ico blue"><svg class="ic"><use href="#i-hand"/></svg></div>
+        <div class="b5text">
+          <h3>Мышечные спазмы и туннельный синдром кисти</h3>
+          <div class="tech">TENS-режим</div>
+          <p>Мягкая TENS-релаксация и снятие усталости мышц руки.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ SLIDE 5 · HOW IT WORKS ═══════════ -->
+<section class="slide s5" data-n="5">
+  <header class="head">
+    <div class="eyebrow reveal"><span class="edot"></span>05<span class="esep"></span>Защита и адаптация</div>
+    <h2 class="title reveal" style="--d:.05s">Как это работает — <em>в три шага</em></h2>
+    <div class="sub reveal" style="--d:.1s">Понятная логика: проверить контакт → подстроиться под тремор → не дать привыкнуть.</div>
+  </header>
+  <div class="main">
+    <div class="steps">
+      <div class="card stepcard reveal" style="--d:.14s">
+        <div class="snum">01</div>
+        <div class="sbadge">Шаг 1</div>
+        <div class="ico"><svg class="ic"><use href="#i-drop"/></svg></div>
+        <h3>SmartIMP<span class="tm">™</span></h3>
+        <div class="ssub">Контроль контакта с кожей</div>
+        <p>На каждом импульсе браслет проверяет сопротивление кожи. Плохой контакт или сухая кожа — мощность автоматически снижается до безопасного мягкого уровня.</p>
+        <div class="svisual">
+          <div class="srow"><span class="sdot teal"></span><b>Хороший контакт</b><span class="spill">рабочий режим</span></div>
+          <div class="srow"><span class="sdot slate"></span><b>Сухая кожа</b><span class="spill soft">мягкий уровень</span></div>
+          <div class="scap"><svg class="ic"><use href="#i-shield"/></svg>Мощность корректируется автоматически</div>
+        </div>
+      </div>
+      <div class="card stepcard reveal" style="--d:.2s">
+        <div class="snum">02</div>
+        <div class="sbadge">Шаг 2</div>
+        <div class="ico blue"><svg class="ic"><use href="#i-activity"/></svg></div>
+        <h3>TremorCancel<span class="tm">™</span></h3>
+        <div class="ssub">Автоподстройка под тремор</div>
+        <p>Встроенный акселерометр за 15 секунд считывает частоту дрожания руки и автоматически подбирает ритм стабилизации.</p>
+        <div class="svisual">
+          <div class="sbig">15 <small>сек</small></div>
+          <div class="sflow"><span>Дрожание кисти</span><svg class="ic"><use href="#i-arrow"/></svg><span>Ритм стабилизации</span></div>
+          <div class="scap"><svg class="ic"><use href="#i-target"/></svg>Ритм подбирается индивидуально</div>
+        </div>
+      </div>
+      <div class="card stepcard reveal" style="--d:.26s">
+        <div class="snum">03</div>
+        <div class="sbadge">Шаг 3</div>
+        <div class="ico"><svg class="ic"><use href="#i-spark"/></svg></div>
+        <h3>AdaptiveFlow<span class="tm">™</span></h3>
+        <div class="ssub">Защита от привыкания</div>
+        <p>Плавная модуляция частоты не даёт нервной системе привыкнуть к стимулу при ежедневном ношении.</p>
+        <div class="svisual">
+          <svg class="swire" viewBox="0 0 500 84" aria-hidden="true"><path d="M10 42C48 42 54 14 92 14S136 70 174 70 218 14 256 14 300 70 338 70 382 14 420 14 468 40 490 42" fill="none" stroke="#0D9488" stroke-width="4" stroke-linecap="round"/><circle cx="92" cy="14" r="6" fill="#0D9488" stroke="#fff" stroke-width="2.5"/><circle cx="256" cy="14" r="6" fill="#0D9488" stroke="#fff" stroke-width="2.5"/><circle cx="420" cy="14" r="6" fill="#0D9488" stroke="#fff" stroke-width="2.5"/></svg>
+          <div class="srow"><span class="sdot teal"></span><b>Частота плавно меняется</b></div>
+          <div class="scap"><svg class="ic"><use href="#i-check"/></svg>Привыкание не формируется</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ SLIDE 6 · HARDWARE ═══════════ -->
+<section class="slide s6" data-n="6">
+  <header class="head">
+    <div class="head-row">
+      <div>
+        <div class="eyebrow reveal"><span class="edot"></span>06<span class="esep"></span>Аппаратная платформа</div>
+        <h2 class="title reveal" style="--d:.05s">Аппаратное сердце — <em>6 слоёв</em></h2>
+        <div class="sub reveal" style="--d:.1s">Nordic nRF52833-QDAA · Cortex-M4F · BLE 2.4 ГГц / BLE 5-класса · 192 компонента</div>
+      </div>
+      <div class="head-meta reveal" style="--d:.12s"><span class="meta-chip">30 × 45 мм</span><span class="meta-chip teal">1.6 мм</span></div>
+    </div>
+  </header>
+  <div class="main">
+    <div class="s6-main">
+      <div class="card boardcard reveal" style="--d:.14s">
+        <div class="blabel"><i></i>F.Cu · вид сверху</div>
+        <div class="imgwrap top">
+          <img src="assets/img/pcb_top_flat.png" alt="Плата Stimula One, вид сверху">
+          <div class="pin" style="left:45.9%;top:30.4%">1</div>
+          <div class="pin" style="left:55.2%;top:5.6%">2</div>
+          <div class="pin" style="left:28.2%;top:47.8%">3</div>
+          <div class="pin" style="left:77.6%;top:33.8%">4</div>
+          <div class="pin" style="left:79.9%;top:71.5%">5</div>
+          <div class="pin" style="left:27.6%;top:78.6%">6</div>
+        </div>
+        <div class="legend">
+          <div class="lgitem"><span class="n">1</span><span><b>Nordic nRF52833-QDAA</b><span class="mono">Cortex-M4F 64 МГц · FPU + DSP</span></span></div>
+          <div class="lgitem"><span class="n">2</span><span><b>Чип-антенна 2.4 ГГц</b><span class="mono">Johanson 2450AT18A100</span></span></div>
+          <div class="lgitem"><span class="n">3</span><span><b>6-осевой IMU Bosch BMI270</b><span class="mono">акселерометр + гироскоп · I²C</span></span></div>
+          <div class="lgitem"><span class="n">4</span><span><b>HV-буст LT8361</b><span class="mono">60.16 В · 300 кГц · soft-start</span></span></div>
+          <div class="lgitem"><span class="n">5</span><span><b>Бифазный H-мост</b><span class="mono">4× CSD19537Q3 + 2× LM5109B</span></span></div>
+          <div class="lgitem"><span class="n">6</span><span><b>USB-C + BQ24075</b><span class="mono">Power Path · заряд 150 мА</span></span></div>
+        </div>
+      </div>
+      <div class="card boardcard bottom reveal" style="--d:.2s">
+        <div class="blabel"><i></i>B.Cu · вид снизу</div>
+        <div class="imgwrap bot">
+          <img src="assets/img/pcb_bottom_iso.png" alt="Плата Stimula One, изометрия снизу">
+          <div class="pin blue" style="left:43.1%;top:66.4%">7</div>
+          <div class="pin blue" style="left:66.6%;top:51.4%">7</div>
+        </div>
+        <div class="legend s6-bottom">
+          <div class="lgitem blue"><span class="n">7</span><span><b>Золотые площадки электродов 4×4 мм</b> · ENIG · HydroTouch™</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="card s6-profile reveal" style="--d:.26s">
+      <div class="profile-img"><img src="assets/img/pcb_side_profile_crop.png" alt="Торцевой профиль платы Stimula One"></div>
+      <div class="profile-copy">
+        <h3>Ультратонкий 6-слойный стек 1.6 мм</h3>
+        <p>30 × 45 мм · FR4 · ENIG · 192 компонента · 85 microvia · 306 сквозных via</p>
+      </div>
+      <div>
+        <div class="layers"><div class="ly"></div><div class="ly"></div><div class="ly"></div><div class="ly"></div><div class="ly"></div><div class="ly"></div></div>
+        <div class="layers-cap">F.Cu → B.Cu · 6 слоёв меди</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ SLIDE 7 · SAFETY ═══════════ -->
+<section class="slide s7" data-n="7">
+  <header class="head">
+    <div class="eyebrow reveal"><span class="edot"></span>07<span class="esep"></span>Безопасность и стандарты</div>
+    <h2 class="title reveal" style="--d:.05s">Безопасность <em>по умолчанию</em></h2>
+    <div class="sub reveal" style="--d:.1s">4 уровня аппаратной защиты и архитектура стандартов медицинской электробезопасности.</div>
+  </header>
+  <div class="main">
+    <div class="s7-top">
+      <div class="s7-left">
+        <div class="seclab reveal" style="--d:.14s">Параметры стимуляции</div>
+        <div class="sig-grid">
+          <div class="card sig teal reveal" style="--d:.16s"><div class="val">0.5–20<small>мА</small></div><div class="nm">Ток стимуляции</div><div class="ds">аппаратный предел — 22 мА</div></div>
+          <div class="card sig blue reveal" style="--d:.19s"><div class="val">20–500<small>мкс</small></div><div class="nm">Длительность импульса</div><div class="ds">короткая бифазная фаза</div></div>
+          <div class="card sig blue reveal" style="--d:.22s"><div class="val">1–200<small>Гц</small></div><div class="nm">Частота следования</div><div class="ds">типовой диапазон 20–100 Гц</div></div>
+          <div class="card sig teal reveal" style="--d:.25s"><div class="val" style="font-size:52px">Бифазная</div><div class="nm">Смена полярности</div><div class="ds">симметричная / асимметричная / пачечная</div></div>
+        </div>
+      </div>
+      <div class="s7-shield reveal" style="--d:.2s">
+        <div class="sh-head"><h3>4 уровня защиты</h3><span class="pill">SafePulse Core™</span></div>
+        <div class="sh-row"><div class="sn">01</div><div><h4>Аппаратный ограничитель тока<span>до 22 мА</span></h4><p>Мгновенно отключает подачу импульсов при перегрузке независимо от прошивки.</p></div></div>
+        <div class="sh-row"><div class="sn">02</div><div><h4>Блокировка постоянного тока<span>DC-blocking</span></h4><p>Разделительные конденсаторы полностью исключают риск ожога кожи.</p></div></div>
+        <div class="sh-row"><div class="sn">03</div><div><h4>Ограничитель напряжения<span>TVS-защита</span></h4><p>Срезает любые скачки напряжения выше 64 В на выходе к электродам.</p></div></div>
+        <div class="sh-row"><div class="sn">04</div><div><h4>Сторожевой таймер и защита батареи</h4><p>Автоматическое отключение при любом сбое и защита от короткого замыкания.</p></div></div>
+        <div class="stdline"><svg class="ic"><use href="#i-shield"/></svg><span>Многоуровневая защита соответствует архитектуре стандартов <b>ГОСТ IEC 60601-1 · 60601-2-10 · 60601-1-2 · ISO 10993</b></span></div>
+      </div>
+    </div>
+    <div class="s7-stand reveal" style="--d:.32s">
+      <div class="sico"><svg class="ic"><use href="#i-osc"/></svg></div>
+      <div><div class="st"><b>Все испытания проводятся строго на резистивно-ёмкостном эквиваленте кожи (RC-модель)</b> с осциллографом — без тестов на людях до разрешения Минздрава РБ.</div></div>
+      <div class="badge"><b>RC 1–3 кОм</b><span>только стенд</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ SLIDE 8 · ECONOMICS ═══════════ -->
+<section class="slide s8" data-n="8">
+  <header class="head">
+    <div class="eyebrow reveal"><span class="edot"></span>08<span class="esep"></span>Экономика и локализация в РБ</div>
+    <h2 class="title reveal" style="--d:.05s">Экономика <em>доступности</em></h2>
+    <div class="sub reveal" style="--d:.1s">40–45 BYN себестоимость и 95–110 BYN отпускная цена — без расходников и посредников.</div>
+  </header>
+  <div class="main">
+    <div class="s8-cards">
+      <div class="card mcard reveal" style="--d:.14s">
+        <div class="mt"><div class="mlab">Себестоимость</div><div class="mico"><svg class="ic"><use href="#i-cpu"/></svg></div></div>
+        <div class="mnum">40–45<small>BYN</small></div>
+        <h3>BOM + сборка</h3>
+        <p>Расчёт для серийной партии на отечественной производственной базе.</p>
+      </div>
+      <div class="card mcard mid reveal" style="--d:.2s">
+        <div class="mt"><div class="mlab">Отпускная цена</div><div class="mico"><svg class="ic"><use href="#i-heart"/></svg></div></div>
+        <div class="mnum">95–110<small>BYN</small></div>
+        <h3>Доступно каждой семье</h3>
+        <p>С учётом налогов, сертификации и рентабельности производства.</p>
+      </div>
+      <div class="card mcard teal reveal" style="--d:.26s">
+        <div class="mt"><div class="mlab">Расходники</div><div class="mico"><svg class="ic"><use href="#i-drop"/></svg></div></div>
+        <div class="mnum">0<small>BYN</small></div>
+        <h3>HydroTouch™</h3>
+        <p>Электроды из медицинского силикона активируются каплей воды — без сменных гелей.</p>
+      </div>
+    </div>
+    <div class="card s8-loc reveal" style="--d:.32s">
+      <div class="lochead"><h3>Локализация в Республике Беларусь</h3><span class="pill">импортозамещение</span></div>
+      <div class="locgrid">
+        <div class="locitem"><div class="lico"><svg class="ic"><use href="#i-cpu"/></svg></div><div><b>SMD-монтаж</b><span>на предприятиях РБ</span></div></div>
+        <div class="locitem"><div class="lico"><svg class="ic"><use href="#i-layers"/></svg></div><div><b>Литьё корпусов</b><span>на предприятиях РБ</span></div></div>
+        <div class="locitem"><div class="lico"><svg class="ic"><use href="#i-osc"/></svg></div><div><b>Тестирование</b><span>на предприятиях РБ</span></div></div>
+      </div>
+      <div class="locnote"><svg class="ic"><use href="#i-shield"/></svg><span><b>Доступные унифицированные компоненты</b> из дружественных стран · независимость от санкций</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ SLIDE 9 · READINESS ═══════════ -->
+<section class="slide s9" data-n="9">
+  <header class="head">
+    <div class="eyebrow reveal"><span class="edot"></span>09<span class="esep"></span>Стадия готовности и план развития</div>
+    <h2 class="title reveal" style="--d:.05s">От цифрового двойника — <em>к клинике</em></h2>
+    <div class="sub reveal" style="--d:.1s">Инженерный маршрут: стенды → патент → клинические испытания → регистрация.</div>
+  </header>
+  <div class="main">
+    <div class="timeline">
+      <div class="card tcard done reveal" style="--d:.14s">
+        <div class="tstep">01</div>
+        <div class="tdate"><svg class="ic"><use href="#i-check"/></svg>Декабрь 2026 · выполнено</div>
+        <h3>НИОКР и цифровой двойник</h3>
+        <ul><li>Математические расчёты</li><li>Схема: ERC 0, DRC 0</li><li>Трассировка 6-слойной платы 30 × 45 мм</li><li>3D-модель корпуса</li></ul>
+        <div class="tfoot"><svg class="ic"><use href="#i-check"/></svg>Готово к прототипу</div>
+      </div>
+      <div class="card tcard reveal" style="--d:.2s">
+        <div class="tstep">02</div>
+        <div class="tdate">Январь 2027</div>
+        <h3>Предсерийный образец</h3>
+        <p>На собственной инструментальной базе:</p>
+        <ul><li>Сборка и прошивка платы</li><li>Стендовые тесты на RC-эквиваленте</li><li>Контроль осциллографом</li></ul>
+        <div class="tfoot"><svg class="ic"><use href="#i-osc"/></svg>Без тестов на людях</div>
+      </div>
+      <div class="card tcard reveal" style="--d:.26s">
+        <div class="tstep">03</div>
+        <div class="tdate">Весна 2027</div>
+        <h3>Защита интеллектуальной собственности</h3>
+        <p>По итогам стендовых испытаний:</p>
+        <ul><li>Заявка на патент Республики Беларусь</li><li>Полезная модель / изобретение</li><li>Подача в НЦИС</li></ul>
+        <div class="tfoot"><svg class="ic"><use href="#i-doc"/></svg>Патент РБ</div>
+      </div>
+      <div class="card tcard final reveal" style="--d:.32s">
+        <div class="tstep">04</div>
+        <div class="tdate">Следующий этап</div>
+        <h3>Клинические испытания и регистрация</h3>
+        <p>Официальный путь для системы здравоохранения:</p>
+        <ul><li>Медицинские испытания в установленном порядке</li><li>Государственная регистрация</li><li>Внедрение в здравоохранение и реабилитацию РБ</li></ul>
+        <div class="tfoot"><svg class="ic"><use href="#i-arrow"/></svg>Доступность для всех возрастов</div>
+      </div>
+    </div>
+    <div class="card s9-partner social reveal" style="--d:.36s">
+      <div class="partner-mark"><svg class="ic"><use href="#i-heart"/></svg></div>
+      <div class="partner-copy">
+        <div class="pl">Социальный эффект</div>
+        <h3>Обеспечение доступным отечественным средством реабилитации всех возрастных групп населения Республики Беларусь</h3>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ SLIDE 10 · FINAL ═══════════ -->
+<section class="slide s10" data-n="10">
+  <div class="copy">
+    <div class="eyebrow reveal"><span class="edot"></span>Stimula Bionics<span class="esep"></span>100 идей для Беларуси</div>
+    <div class="wm reveal" style="--d:.06s"><img class="brand-lockup" src="assets/img/stimula-logo.svg" alt="STIMULA ONE"></div>
+    <div class="slogan reveal" style="--d:.12s">Доступные нейротехнологии для <span>каждого жителя Беларуси</span></div>
+    <div class="author reveal" style="--d:.18s">
+      <div class="avatar">ГТ</div>
+      <div>
+        <div class="aname">Губицкий Тимофей Павлович</div>
+        <div class="aschool">ГУО «Средняя школа № 44 им. Якуба Коласа г. Минска» · 11 «Б» класс</div>
+      </div>
+    </div>
+    <div class="contact reveal" style="--d:.24s">
+      <div class="tg"><svg class="ic"><use href="#i-send"/></svg>Telegram: @timohX1</div>
+    </div>
+    <div class="thanks reveal" style="--d:.3s">Спасибо за внимание! <span>Готов ответить на ваши вопросы.</span></div>
+  </div>
+  <div class="emblem reveal" style="--d:.18s">
+    <div class="ehalo"></div>
+    <div class="ering e1"></div><div class="ering e2"></div><div class="ering e3"></div>
+    <div class="emark"><img src="assets/img/logo-stimula.svg" alt="STIMULA"><img src="assets/img/logo-one.svg" alt="ONE"></div>
+    <div class="estack">STIMULA BIONICS</div>
+  </div>
+</section>
+
+</main>
+
+<nav class="deck-nav" id="nav" aria-label="Слайды"></nav>
+<div class="deck-hint" id="hint">← → листать · F — во весь экран</div>
+
+<script src="assets/deck.js"></script>
+</body>
+</html>
